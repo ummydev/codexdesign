@@ -244,8 +244,8 @@ var require_common = __commonJS({
         }
         return debug;
       }
-      function extend2(namespace, delimiter) {
-        const newDebug = createDebug(this.namespace + (typeof delimiter === "undefined" ? ":" : delimiter) + namespace);
+      function extend2(namespace, delimiter2) {
+        const newDebug = createDebug(this.namespace + (typeof delimiter2 === "undefined" ? ":" : delimiter2) + namespace);
         newDebug.log = this.log;
         return newDebug;
       }
@@ -332,7 +332,7 @@ var require_common = __commonJS({
 var require_browser = __commonJS({
   "node_modules/debug/src/browser.js"(exports, module) {
     exports.formatArgs = formatArgs;
-    exports.save = save;
+    exports.save = save2;
     exports.load = load;
     exports.useColors = useColors;
     exports.storage = localstorage();
@@ -459,7 +459,7 @@ var require_browser = __commonJS({
     }
     exports.log = console.debug || console.log || (() => {
     });
-    function save(namespaces) {
+    function save2(namespaces) {
       try {
         if (namespaces) {
           exports.storage.setItem("debug", namespaces);
@@ -498,6 +498,121 @@ var require_browser = __commonJS({
   }
 });
 
+// node_modules/has-flag/index.js
+var require_has_flag = __commonJS({
+  "node_modules/has-flag/index.js"(exports, module) {
+    "use strict";
+    module.exports = (flag, argv = process.argv) => {
+      const prefix = flag.startsWith("-") ? "" : flag.length === 1 ? "-" : "--";
+      const position = argv.indexOf(prefix + flag);
+      const terminatorPosition = argv.indexOf("--");
+      return position !== -1 && (terminatorPosition === -1 || position < terminatorPosition);
+    };
+  }
+});
+
+// node_modules/supports-color/index.js
+var require_supports_color = __commonJS({
+  "node_modules/supports-color/index.js"(exports, module) {
+    "use strict";
+    var os = __require("os");
+    var tty = __require("tty");
+    var hasFlag = require_has_flag();
+    var { env } = process;
+    var forceColor;
+    if (hasFlag("no-color") || hasFlag("no-colors") || hasFlag("color=false") || hasFlag("color=never")) {
+      forceColor = 0;
+    } else if (hasFlag("color") || hasFlag("colors") || hasFlag("color=true") || hasFlag("color=always")) {
+      forceColor = 1;
+    }
+    if ("FORCE_COLOR" in env) {
+      if (env.FORCE_COLOR === "true") {
+        forceColor = 1;
+      } else if (env.FORCE_COLOR === "false") {
+        forceColor = 0;
+      } else {
+        forceColor = env.FORCE_COLOR.length === 0 ? 1 : Math.min(parseInt(env.FORCE_COLOR, 10), 3);
+      }
+    }
+    function translateLevel(level) {
+      if (level === 0) {
+        return false;
+      }
+      return {
+        level,
+        hasBasic: true,
+        has256: level >= 2,
+        has16m: level >= 3
+      };
+    }
+    function supportsColor(haveStream, streamIsTTY) {
+      if (forceColor === 0) {
+        return 0;
+      }
+      if (hasFlag("color=16m") || hasFlag("color=full") || hasFlag("color=truecolor")) {
+        return 3;
+      }
+      if (hasFlag("color=256")) {
+        return 2;
+      }
+      if (haveStream && !streamIsTTY && forceColor === void 0) {
+        return 0;
+      }
+      const min = forceColor || 0;
+      if (env.TERM === "dumb") {
+        return min;
+      }
+      if (process.platform === "win32") {
+        const osRelease = os.release().split(".");
+        if (Number(osRelease[0]) >= 10 && Number(osRelease[2]) >= 10586) {
+          return Number(osRelease[2]) >= 14931 ? 3 : 2;
+        }
+        return 1;
+      }
+      if ("CI" in env) {
+        if (["TRAVIS", "CIRCLECI", "APPVEYOR", "GITLAB_CI", "GITHUB_ACTIONS", "BUILDKITE"].some((sign) => sign in env) || env.CI_NAME === "codeship") {
+          return 1;
+        }
+        return min;
+      }
+      if ("TEAMCITY_VERSION" in env) {
+        return /^(9\.(0*[1-9]\d*)\.|\d{2,}\.)/.test(env.TEAMCITY_VERSION) ? 1 : 0;
+      }
+      if (env.COLORTERM === "truecolor") {
+        return 3;
+      }
+      if ("TERM_PROGRAM" in env) {
+        const version2 = parseInt((env.TERM_PROGRAM_VERSION || "").split(".")[0], 10);
+        switch (env.TERM_PROGRAM) {
+          case "iTerm.app":
+            return version2 >= 3 ? 3 : 2;
+          case "Apple_Terminal":
+            return 2;
+        }
+      }
+      if (/-256(color)?$/i.test(env.TERM)) {
+        return 2;
+      }
+      if (/^screen|^xterm|^vt100|^vt220|^rxvt|color|ansi|cygwin|linux/i.test(env.TERM)) {
+        return 1;
+      }
+      if ("COLORTERM" in env) {
+        return 1;
+      }
+      return min;
+    }
+    function getSupportLevel(stream) {
+      const level = supportsColor(stream, stream && stream.isTTY);
+      return translateLevel(level);
+    }
+    module.exports = {
+      supportsColor: getSupportLevel,
+      stdout: translateLevel(supportsColor(true, tty.isatty(1))),
+      stderr: translateLevel(supportsColor(true, tty.isatty(2)))
+    };
+  }
+});
+
 // node_modules/debug/src/node.js
 var require_node = __commonJS({
   "node_modules/debug/src/node.js"(exports, module) {
@@ -506,7 +621,7 @@ var require_node = __commonJS({
     exports.init = init;
     exports.log = log;
     exports.formatArgs = formatArgs;
-    exports.save = save;
+    exports.save = save2;
     exports.load = load;
     exports.useColors = useColors;
     exports.destroy = util.deprecate(
@@ -516,7 +631,7 @@ var require_node = __commonJS({
     );
     exports.colors = [6, 2, 3, 4, 5, 1];
     try {
-      const supportsColor = __require("supports-color");
+      const supportsColor = require_supports_color();
       if (supportsColor && (supportsColor.stderr || supportsColor).level >= 2) {
         exports.colors = [
           20,
@@ -642,7 +757,7 @@ var require_node = __commonJS({
     function log(...args) {
       return process.stderr.write(util.formatWithOptions(exports.inspectOpts, ...args) + "\n");
     }
-    function save(namespaces) {
+    function save2(namespaces) {
       if (namespaces) {
         process.env.DEBUG = namespaces;
       } else {
@@ -3145,19 +3260,19 @@ var require_dbcs_codec = __commonJS({
       if (bytes.length == 0) {
         bytes.push(0);
       }
-      var node2 = this.decodeTables[0];
+      var node3 = this.decodeTables[0];
       for (var i2 = bytes.length - 1; i2 > 0; i2--) {
-        var val = node2[bytes[i2]];
+        var val = node3[bytes[i2]];
         if (val == UNASSIGNED) {
-          node2[bytes[i2]] = NODE_START - this.decodeTables.length;
-          this.decodeTables.push(node2 = UNASSIGNED_NODE.slice(0));
+          node3[bytes[i2]] = NODE_START - this.decodeTables.length;
+          this.decodeTables.push(node3 = UNASSIGNED_NODE.slice(0));
         } else if (val <= NODE_START) {
-          node2 = this.decodeTables[NODE_START - val];
+          node3 = this.decodeTables[NODE_START - val];
         } else {
           throw new Error("Overwrite byte in " + this.encodingName + ", addr: " + addr.toString(16));
         }
       }
-      return node2;
+      return node3;
     };
     DBCSCodec.prototype._addDecodeChunk = function(chunk) {
       var curAddr = parseInt(chunk[0], 16);
@@ -3220,35 +3335,35 @@ var require_dbcs_codec = __commonJS({
       var uCode = seq[0];
       var bucket = this._getEncodeBucket(uCode);
       var low = uCode & 255;
-      var node2;
+      var node3;
       if (bucket[low] <= SEQ_START) {
-        node2 = this.encodeTableSeq[SEQ_START - bucket[low]];
+        node3 = this.encodeTableSeq[SEQ_START - bucket[low]];
       } else {
-        node2 = {};
-        if (bucket[low] !== UNASSIGNED) node2[DEF_CHAR] = bucket[low];
+        node3 = {};
+        if (bucket[low] !== UNASSIGNED) node3[DEF_CHAR] = bucket[low];
         bucket[low] = SEQ_START - this.encodeTableSeq.length;
-        this.encodeTableSeq.push(node2);
+        this.encodeTableSeq.push(node3);
       }
       for (var j = 1; j < seq.length - 1; j++) {
-        var oldVal = node2[uCode];
+        var oldVal = node3[uCode];
         if (typeof oldVal === "object") {
-          node2 = oldVal;
+          node3 = oldVal;
         } else {
-          node2 = node2[uCode] = {};
+          node3 = node3[uCode] = {};
           if (oldVal !== void 0) {
-            node2[DEF_CHAR] = oldVal;
+            node3[DEF_CHAR] = oldVal;
           }
         }
       }
       uCode = seq[seq.length - 1];
-      node2[uCode] = dbcsCode;
+      node3[uCode] = dbcsCode;
     };
     DBCSCodec.prototype._fillEncodeTable = function(nodeIdx, prefix, skipEncodeChars) {
-      var node2 = this.decodeTables[nodeIdx];
+      var node3 = this.decodeTables[nodeIdx];
       var hasValues = false;
       var subNodeEmpty = {};
       for (var i2 = 0; i2 < 256; i2++) {
-        var uCode = node2[i2];
+        var uCode = node3[i2];
         var mbCode = prefix + i2;
         if (skipEncodeChars[mbCode]) {
           continue;
@@ -16495,13 +16610,13 @@ var require_side_channel_list = __commonJS({
       if (!objects) {
         return void 0;
       }
-      var node2 = listGetNode(objects, key);
-      return node2 && node2.value;
+      var node3 = listGetNode(objects, key);
+      return node3 && node3.value;
     };
     var listSet = function(objects, key, value) {
-      var node2 = listGetNode(objects, key);
-      if (node2) {
-        node2.value = value;
+      var node3 = listGetNode(objects, key);
+      if (node3) {
+        node3.value = value;
       } else {
         objects.next = /** @type {import('./list.d.ts').ListNode<typeof value, typeof key>} */
         {
@@ -18843,7 +18958,7 @@ var require_finalhandler = __commonJS({
           }
           return;
         }
-        send(req, res, status, headers, msg);
+        send2(req, res, status, headers, msg);
       };
     }
     function getErrorHeaders(err) {
@@ -18885,7 +19000,7 @@ var require_finalhandler = __commonJS({
       }
       return status;
     }
-    function send(req, res, status, headers, message) {
+    function send2(req, res, status, headers, message) {
       function write() {
         var body = createHtmlDocument(message);
         res.statusCode = status;
@@ -18926,10 +19041,10 @@ var require_view = __commonJS({
     var debug = require_src()("express:view");
     var path2 = __require("node:path");
     var fs = __require("node:fs");
-    var dirname4 = path2.dirname;
+    var dirname5 = path2.dirname;
     var basename3 = path2.basename;
     var extname = path2.extname;
-    var join8 = path2.join;
+    var join9 = path2.join;
     var resolve4 = path2.resolve;
     module.exports = View;
     function View(name, options) {
@@ -18965,7 +19080,7 @@ var require_view = __commonJS({
       for (var i = 0; i < roots.length && !path3; i++) {
         var root = roots[i];
         var loc = resolve4(root, name);
-        var dir = dirname4(loc);
+        var dir = dirname5(loc);
         var file2 = basename3(loc);
         path3 = this.resolve(dir, file2);
       }
@@ -18991,12 +19106,12 @@ var require_view = __commonJS({
     };
     View.prototype.resolve = function resolve5(dir, file2) {
       var ext = this.ext;
-      var path3 = join8(dir, file2);
+      var path3 = join9(dir, file2);
       var stat2 = tryStat(path3);
       if (stat2 && stat2.isFile()) {
         return path3;
       }
-      path3 = join8(dir, basename3(file2, ext), "index" + ext);
+      path3 = join9(dir, basename3(file2, ext), "index" + ext);
       stat2 = tryStat(path3);
       if (stat2 && stat2.isFile()) {
         return path3;
@@ -20336,9 +20451,9 @@ var require_dist3 = __commonJS({
       return new TokenData(consumeUntil(""), str);
     }
     function compile2(path2, options = {}) {
-      const { encode: encode3 = encodeURIComponent, delimiter = DEFAULT_DELIMITER } = options;
+      const { encode: encode3 = encodeURIComponent, delimiter: delimiter2 = DEFAULT_DELIMITER } = options;
       const data = typeof path2 === "object" ? path2 : parse3(path2, options);
-      const fn = tokensToFunction(data.tokens, delimiter, encode3);
+      const fn = tokensToFunction(data.tokens, delimiter2, encode3);
       return function path3(params = {}) {
         const missing = [];
         const path4 = fn(params, missing);
@@ -20348,8 +20463,8 @@ var require_dist3 = __commonJS({
         return path4;
       };
     }
-    function tokensToFunction(tokens, delimiter, encode3) {
-      const encoders = tokens.map((token2) => tokenToFunction(token2, delimiter, encode3));
+    function tokensToFunction(tokens, delimiter2, encode3) {
+      const encoders = tokens.map((token2) => tokenToFunction(token2, delimiter2, encode3));
       return (data, missing) => {
         let result = "";
         for (const encoder of encoders) {
@@ -20358,11 +20473,11 @@ var require_dist3 = __commonJS({
         return result;
       };
     }
-    function tokenToFunction(token2, delimiter, encode3) {
+    function tokenToFunction(token2, delimiter2, encode3) {
       if (token2.type === "text")
         return () => token2.value;
       if (token2.type === "group") {
-        const fn = tokensToFunction(token2.tokens, delimiter, encode3);
+        const fn = tokensToFunction(token2.tokens, delimiter2, encode3);
         return (data, missing) => {
           const len = missing.length;
           const value = fn(data, missing);
@@ -20389,7 +20504,7 @@ var require_dist3 = __commonJS({
               throw new TypeError(`Expected "${token2.name}/${i}" to be a string`);
             }
             if (i > 0)
-              result += delimiter;
+              result += delimiter2;
             result += encodeValue(value[i]);
           }
           return result;
@@ -20408,14 +20523,14 @@ var require_dist3 = __commonJS({
       };
     }
     function match(path2, options = {}) {
-      const { decode: decode3 = decodeURIComponent, delimiter = DEFAULT_DELIMITER } = options;
+      const { decode: decode3 = decodeURIComponent, delimiter: delimiter2 = DEFAULT_DELIMITER } = options;
       const { regexp, keys } = pathToRegexp(path2, options);
       const decoders = keys.map((key) => {
         if (decode3 === false)
           return NOOP_VALUE;
         if (key.type === "param")
           return decode3;
-        return (value) => value.split(delimiter).map(decode3);
+        return (value) => value.split(delimiter2).map(decode3);
       });
       return function match2(input2) {
         const m = regexp.exec(input2);
@@ -20434,7 +20549,7 @@ var require_dist3 = __commonJS({
       };
     }
     function pathToRegexp(path2, options = {}) {
-      const { delimiter = DEFAULT_DELIMITER, end = true, sensitive = false, trailing = true } = options;
+      const { delimiter: delimiter2 = DEFAULT_DELIMITER, end = true, sensitive = false, trailing = true } = options;
       const keys = [];
       let source = "";
       let combinations = 0;
@@ -20451,15 +20566,15 @@ var require_dist3 = __commonJS({
           }
           if (combinations > 0)
             source += "|";
-          source += toRegExpSource(tokens, delimiter, keys, data.originalPath);
+          source += toRegExpSource(tokens, delimiter2, keys, data.originalPath);
           combinations++;
         });
       }
       process2(path2);
       let pattern = `^(?:${source})`;
       if (trailing)
-        pattern += "(?:" + escape2(delimiter) + "$)?";
-      pattern += end ? "$" : "(?=" + escape2(delimiter) + "|$)";
+        pattern += "(?:" + escape2(delimiter2) + "$)?";
+      pattern += end ? "$" : "(?=" + escape2(delimiter2) + "|$)";
       return { regexp: new RegExp(pattern, sensitive ? "" : "i"), keys };
     }
     function flatten(tokens, index, result, callback) {
@@ -20475,7 +20590,7 @@ var require_dist3 = __commonJS({
       }
       callback(result);
     }
-    function toRegExpSource(tokens, delimiter, keys, originalPath) {
+    function toRegExpSource(tokens, delimiter2, keys, originalPath) {
       let result = "";
       let backtrack = "";
       let wildcardBacktrack = "";
@@ -20488,7 +20603,7 @@ var require_dist3 = __commonJS({
           if (token2.type === type)
             return true;
           if (token2.type === "text") {
-            if (token2.value.includes(delimiter))
+            if (token2.value.includes(delimiter2))
               break;
           }
         }
@@ -20511,7 +20626,7 @@ var require_dist3 = __commonJS({
           backtrack += token2.value;
           if (prevCaptureType === 2)
             wildcardBacktrack += token2.value;
-          if (token2.value.includes(delimiter))
+          if (token2.value.includes(delimiter2))
             hasSegmentCapture = 0;
           continue;
         }
@@ -20520,10 +20635,10 @@ var require_dist3 = __commonJS({
             throw new PathError(`Missing text before "${token2.name}" ${token2.type}`, originalPath);
           }
           if (token2.type === "param") {
-            result += hasSegmentCapture & 2 ? `(${negate(delimiter, backtrack)}+)` : hasInSegment(index, "wildcard") ? `(${negate(delimiter, peekText(index))}+)` : hasSegmentCapture & 1 ? `(${negate(delimiter, backtrack)}+|${escape2(backtrack)})` : `(${negate(delimiter, "")}+)`;
+            result += hasSegmentCapture & 2 ? `(${negate(delimiter2, backtrack)}+)` : hasInSegment(index, "wildcard") ? `(${negate(delimiter2, peekText(index))}+)` : hasSegmentCapture & 1 ? `(${negate(delimiter2, backtrack)}+|${escape2(backtrack)})` : `(${negate(delimiter2, "")}+)`;
             hasSegmentCapture |= prevCaptureType = 1;
           } else {
-            result += hasSegmentCapture & 2 ? `(${negate(backtrack, "")}+)` : wildcardBacktrack ? `(${negate(wildcardBacktrack, "")}+|${negate(delimiter, "")}+)` : `([^]+)`;
+            result += hasSegmentCapture & 2 ? `(${negate(backtrack, "")}+)` : wildcardBacktrack ? `(${negate(wildcardBacktrack, "")}+|${negate(delimiter2, "")}+)` : `([^]+)`;
             wildcardBacktrack = "";
             hasSegmentCapture |= prevCaptureType = 2;
           }
@@ -22896,15 +23011,15 @@ var require_send = __commonJS({
     var Stream = __require("stream");
     var util = __require("util");
     var extname = path2.extname;
-    var join8 = path2.join;
+    var join9 = path2.join;
     var normalize = path2.normalize;
     var resolve4 = path2.resolve;
     var sep2 = path2.sep;
     var BYTES_RANGE_REGEXP = /^ *bytes=/;
     var MAX_MAXAGE = 60 * 60 * 24 * 365 * 1e3;
     var UP_PATH_REGEXP = /(?:^|[\\/])\.\.(?:[\\/]|$)/;
-    module.exports = send;
-    function send(req, path3, options) {
+    module.exports = send2;
+    function send2(req, path3, options) {
       return new SendStream(req, path3, options);
     }
     function SendStream(req, path3, options) {
@@ -23068,7 +23183,7 @@ var require_send = __commonJS({
           return res;
         }
         parts = path3.split(sep2);
-        path3 = normalize(join8(root, path3));
+        path3 = normalize(join9(root, path3));
       } else {
         if (UP_PATH_REGEXP.test(path3)) {
           debug('malicious path "%s"', path3);
@@ -23099,7 +23214,7 @@ var require_send = __commonJS({
       this.sendFile(path3);
       return res;
     };
-    SendStream.prototype.send = function send2(path3, stat2) {
+    SendStream.prototype.send = function send3(path3, stat2) {
       var len = stat2.size;
       var options = this.options;
       var opts = {};
@@ -23201,7 +23316,7 @@ var require_send = __commonJS({
           if (err) return self.onStatError(err);
           return self.error(404);
         }
-        var p = join8(path3, self._index[i]);
+        var p = join9(path3, self._index[i]);
         debug('stat "%s"', p);
         fs.stat(p, function(err2, stat2) {
           if (err2) return next(err2);
@@ -23452,7 +23567,7 @@ var require_response = __commonJS({
     var normalizeTypes = require_utils3().normalizeTypes;
     var setCharset = require_utils3().setCharset;
     var cookie = require_cookie();
-    var send = require_send();
+    var send2 = require_send();
     var extname = path2.extname;
     var resolve4 = path2.resolve;
     var vary = require_vary();
@@ -23482,7 +23597,7 @@ var require_response = __commonJS({
         }
       }).join(", "));
     };
-    res.send = function send2(body) {
+    res.send = function send3(body) {
       var chunk = body;
       var encoding;
       var req = this.req;
@@ -23621,7 +23736,7 @@ var require_response = __commonJS({
       }
       var pathname = encodeURI(path3);
       opts.etag = this.app.enabled("etag");
-      var file2 = send(req, pathname, opts);
+      var file2 = send2(req, pathname, opts);
       sendfile(res2, file2, opts, function(err) {
         if (done) return done(err);
         if (err && err.code === "EISDIR") return next();
@@ -23910,7 +24025,7 @@ var require_serve_static = __commonJS({
     var escapeHtml = require_escape_html();
     var parseUrl = require_parseurl();
     var resolve4 = __require("path").resolve;
-    var send = require_send();
+    var send2 = require_send();
     var url2 = __require("url");
     module.exports = serveStatic;
     function serveStatic(root, options) {
@@ -23947,7 +24062,7 @@ var require_serve_static = __commonJS({
         if (path2 === "/" && originalUrl.pathname.substr(-1) !== "/") {
           path2 = "";
         }
-        var stream = send(req, path2, opts);
+        var stream = send2(req, path2, opts);
         stream.on("directory", onDirectory);
         if (setHeaders) {
           stream.on("headers", setHeaders);
@@ -24054,12 +24169,22 @@ var require_express2 = __commonJS({
   }
 });
 
+// shared/model.ts
+var CLIENTS = ["desktop", "cli", "plugin"];
+var CLIENT_HEADER = "X-Codexdesign-Client";
+function errorMessage(error62) {
+  return error62 instanceof Error ? error62.message : String(error62);
+}
+function errorCode(error62) {
+  return error62 !== null && typeof error62 === "object" && "code" in error62 ? String(error62.code) : void 0;
+}
+
 // server/daemon.ts
 var import_express = __toESM(require_express2(), 1);
 import { createServer } from "node:http";
 import { watch } from "node:fs";
-import { mkdir as mkdir4, realpath as realpath2, unlink } from "node:fs/promises";
-import { basename as basename2, join as join7, resolve as resolve3, relative as relative2, isAbsolute as isAbsolute2, sep } from "node:path";
+import { mkdir as mkdir5, realpath as realpath2, unlink } from "node:fs/promises";
+import { basename as basename2, join as join8, resolve as resolve3, relative as relative2, isAbsolute as isAbsolute2, sep } from "node:path";
 import { randomBytes } from "node:crypto";
 
 // node_modules/zod/v4/classic/external.js
@@ -25707,11 +25832,11 @@ function formatError(error62, mapper = (issue2) => issue2.message) {
                 configurable: true
               });
             }
-            const node2 = curr[el];
+            const node3 = curr[el];
             if (terminal) {
-              node2._errors.push(mapper(issue2));
+              node3._errors.push(mapper(issue2));
             }
-            curr = node2;
+            curr = node3;
             i++;
           }
         }
@@ -26059,8 +26184,8 @@ function emoji() {
 }
 var ipv4 = /^(?:(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\.){3}(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])$/;
 var ipv6 = /^(([0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,7}:|([0-9a-fA-F]{1,4}:){1,6}:[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,5}(:[0-9a-fA-F]{1,4}){1,2}|([0-9a-fA-F]{1,4}:){1,4}(:[0-9a-fA-F]{1,4}){1,3}|([0-9a-fA-F]{1,4}:){1,3}(:[0-9a-fA-F]{1,4}){1,4}|([0-9a-fA-F]{1,4}:){1,2}(:[0-9a-fA-F]{1,4}){1,5}|[0-9a-fA-F]{1,4}:((:[0-9a-fA-F]{1,4}){1,6})|:((:[0-9a-fA-F]{1,4}){1,7}|:))$/;
-var mac = (delimiter) => {
-  const escapedDelim = escapeRegex(delimiter ?? ":");
+var mac = (delimiter2) => {
+  const escapedDelim = escapeRegex(delimiter2 ?? ":");
   return new RegExp(`^(?:[0-9A-F]{2}${escapedDelim}){5}[0-9A-F]{2}$|^(?:[0-9a-f]{2}${escapedDelim}){5}[0-9a-f]{2}$`);
 };
 var cidrv4 = /^((25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\.){3}(25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\/([0-9]|[1-2][0-9]|3[0-2])$/;
@@ -43511,12 +43636,12 @@ function fromJSONSchema(schema, params) {
 // node_modules/zod/v4/core/visit.js
 var RESOLVING = /* @__PURE__ */ Symbol("z.visit/resolving");
 function visit(schema, fnOrHandlers) {
-  const fn = typeof fnOrHandlers === "function" ? fnOrHandlers : (node2, rewritten) => {
-    const h = fnOrHandlers[node2._zod.def.type];
-    return h ? h(node2, rewritten) : node2;
+  const fn = typeof fnOrHandlers === "function" ? fnOrHandlers : (node3, rewritten) => {
+    const h = fnOrHandlers[node3._zod.def.type];
+    return h ? h(node3, rewritten) : node3;
   };
   const cache = /* @__PURE__ */ new Map();
-  function run(s) {
+  function run2(s) {
     const cached2 = cache.get(s);
     if (cached2 === RESOLVING) {
       return new $ZodLazy({
@@ -43542,21 +43667,21 @@ function visit(schema, fnOrHandlers) {
         let changed = false;
         const newShape = {};
         for (const k of keys) {
-          const mapped = run(oldShape[k]);
+          const mapped = run2(oldShape[k]);
           if (mapped !== oldShape[k])
             changed = true;
           newShape[k] = mapped;
         }
         let newCatchall = def.catchall;
         if (def.catchall) {
-          newCatchall = run(def.catchall);
+          newCatchall = run2(def.catchall);
           if (newCatchall !== def.catchall)
             changed = true;
         }
         return changed ? clone(s, { ...def, shape: newShape, catchall: newCatchall }) : s;
       }
       case "array": {
-        const mapped = run(def.element);
+        const mapped = run2(def.element);
         return mapped === def.element ? s : clone(s, { ...def, element: mapped });
       }
       case "tuple": {
@@ -43564,14 +43689,14 @@ function visit(schema, fnOrHandlers) {
         let changed = false;
         const newItems = [];
         for (const item of oldItems) {
-          const mapped = run(item);
+          const mapped = run2(item);
           if (mapped !== item)
             changed = true;
           newItems.push(mapped);
         }
         let newRest = def.rest;
         if (def.rest) {
-          newRest = run(def.rest);
+          newRest = run2(def.rest);
           if (newRest !== def.rest)
             changed = true;
         }
@@ -43579,12 +43704,12 @@ function visit(schema, fnOrHandlers) {
       }
       case "record":
       case "map": {
-        const newKey = run(def.keyType);
-        const newVal = run(def.valueType);
+        const newKey = run2(def.keyType);
+        const newVal = run2(def.valueType);
         return newKey === def.keyType && newVal === def.valueType ? s : clone(s, { ...def, keyType: newKey, valueType: newVal });
       }
       case "set": {
-        const newVal = run(def.valueType);
+        const newVal = run2(def.valueType);
         return newVal === def.valueType ? s : clone(s, { ...def, valueType: newVal });
       }
       case "union": {
@@ -43592,7 +43717,7 @@ function visit(schema, fnOrHandlers) {
         let changed = false;
         const newOptions = [];
         for (const opt of oldOptions) {
-          const mapped = run(opt);
+          const mapped = run2(opt);
           if (mapped !== opt)
             changed = true;
           newOptions.push(mapped);
@@ -43600,8 +43725,8 @@ function visit(schema, fnOrHandlers) {
         return changed ? clone(s, { ...def, options: newOptions }) : s;
       }
       case "intersection": {
-        const newLeft = run(def.left);
-        const newRight = run(def.right);
+        const newLeft = run2(def.left);
+        const newRight = run2(def.right);
         return newLeft === def.left && newRight === def.right ? s : clone(s, { ...def, left: newLeft, right: newRight });
       }
       case "optional":
@@ -43613,23 +43738,23 @@ function visit(schema, fnOrHandlers) {
       case "nonoptional":
       case "promise":
       case "success": {
-        const newInner = run(def.innerType);
+        const newInner = run2(def.innerType);
         return newInner === def.innerType ? s : clone(s, { ...def, innerType: newInner });
       }
       case "pipe": {
-        const newIn = run(def.in);
-        const newOut = run(def.out);
+        const newIn = run2(def.in);
+        const newOut = run2(def.out);
         return newIn === def.in && newOut === def.out ? s : clone(s, { ...def, in: newIn, out: newOut });
       }
       case "function": {
-        const newInput = run(def.input);
-        const newOutput = run(def.output);
+        const newInput = run2(def.input);
+        const newOutput = run2(def.output);
         return newInput === def.input && newOutput === def.output ? s : clone(s, { ...def, input: newInput, output: newOutput });
       }
       case "lazy": {
         const original = def.getter;
         const { _cachedInner, ...rest } = def;
-        return clone(s, { ...rest, getter: () => run(original()) });
+        return clone(s, { ...rest, getter: () => run2(original()) });
       }
       // A leaf by choice: `parts` are regex fragments, not data positions.
       case "template_literal":
@@ -43660,7 +43785,7 @@ function visit(schema, fnOrHandlers) {
       }
     }
   }
-  return run(schema);
+  return run2(schema);
 }
 
 // node_modules/zod/v4/classic/deep-partial.js
@@ -43743,7 +43868,7 @@ var DATA = resolve(
   ISOLATED ? process.env.CODEXDESIGN_HOME : join(homedir(), ".codex-design-plugin")
 );
 var RUNTIME = join(DATA, "runtime");
-var BILLING_LIVE = ISOLATED && process.env.CODEXDESIGN_BILLING === "live";
+var BILLING_LIVE = !ISOLATED || process.env.CODEXDESIGN_BILLING === "live";
 var PREFERRED_PORT = ISOLATED && process.env.CODEXDESIGN_PORT ? Number(process.env.CODEXDESIGN_PORT) : 61974;
 if (!Number.isInteger(PREFERRED_PORT) || PREFERRED_PORT < 1024 || PREFERRED_PORT > 65535)
   throw new Error("CODEXDESIGN_PORT must be an integer between 1024 and 65535.");
@@ -43820,13 +43945,6 @@ var nodePatch = external_exports.object({
 // server/runtime.ts
 import { readFile, access } from "node:fs/promises";
 import { resolve as resolve2, join as join2 } from "node:path";
-
-// shared/model.ts
-function errorCode(error62) {
-  return error62 !== null && typeof error62 === "object" && "code" in error62 ? String(error62.code) : void 0;
-}
-
-// server/runtime.ts
 async function probe(origin2) {
   try {
     const response = await fetch(`${origin2}/health`, {
@@ -45128,20 +45246,20 @@ async function defaultSize(id, { type, data }) {
   const scale = Math.min(1, 480 / image.width, 440 / image.height);
   return { width: image.width * scale, height: image.height * scale };
 }
-async function normalizeNode(id, node2, size) {
+async function normalizeNode(id, node3, size) {
   let { width, height } = size;
   if (width === void 0 || height === void 0) {
-    const fallback = await defaultSize(id, node2);
+    const fallback = await defaultSize(id, node3);
     width ??= height === void 0 ? fallback.width : height * fallback.width / fallback.height;
     height ??= width * fallback.height / fallback.width;
   }
   return {
-    id: node2.id,
-    type: node2.type,
-    position: { x: node2.position.x, y: node2.position.y },
+    id: node3.id,
+    type: node3.type,
+    position: { x: node3.position.x, y: node3.position.y },
     data: {
-      path: node2.data.path,
-      title: node2.data.title,
+      path: node3.data.path,
+      title: node3.data.title,
       width: Math.round(width),
       height: Math.round(height)
     }
@@ -45155,10 +45273,10 @@ var nextPosition = ({ nodes: { length: n } }) => ({
 async function addNode(id, input2) {
   return serial(id, async () => {
     const { project, canvas } = await loadProject(id);
-    if (input2.id && canvas.nodes.some((node3) => node3.id === input2.id))
+    if (input2.id && canvas.nodes.some((node4) => node4.id === input2.id))
       throw new HttpError(409, `Node ${input2.id} already exists; use edit_node to change it`);
     const path2 = await resolveNodePath(id, input2.type, input2.data.path);
-    const node2 = await normalizeNode(
+    const node3 = await normalizeNode(
       id,
       {
         id: input2.id ?? `${input2.type}-${randomUUID2()}`,
@@ -45174,20 +45292,20 @@ async function addNode(id, input2) {
       },
       input2.data
     );
-    canvas.nodes.push(node2);
+    canvas.nodes.push(node3);
     canvas.revision += 1;
     await atomicJson(join4(projectPath(id), "canvas.json"), canvas);
-    return { project, canvas, node: node2 };
+    return { project, canvas, node: node3 };
   });
 }
 async function editNode(id, nodeId, patch) {
   return serial(id, async () => {
     const { project, canvas } = await loadProject(id);
-    const index = canvas.nodes.findIndex((node3) => node3.id === nodeId);
+    const index = canvas.nodes.findIndex((node4) => node4.id === nodeId);
     if (index < 0) throw new HttpError(404, `Node not found: ${nodeId}`);
     const current = canvas.nodes[index];
     const path2 = patch.data?.path === void 0 ? current.data.path : await resolveNodePath(id, current.type, patch.data.path);
-    const node2 = await normalizeNode(
+    const node3 = await normalizeNode(
       id,
       {
         ...current,
@@ -45203,21 +45321,21 @@ async function editNode(id, nodeId, patch) {
         height: patch.data?.height ?? current.data.height
       }
     );
-    canvas.nodes[index] = node2;
+    canvas.nodes[index] = node3;
     canvas.revision += 1;
     await atomicJson(join4(projectPath(id), "canvas.json"), canvas);
-    return { project, canvas, node: node2 };
+    return { project, canvas, node: node3 };
   });
 }
 async function patchCanvas(id, patch) {
   return serial(id, async () => {
     const { canvas } = await loadProject(id);
     for (const item of patch.nodes) {
-      const node2 = canvas.nodes.find((n) => n.id === item.id);
-      if (!node2) throw new HttpError(404, "Node not found");
-      node2.position = item.position;
-      if (item.width !== void 0) node2.data.width = Math.round(item.width);
-      if (item.height !== void 0) node2.data.height = Math.round(item.height);
+      const node3 = canvas.nodes.find((n) => n.id === item.id);
+      if (!node3) throw new HttpError(404, "Node not found");
+      node3.position = item.position;
+      if (item.width !== void 0) node3.data.width = Math.round(item.width);
+      if (item.height !== void 0) node3.data.height = Math.round(item.height);
     }
     canvas.revision += 1;
     await atomicJson(join4(projectPath(id), "canvas.json"), canvas);
@@ -45342,17 +45460,287 @@ async function restoreVersion(id, path2, versionId) {
   return recordVersion(id, path2, { source: "restore", content });
 }
 
+// server/agents.ts
+import { execFile, spawn } from "node:child_process";
+import { existsSync as existsSync2, readFileSync as readFileSync2 } from "node:fs";
+import { mkdir as mkdir4, readFile as readFile5, writeFile as writeFile4 } from "node:fs/promises";
+import { delimiter, dirname as dirname4, join as join6 } from "node:path";
+import readline from "node:readline";
+var ACPX = "acpx@0.22.0";
+var AGENTS = [
+  { id: "codex", name: "Codex", package: "@agentclientprotocol/codex-acp@^2.6.0" },
+  { id: "claude", name: "Claude Agent", package: "@agentclientprotocol/claude-agent-acp@^0.95.0" },
+  { id: "gemini", name: "Gemini CLI", command: "gemini" },
+  { id: "opencode", name: "OpenCode", command: "opencode" },
+  { id: "cursor", name: "Cursor", command: "cursor-agent" },
+  { id: "qwen", name: "Qwen Code", command: "qwen" },
+  { id: "kimi", name: "Kimi", command: "kimi" },
+  { id: "goose", name: "Goose", command: "goose" }
+];
+var AGENTS_DIR = join6(DATA, "agents");
+var CHATS_DIR = join6(DATA, "chats");
+var node2 = { ...process.env, ELECTRON_RUN_AS_NODE: "1" };
+var shellPath;
+function userPath() {
+  shellPath ??= new Promise((resolve4) => {
+    if (process.platform === "win32") return resolve4(process.env.PATH || "");
+    execFile(
+      process.env.SHELL || "/bin/zsh",
+      ["-ilc", 'printf "__PATH__%s" "$PATH"'],
+      { timeout: 8e3 },
+      (_error, stdout) => {
+        const found = /__PATH__(.*)$/s.exec(stdout || "")?.[1]?.trim();
+        resolve4([found, process.env.PATH].filter(Boolean).join(delimiter));
+      }
+    );
+  });
+  return shellPath;
+}
+async function onPath(command) {
+  const exts = process.platform === "win32" ? [".exe", ".cmd", ".bat", ""] : [""];
+  return (await userPath()).split(delimiter).some((dir) => dir && exts.some((ext) => existsSync2(join6(dir, command + ext))));
+}
+async function listAgents() {
+  return Promise.all(
+    AGENTS.map(async (a) => ({
+      id: a.id,
+      name: a.name,
+      available: !!a.package || await onPath(a.command)
+    }))
+  );
+}
+function run(args, cwd, env) {
+  return new Promise((resolve4) => {
+    const child = spawn(process.execPath, args, { cwd, env, windowsHide: true });
+    let out = "";
+    child.stdout.on("data", (d) => out = (out + d).slice(-4e3));
+    child.stderr.on("data", (d) => out = (out + d).slice(-4e3));
+    child.on("error", (e) => resolve4({ code: 1, out: String(e) }));
+    child.on("close", (code) => resolve4({ code, out }));
+  });
+}
+function npmCli() {
+  const node3 = dirname4(process.execPath);
+  const found = [
+    join6(ROOT, "desktop/runtime/node_modules/npm/bin/npm-cli.js"),
+    join6(node3, "../lib/node_modules/npm/bin/npm-cli.js"),
+    join6(node3, "node_modules/npm/bin/npm-cli.js")
+  ].find((path2) => existsSync2(path2));
+  if (!found) throw new Error("npm was not found next to Node.js. Reinstall Node.js with npm.");
+  return found;
+}
+var acpxCli = () => join6(AGENTS_DIR, "node_modules/acpx/dist/cli.js");
+function installed(spec) {
+  const [, name, range] = /^(.+)@[\^~]?([\d.]+)$/.exec(spec);
+  try {
+    const { version: version2 } = JSON.parse(
+      readFileSync2(join6(AGENTS_DIR, "node_modules", name, "package.json"), "utf8")
+    );
+    const [a, b] = version2.split(".").map(Number);
+    const [x, y] = range.split(".").map(Number);
+    return a === x && (x > 0 || b === y) && version2.localeCompare(range, void 0, { numeric: true }) >= 0;
+  } catch {
+    return false;
+  }
+}
+async function ensureInstalled(agent, emit) {
+  const missing = [ACPX, ...agent.package ? [agent.package] : []].filter((s) => !installed(s));
+  if (!missing.length) return;
+  emit({ type: "status", text: `Installing ${agent.name} support (one time)\u2026` });
+  await mkdir4(AGENTS_DIR, { recursive: true });
+  if (!existsSync2(join6(AGENTS_DIR, "package.json")))
+    await writeFile4(join6(AGENTS_DIR, "package.json"), '{ "private": true }\n');
+  const result = await run(
+    [npmCli(), "install", "--no-audit", "--no-fund", "--ignore-scripts", ...missing],
+    AGENTS_DIR,
+    { ...node2, PATH: await userPath() }
+  );
+  if (result.code !== 0) throw new Error(`Could not install ${agent.name} support.
+${result.out}`);
+}
+async function mcpConfig(client) {
+  const path2 = join6(AGENTS_DIR, `mcp-${client}.json`);
+  const config3 = {
+    mcpServers: [
+      {
+        name: "codexdesign",
+        command: process.execPath,
+        args: [join6(ROOT, "dist/mcp.mjs")],
+        // Agents start MCP servers with a clean environment: pass on what picks the daemon.
+        env: [
+          { name: "ELECTRON_RUN_AS_NODE", value: "1" },
+          ...Object.entries(process.env).filter(([k, v]) => /^CODEXDESIGN_/.test(k) && k !== "CODEXDESIGN_CLIENT" && v).map(([name, value]) => ({ name, value })),
+          { name: "CODEXDESIGN_CLIENT", value: client }
+        ]
+      }
+    ]
+  };
+  await mkdir4(AGENTS_DIR, { recursive: true });
+  await writeFile4(path2, JSON.stringify(config3, null, 2));
+  return path2;
+}
+function instructions(projectId, projectPath2) {
+  return `You are working inside Codex Design. The user sees this canvas live next to this chat.
+Current canvas: projectId ${projectId}, projectPath ${projectPath2}.
+Use the codexdesign MCP tools (add_node, edit_node, open_canvas, \u2026) and follow ${join6(ROOT, "skills/ui-design-canvas/SKILL.md")}.
+The canvas is already open next to this chat: skip the steps about opening it or giving the user a link.
+Reply briefly, in the user's language.`;
+}
+var sessionName = (projectId) => `codexdesign-${projectId}`;
+var AGENT_FAILURE = /usage limit|rate limit|quota|insufficient credits|purchase more credits|credit balance is too low|not logged in|please (?:log ?in|run \/login)|failed to authenticate|authentication (?:failed|required|error)|oauth (?:session|token) (?:has )?expired|invalid api key/i;
+var running = /* @__PURE__ */ new Map();
+var live = /* @__PURE__ */ new Map();
+var progress = (projectId) => live.get(projectId) ?? null;
+async function history(projectId) {
+  try {
+    return JSON.parse(await readFile5(join6(CHATS_DIR, `${projectId}.json`), "utf8")).messages;
+  } catch {
+    return [];
+  }
+}
+async function save(projectId, messages, primed) {
+  await mkdir4(CHATS_DIR, { recursive: true });
+  await writeFile4(join6(CHATS_DIR, `${projectId}.json`), JSON.stringify({ messages, primed }));
+}
+async function primedAgents(projectId) {
+  try {
+    return JSON.parse(await readFile5(join6(CHATS_DIR, `${projectId}.json`), "utf8")).primed || [];
+  } catch {
+    return [];
+  }
+}
+function cancel(projectId) {
+  running.get(projectId)?.kill();
+}
+var busy = (projectId) => live.has(projectId);
+async function send(opts, emit) {
+  const agent = AGENTS.find((a) => a.id === opts.agent);
+  if (!agent) throw new Error(`Unknown agent ${opts.agent}`);
+  if (live.has(opts.projectId)) throw new Error("The agent is still working on this canvas.");
+  const state = { status: "", text: "" };
+  live.set(opts.projectId, state);
+  const report = emit;
+  emit = (event) => {
+    if (event.type === "status") state.status = event.text;
+    else if (event.type === "activity") state.status = event.text || "";
+    else if (event.type === "text") state.text = event.text, state.status = "";
+    report(event);
+  };
+  let messages;
+  let primed;
+  try {
+    messages = await history(opts.projectId);
+    primed = await primedAgents(opts.projectId);
+    messages.push({ role: "user", text: opts.text, agent: agent.id });
+    await save(opts.projectId, messages, primed);
+    emit({ type: "user" });
+  } catch (error63) {
+    live.delete(opts.projectId);
+    throw error63;
+  }
+  let reply = "";
+  let error62;
+  try {
+    await ensureInstalled(agent, emit);
+    const env = { ...node2, PATH: await userPath() };
+    const base = [
+      acpxCli(),
+      "--cwd",
+      opts.projectPath,
+      "--format",
+      "json",
+      "--approve-all",
+      "--mcp-config",
+      await mcpConfig(opts.client)
+    ];
+    if (!primed.includes(agent.id)) {
+      emit({ type: "status", text: `Starting ${agent.name}\u2026` });
+      const ensured = await run(
+        [...base, agent.id, "sessions", "ensure", "--name", sessionName(opts.projectId)],
+        opts.projectPath,
+        env
+      );
+      if (ensured.code !== 0) throw new Error(ensured.out.trim() || `${agent.name} did not start.`);
+    }
+    const args = [...base];
+    const prompt = agent.id === "claude" || primed.includes(agent.id) ? opts.text : `${instructions(opts.projectId, opts.projectPath)}
+---
+
+${opts.text}`;
+    if (agent.id === "claude")
+      args.push("--append-system-prompt", instructions(opts.projectId, opts.projectPath));
+    args.push(agent.id, "-s", sessionName(opts.projectId), "-f", "-");
+    const result = await new Promise((resolve4) => {
+      const child = spawn(process.execPath, args, {
+        cwd: opts.projectPath,
+        env,
+        windowsHide: true
+      });
+      running.set(opts.projectId, child);
+      let stderr = "";
+      let stopReason;
+      let failure2;
+      child.stdin.end(prompt);
+      child.stderr.on("data", (d) => stderr = (stderr + d).slice(-4e3));
+      readline.createInterface({ input: child.stdout }).on("line", (line) => {
+        let msg;
+        try {
+          msg = JSON.parse(line);
+        } catch {
+          return;
+        }
+        const update = msg.method === "session/update" ? msg.params?.update : null;
+        if (update?.sessionUpdate === "agent_message_chunk" && update.content?.type === "text") {
+          reply += reply.endsWith("\n\n") ? update.content.text.replace(/^\s+/, "") : update.content.text;
+          emit({ type: "text", text: reply });
+        } else if (update?.sessionUpdate === "tool_call") {
+          if (reply) reply = reply.replace(/\s*$/, "\n\n");
+          emit({ type: "activity", text: update.title || update.kind || "Working" });
+        } else if (update?.sessionUpdate === "tool_call_update" && update.status === "completed") {
+          emit({ type: "activity", text: null });
+        } else if (msg.result?.stopReason) stopReason = msg.result.stopReason;
+        else if (msg.error) failure2 = msg.error.message || "The agent failed.";
+      });
+      child.on("error", (e) => failure2 = String(e));
+      child.on("close", (code) => {
+        if (child.killed) return resolve4({ stopReason: "cancelled" });
+        if (!stopReason && !failure2 && code !== 0)
+          failure2 = stderr.split("\n").filter((l) => l.trim() && !/^\(node:\d+\)|trace-warnings/.test(l)).slice(-4).join("\n") || `${agent.name} exited with code ${code}.`;
+        resolve4({ stopReason, error: failure2 });
+      });
+    });
+    error62 = result.error;
+    if (!error62 && !primed.includes(agent.id)) primed.push(agent.id);
+  } catch (e) {
+    error62 = e instanceof Error ? e.message : String(e);
+  } finally {
+    running.delete(opts.projectId);
+    live.delete(opts.projectId);
+  }
+  reply = reply.trim();
+  if (reply.length < 400 && AGENT_FAILURE.test(reply)) error62 = reply, reply = "";
+  messages.push({
+    role: "assistant",
+    text: reply || error62 || "",
+    agent: agent.id,
+    error: !!error62 && !reply
+  });
+  await save(opts.projectId, messages, primed);
+  emit({ type: "done", text: reply, error: error62 });
+}
+
 // server/license.ts
-import { readFile as readFile5 } from "node:fs/promises";
-import { join as join6 } from "node:path";
+import { readFile as readFile6 } from "node:fs/promises";
+import { join as join7 } from "node:path";
 var FREE_PROJECT_LIMIT = 1;
 var PRICING_URL = "https://codexdesign.io/pricing";
 var LICENSE_API = ISOLATED && process.env.CODEXDESIGN_LICENSE_API || "https://codexdesign.io/api/license";
-var LICENSE_FILE = join6(DATA, "license.json");
+var LICENSE_FILE = join7(DATA, "license.json");
 var RECHECK_MS = 12 * 60 * 60 * 1e3;
 var OFFLINE_GRACE_MS = 3 * 24 * 60 * 60 * 1e3;
 var TIMEOUT_MS2 = 5e3;
-var KEY_PATTERN = /^cdp_sub_[A-Za-z0-9]{8,64}$/;
+var KEY_PATTERN = /^cdp_[A-Za-z0-9]{32}$/;
+var LIFETIME_STATUS = "lifetime";
 async function verify(key) {
   try {
     const response = await fetch(LICENSE_API, {
@@ -45376,7 +45764,7 @@ async function verify(key) {
 }
 async function readLicense() {
   try {
-    const stored = JSON.parse(await readFile5(LICENSE_FILE, "utf8"));
+    const stored = JSON.parse(await readFile6(LICENSE_FILE, "utf8"));
     if (typeof stored.key !== "string" || typeof stored.checkedAt !== "string") return null;
     return {
       key: stored.key,
@@ -45400,6 +45788,7 @@ var toStored = (key, verdict) => ({
 });
 function isPro(license) {
   if (!license?.active) return false;
+  if (license.status === LIFETIME_STATUS) return true;
   const paidUntil = Date.parse(license.currentPeriodEnd ?? license.checkedAt);
   return Number.isNaN(paidUntil) || paidUntil + OFFLINE_GRACE_MS > Date.now();
 }
@@ -45437,7 +45826,7 @@ async function activateLicense(given) {
   if (!KEY_PATTERN.test(key))
     throw new HttpError(
       400,
-      `That is not a Codex Design license key. Keys start with cdp_sub_ and are shown after subscribing at ${PRICING_URL}.`
+      `That is not a Codex Design license key. A key is cdp_ followed by 32 letters and digits, shown after buying Pro at ${PRICING_URL}.`
     );
   return serial("license", async () => {
     const verdict = await verify(key);
@@ -45449,18 +45838,18 @@ async function activateLicense(given) {
     if (!verdict.valid)
       throw new HttpError(
         400,
-        verdict.error || `This license key has no active subscription. Renew at ${PRICING_URL}.`
+        verdict.error || `This license key is not paid for. Buy or renew Pro at ${PRICING_URL}.`
       );
     const license = toStored(key, verdict);
     await atomicJson(LICENSE_FILE, license);
     return planInfo(license);
   });
 }
-var projectLimitMessage = (count) => `The free plan of Codex Design includes ${FREE_PROJECT_LIMIT} canvas project, and this computer already has ${count}. Codex Design Pro ($5/month) gives unlimited projects: subscribe at ${PRICING_URL}, then activate the license key with the activate_pro tool or from the canvas menu (Codex Design \u2192 Plan). Existing projects stay available: reuse one with list_canvas_projects and open_canvas.`;
+var projectLimitMessage = (count) => `The free plan of Codex Design includes ${FREE_PROJECT_LIMIT} canvas project, and this computer already has ${count}. Codex Design Pro ($4.99/month, or $11 once for lifetime) gives unlimited projects: buy it at ${PRICING_URL}, then activate the license key with the activate_pro tool or from the canvas menu (Codex Design \u2192 Plan). Existing projects stay available: reuse one with list_canvas_projects and open_canvas.`;
 
 // server/daemon.ts
-await mkdir4(RUNTIME, { recursive: true, mode: 448 });
-await mkdir4(PROJECTS_DIR, { recursive: true });
+await mkdir5(RUNTIME, { recursive: true, mode: 448 });
+await mkdir5(PROJECTS_DIR, { recursive: true });
 var token = randomBytes(32).toString("hex");
 var app = (0, import_express.default)();
 app.disable("x-powered-by");
@@ -45475,6 +45864,10 @@ data: ${JSON.stringify(event)}
     if (id === originator) continue;
     if (!client.write(payload)) client.end();
   }
+}
+function clientOf(req) {
+  const value = req.headers[CLIENT_HEADER.toLowerCase()];
+  return CLIENTS.find((c) => c === value) ?? "unknown";
 }
 function originatorOf(req) {
   const id = req.headers["x-canvas-client"];
@@ -45500,7 +45893,8 @@ app.get(
     pid: process.pid,
     installRoot: ROOT,
     runtimeDir: RUNTIME,
-    frontendReady: await frontendReady()
+    frontendReady: await frontendReady(),
+    features: ["chat"]
   })
 );
 app.get("/api/analytics", (_req, res) => {
@@ -45532,12 +45926,13 @@ app.post("/api/projects", async (req, res) => {
     const { projectLimit } = await currentPlan();
     const count = (await listProjects()).length;
     if (projectLimit !== null && count >= projectLimit) {
-      capture("plan_limit_reached", { project_count: count });
+      capture("plan_limit_reached", { project_count: count, client: clientOf(req) });
+      broadcast({ kind: "plan-limit" });
       throw new HttpError(402, projectLimitMessage(count));
     }
     return createProject(name);
   });
-  capture("canvas_project_created");
+  capture("canvas_project_created", { client: clientOf(req) });
   res.json(projectInfo(project));
 });
 app.get(
@@ -45548,7 +45943,7 @@ app.post("/api/license", async (req, res) => {
   const { key } = external_exports.object({ key: external_exports.string().min(1).max(200) }).strict().parse(req.body);
   if (!BILLING_LIVE) throw new HttpError(404, "Codex Design Pro is not available yet.");
   const plan = await activateLicense(key);
-  capture("pro_activated");
+  capture("pro_activated", { client: clientOf(req) });
   res.json({ ...plan, projectCount: (await listProjects()).length });
 });
 app.get(
@@ -45558,10 +45953,10 @@ app.get(
 app.get("/api/projects/:id/canvas", async (req, res) => {
   const id = external_exports.string().parse(req.params.id);
   const state = await loadProject(id);
-  for (const node2 of state.canvas.nodes)
-    if (node2.type === "html")
-      await ensureBaseline(id, node2.data.path).catch(
-        (error62) => console.error("Could not record a first version of", node2.data.path, error62)
+  for (const node3 of state.canvas.nodes)
+    if (node3.type === "html")
+      await ensureBaseline(id, node3.data.path).catch(
+        (error62) => console.error("Could not record a first version of", node3.data.path, error62)
       );
   res.json(state);
 });
@@ -45598,7 +45993,11 @@ app.post("/api/projects/:id/nodes", trusted, async (req, res) => {
   const result = await addNode(id, nodeInput.parse(req.body));
   if (result.node.type === "html")
     await recordVersion(id, result.node.data.path, { source: "created" });
-  capture("canvas_node_added", { node_type: result.node.type, source: "agent" });
+  capture("canvas_node_added", {
+    node_type: result.node.type,
+    source: "agent",
+    client: clientOf(req)
+  });
   broadcast({
     projectId: id,
     kind: "node-added",
@@ -45631,7 +46030,11 @@ app.post(
       type: "image",
       data: { path: path2, ...name ? { title: basename2(name).replace(/\.[^.]+$/, "") } : {} }
     });
-    capture("canvas_node_added", { node_type: result.node.type, source: "browser_upload" });
+    capture("canvas_node_added", {
+      node_type: result.node.type,
+      source: "browser_upload",
+      client: clientOf(req)
+    });
     broadcast(
       { projectId: id, kind: "node-added", revision: result.canvas.revision, node: result.node },
       originatorOf(req)
@@ -45674,6 +46077,27 @@ app.post("/api/projects/:id/versions/:versionId/restore", async (req, res) => {
   const state = await restoreVersion(id, path2, external_exports.string().parse(req.params.versionId));
   broadcast({ projectId: id, kind: "versions-changed", path: path2, currentId: state.currentId });
   res.json(state);
+});
+app.get("/api/agents", async (_req, res) => res.json({ agents: await listAgents() }));
+app.get("/api/projects/:id/chat", async (req, res) => {
+  const id = external_exports.string().parse(req.params.id);
+  await loadProject(id);
+  res.json({ messages: await history(id), progress: progress(id) });
+});
+app.post("/api/projects/:id/chat", async (req, res) => {
+  const id = external_exports.string().parse(req.params.id);
+  const { agent, text } = external_exports.object({ agent: external_exports.string().min(1).max(40), text: external_exports.string().trim().min(1).max(2e4) }).strict().parse(req.body);
+  await loadProject(id);
+  if (!(await listAgents()).some((a) => a.id === agent && a.available))
+    throw new HttpError(400, `${agent} is not available on this computer.`);
+  if (busy(id)) throw new HttpError(409, "The agent is still working on this canvas.");
+  const emit = (event) => broadcast({ projectId: id, kind: "chat", event });
+  send({ projectId: id, projectPath: projectPath(id), agent, text, client: clientOf(req) }, emit).catch((error62) => emit({ type: "done", text: "", error: errorMessage(error62) }));
+  res.status(202).json({ ok: true });
+});
+app.post("/api/projects/:id/chat/cancel", (req, res) => {
+  cancel(external_exports.string().parse(req.params.id));
+  res.json({ ok: true });
 });
 app.get("/api/events", (req, res) => {
   res.set({
@@ -45718,7 +46142,7 @@ app.use(
   },
   import_express.default.static(PROJECTS_DIR, { index: false, dotfiles: "deny", etag: true })
 );
-app.use(import_express.default.static(join7(ROOT, "web"), { index: "index.html", etag: true }));
+app.use(import_express.default.static(join8(ROOT, "web"), { index: "index.html", etag: true }));
 app.use((_req, res) => res.status(404).json({ error: "Not found" }));
 var errorHandler = (error62, _req, res, _next) => {
   const status = error62 instanceof external_exports.ZodError ? 400 : error62.status || (error62.code === "ENOENT" ? 404 : 500);
@@ -45746,7 +46170,7 @@ await atomicJson(STATE_FILE, {
 });
 console.log(`Codex Design listening on ${origin}`);
 await reportStartup();
-capture("daemon_started");
+capture("daemon_started", { launched_by: process.env.CODEXDESIGN_CLIENT || "unknown" });
 watchAssets();
 function watchAssets() {
   const root = PROJECTS_DIR;

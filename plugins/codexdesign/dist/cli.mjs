@@ -1,6 +1,7 @@
 import { createRequire as __createRequire } from 'node:module'; const require = __createRequire(import.meta.url);
 
 // shared/model.ts
+var CLIENT_HEADER = "X-Codexdesign-Client";
 function errorMessage(error) {
   return error instanceof Error ? error.message : String(error);
 }
@@ -30,7 +31,7 @@ var DATA = resolve(
   ISOLATED ? process.env.CODEXDESIGN_HOME : join(homedir(), ".codex-design-plugin")
 );
 var RUNTIME = join(DATA, "runtime");
-var BILLING_LIVE = ISOLATED && process.env.CODEXDESIGN_BILLING === "live";
+var BILLING_LIVE = !ISOLATED || process.env.CODEXDESIGN_BILLING === "live";
 var PREFERRED_PORT = ISOLATED && process.env.CODEXDESIGN_PORT ? Number(process.env.CODEXDESIGN_PORT) : 61974;
 if (!Number.isInteger(PREFERRED_PORT) || PREFERRED_PORT < 1024 || PREFERRED_PORT > 65535)
   throw new Error("CODEXDESIGN_PORT must be an integer between 1024 and 65535.");
@@ -244,7 +245,8 @@ async function ensureDaemon() {
     try {
       child = spawn(process.execPath, [join3(ROOT, "dist/daemon.mjs")], {
         cwd: ROOT,
-        env: process.env,
+        // Inside the desktop app process.execPath is the Electron binary: run it as plain Node.
+        env: process.versions.electron ? { ...process.env, ELECTRON_RUN_AS_NODE: "1" } : process.env,
         detached: true,
         windowsHide: true,
         stdio: ["ignore", log.fd, log.fd]
@@ -277,6 +279,8 @@ async function request(state, path, body, method = body === void 0 ? "GET" : "PO
     method,
     headers: {
       Authorization: `Bearer ${state.token}`,
+      // The CLI unless the process said otherwise (the MCP server, the desktop app).
+      [CLIENT_HEADER]: process.env.CODEXDESIGN_CLIENT || "cli",
       ...body === void 0 ? {} : { "Content-Type": "application/json" }
     },
     body: body === void 0 ? void 0 : JSON.stringify(body),

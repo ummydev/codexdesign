@@ -7196,6 +7196,7 @@ var require_dist = __commonJS({
 });
 
 // shared/model.ts
+var CLIENT_HEADER = "X-Codexdesign-Client";
 function errorMessage(error62) {
   return error62 instanceof Error ? error62.message : String(error62);
 }
@@ -36500,7 +36501,7 @@ var DATA = resolve(
   ISOLATED ? process.env.CODEXDESIGN_HOME : join(homedir(), ".codex-design-plugin")
 );
 var RUNTIME = join(DATA, "runtime");
-var BILLING_LIVE = ISOLATED && process.env.CODEXDESIGN_BILLING === "live";
+var BILLING_LIVE = !ISOLATED || process.env.CODEXDESIGN_BILLING === "live";
 var PREFERRED_PORT = ISOLATED && process.env.CODEXDESIGN_PORT ? Number(process.env.CODEXDESIGN_PORT) : 61974;
 if (!Number.isInteger(PREFERRED_PORT) || PREFERRED_PORT < 1024 || PREFERRED_PORT > 65535)
   throw new Error("CODEXDESIGN_PORT must be an integer between 1024 and 65535.");
@@ -36711,7 +36712,8 @@ async function ensureDaemon() {
     try {
       child = spawn(process.execPath, [join3(ROOT, "dist/daemon.mjs")], {
         cwd: ROOT,
-        env: process.env,
+        // Inside the desktop app process.execPath is the Electron binary: run it as plain Node.
+        env: process.versions.electron ? { ...process.env, ELECTRON_RUN_AS_NODE: "1" } : process.env,
         detached: true,
         windowsHide: true,
         stdio: ["ignore", log.fd, log.fd]
@@ -36744,6 +36746,8 @@ async function request(state, path2, body, method = body === void 0 ? "GET" : "P
     method,
     headers: {
       Authorization: `Bearer ${state.token}`,
+      // The CLI unless the process said otherwise (the MCP server, the desktop app).
+      [CLIENT_HEADER]: process.env.CODEXDESIGN_CLIENT || "cli",
       ...body === void 0 ? {} : { "Content-Type": "application/json" }
     },
     body: body === void 0 ? void 0 : JSON.stringify(body),
@@ -36780,6 +36784,7 @@ var nodePatch = external_exports.object({
 );
 
 // server/mcp.ts
+process.env.CODEXDESIGN_CLIENT ||= "plugin";
 var server = new McpServer(
   { name: "codexdesign", version: VERSION },
   {
@@ -36919,9 +36924,9 @@ if (BILLING_LIVE) {
   server.registerTool(
     "activate_pro",
     {
-      description: "Activate Codex Design Pro on this computer, which removes the one-project limit of the free plan. Pass the license key the user received after subscribing at https://codexdesign.io/pricing; it starts with cdp_sub_. Only use a key the user gave you. Returns the plan now in effect.",
+      description: "Activate Codex Design Pro on this computer, which removes the one-project limit of the free plan. Pass the license key the user received after buying Pro at https://codexdesign.io/pricing; it starts with cdp_. Only use a key the user gave you. Returns the plan now in effect.",
       inputSchema: {
-        licenseKey: external_exports.string().min(1).max(200).describe('The license key, e.g. "cdp_sub_1Q\u2026".')
+        licenseKey: external_exports.string().min(1).max(200).describe('The license key, e.g. "cdp_7Hq2\u2026".')
       },
       // It asks codexdesign.io whether the subscription is paid for.
       annotations: { ...writeAnnotations, idempotentHint: true, openWorldHint: true }
