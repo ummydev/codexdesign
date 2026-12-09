@@ -5456,10 +5456,10 @@ var require_raw_body = __commonJS({
       if (done) {
         return readStream(stream, encoding, length, limit, wrap(done));
       }
-      return new Promise(function executor(resolve4, reject) {
+      return new Promise(function executor(resolve5, reject) {
         readStream(stream, encoding, length, limit, function onRead(err, buf) {
           if (err) return reject(err);
-          resolve4(buf);
+          resolve5(buf);
         });
       });
     }
@@ -15471,7 +15471,7 @@ var require_type_is = __commonJS({
     module.exports = typeofrequest;
     module.exports.is = typeis;
     module.exports.hasBody = hasbody;
-    module.exports.normalize = normalize;
+    module.exports.normalize = normalize2;
     module.exports.match = mimeMatch;
     function typeis(value, types_) {
       if (value && typeof value === "object") {
@@ -15494,7 +15494,7 @@ var require_type_is = __commonJS({
       }
       var type;
       for (i = 0; i < types2.length; i++) {
-        if (mimeMatch(normalize(type = types2[i]), val)) {
+        if (mimeMatch(normalize2(type = types2[i]), val)) {
           return type[0] === "+" || type.indexOf("*") !== -1 ? val : type;
         }
       }
@@ -15509,7 +15509,7 @@ var require_type_is = __commonJS({
       var value = req.headers["content-type"];
       return typeis(value, types2);
     }
-    function normalize(type) {
+    function normalize2(type) {
       if (typeof type !== "string") {
         return false;
       }
@@ -15720,19 +15720,19 @@ var require_utils = __commonJS({
       const inflate = options?.inflate !== false;
       const limit = typeof options?.limit === "undefined" || options?.limit === null ? 102400 : bytes.parse(options.limit);
       const type = options?.type || defaultType;
-      const verify2 = options?.verify || false;
+      const verify3 = options?.verify || false;
       const defaultCharset = options?.defaultCharset || "utf-8";
       if (limit === null) {
         throw new TypeError(`option limit "${String(options.limit)}" is invalid`);
       }
-      if (verify2 !== false && typeof verify2 !== "function") {
+      if (verify3 !== false && typeof verify3 !== "function") {
         throw new TypeError("option verify must be function");
       }
       const shouldParse = typeof type !== "function" ? typeChecker(type) : type;
       return {
         inflate,
         limit,
-        verify: verify2,
+        verify: verify3,
         defaultCharset,
         shouldParse
       };
@@ -15790,7 +15790,7 @@ var require_read = __commonJS({
       let length;
       const opts = options;
       let stream;
-      const verify2 = opts.verify;
+      const verify3 = opts.verify;
       try {
         stream = contentstream(req, debug, opts.inflate);
         length = stream.length;
@@ -15799,7 +15799,7 @@ var require_read = __commonJS({
         return next(err);
       }
       opts.length = length;
-      opts.encoding = verify2 ? null : encoding;
+      opts.encoding = verify3 ? null : encoding;
       if (opts.encoding === null && encoding !== null && !iconv.encodingExists(encoding)) {
         return next(createError(415, 'unsupported charset "' + encoding.toUpperCase() + '"', {
           charset: encoding.toLowerCase(),
@@ -15827,10 +15827,10 @@ var require_read = __commonJS({
           });
           return;
         }
-        if (verify2) {
+        if (verify3) {
           try {
             debug("verify body");
-            verify2(req, res, body, encoding);
+            verify3(req, res, body, encoding);
           } catch (err) {
             next(createError(403, err, {
               body,
@@ -19041,11 +19041,11 @@ var require_view = __commonJS({
     var debug = require_src()("express:view");
     var path2 = __require("node:path");
     var fs = __require("node:fs");
-    var dirname5 = path2.dirname;
+    var dirname6 = path2.dirname;
     var basename3 = path2.basename;
     var extname = path2.extname;
-    var join9 = path2.join;
-    var resolve4 = path2.resolve;
+    var join10 = path2.join;
+    var resolve5 = path2.resolve;
     module.exports = View;
     function View(name, options) {
       var opts = options || {};
@@ -19079,8 +19079,8 @@ var require_view = __commonJS({
       debug('lookup "%s"', name);
       for (var i = 0; i < roots.length && !path3; i++) {
         var root = roots[i];
-        var loc = resolve4(root, name);
-        var dir = dirname5(loc);
+        var loc = resolve5(root, name);
+        var dir = dirname6(loc);
         var file2 = basename3(loc);
         path3 = this.resolve(dir, file2);
       }
@@ -19104,14 +19104,14 @@ var require_view = __commonJS({
       });
       sync = false;
     };
-    View.prototype.resolve = function resolve5(dir, file2) {
+    View.prototype.resolve = function resolve6(dir, file2) {
       var ext = this.ext;
-      var path3 = join9(dir, file2);
+      var path3 = join10(dir, file2);
       var stat2 = tryStat(path3);
       if (stat2 && stat2.isFile()) {
         return path3;
       }
-      path3 = join9(dir, basename3(file2, ext), "index" + ext);
+      path3 = join10(dir, basename3(file2, ext), "index" + ext);
       stat2 = tryStat(path3);
       if (stat2 && stat2.isFile()) {
         return path3;
@@ -21379,7 +21379,7 @@ var require_application = __commonJS({
     var compileETag = require_utils3().compileETag;
     var compileQueryParser = require_utils3().compileQueryParser;
     var compileTrust = require_utils3().compileTrust;
-    var resolve4 = __require("node:path").resolve;
+    var resolve5 = __require("node:path").resolve;
     var once = require_once();
     var Router = require_router();
     var slice = Array.prototype.slice;
@@ -21433,7 +21433,7 @@ var require_application = __commonJS({
       this.mountpath = "/";
       this.locals.settings = this.settings;
       this.set("view", View);
-      this.set("views", resolve4("views"));
+      this.set("views", resolve5("views"));
       this.set("jsonp callback name", "callback");
       if (env === "production") {
         this.enable("view cache");
@@ -23011,10 +23011,10 @@ var require_send = __commonJS({
     var Stream = __require("stream");
     var util = __require("util");
     var extname = path2.extname;
-    var join9 = path2.join;
-    var normalize = path2.normalize;
-    var resolve4 = path2.resolve;
-    var sep2 = path2.sep;
+    var join10 = path2.join;
+    var normalize2 = path2.normalize;
+    var resolve5 = path2.resolve;
+    var sep3 = path2.sep;
     var BYTES_RANGE_REGEXP = /^ *bytes=/;
     var MAX_MAXAGE = 60 * 60 * 24 * 365 * 1e3;
     var UP_PATH_REGEXP = /(?:^|[\\/])\.\.(?:[\\/]|$)/;
@@ -23042,7 +23042,7 @@ var require_send = __commonJS({
       this._maxage = opts.maxAge || opts.maxage;
       this._maxage = typeof this._maxage === "string" ? ms(this._maxage) : Number(this._maxage);
       this._maxage = !isNaN(this._maxage) ? Math.min(Math.max(0, this._maxage), MAX_MAXAGE) : 0;
-      this._root = opts.root ? resolve4(opts.root) : null;
+      this._root = opts.root ? resolve5(opts.root) : null;
     }
     util.inherits(SendStream, Stream);
     SendStream.prototype.error = function error62(status, err) {
@@ -23175,23 +23175,23 @@ var require_send = __commonJS({
       var parts;
       if (root !== null) {
         if (path3) {
-          path3 = normalize("." + sep2 + path3);
+          path3 = normalize2("." + sep3 + path3);
         }
         if (UP_PATH_REGEXP.test(path3)) {
           debug('malicious path "%s"', path3);
           this.error(403);
           return res;
         }
-        parts = path3.split(sep2);
-        path3 = normalize(join9(root, path3));
+        parts = path3.split(sep3);
+        path3 = normalize2(join10(root, path3));
       } else {
         if (UP_PATH_REGEXP.test(path3)) {
           debug('malicious path "%s"', path3);
           this.error(403);
           return res;
         }
-        parts = normalize(path3).split(sep2);
-        path3 = resolve4(path3);
+        parts = normalize2(path3).split(sep3);
+        path3 = resolve5(path3);
       }
       if (containsDotFile(parts)) {
         debug('%s dotfile "%s"', this._dotfiles, path3);
@@ -23284,7 +23284,7 @@ var require_send = __commonJS({
       var self = this;
       debug('stat "%s"', path3);
       fs.stat(path3, function onstat(err, stat2) {
-        var pathEndsWithSep = path3[path3.length - 1] === sep2;
+        var pathEndsWithSep = path3[path3.length - 1] === sep3;
         if (err && err.code === "ENOENT" && !extname(path3) && !pathEndsWithSep) {
           return next(err);
         }
@@ -23316,7 +23316,7 @@ var require_send = __commonJS({
           if (err) return self.onStatError(err);
           return self.error(404);
         }
-        var p = join9(path3, self._index[i]);
+        var p = join10(path3, self._index[i]);
         debug('stat "%s"', p);
         fs.stat(p, function(err2, stat2) {
           if (err2) return next(err2);
@@ -23569,7 +23569,7 @@ var require_response = __commonJS({
     var cookie = require_cookie();
     var send2 = require_send();
     var extname = path2.extname;
-    var resolve4 = path2.resolve;
+    var resolve5 = path2.resolve;
     var vary = require_vary();
     var { Buffer: Buffer2 } = __require("node:buffer");
     var res = Object.create(http.ServerResponse.prototype);
@@ -23745,7 +23745,7 @@ var require_response = __commonJS({
         }
       });
     };
-    res.download = function download(path3, filename, options, callback) {
+    res.download = function download2(path3, filename, options, callback) {
       var done = callback;
       var name = filename;
       var opts = options || null;
@@ -23775,7 +23775,7 @@ var require_response = __commonJS({
       }
       opts = Object.create(opts);
       opts.headers = headers;
-      var fullPath = !opts.root ? resolve4(path3) : path3;
+      var fullPath = !opts.root ? resolve5(path3) : path3;
       return this.sendFile(fullPath, opts, done);
     };
     res.contentType = res.type = function contentType(type) {
@@ -24024,7 +24024,7 @@ var require_serve_static = __commonJS({
     var encodeUrl = require_encodeurl();
     var escapeHtml = require_escape_html();
     var parseUrl = require_parseurl();
-    var resolve4 = __require("path").resolve;
+    var resolve5 = __require("path").resolve;
     var send2 = require_send();
     var url2 = __require("url");
     module.exports = serveStatic;
@@ -24043,7 +24043,7 @@ var require_serve_static = __commonJS({
         throw new TypeError("option setHeaders must be function");
       }
       opts.maxage = opts.maxage || opts.maxAge || 0;
-      opts.root = resolve4(root);
+      opts.root = resolve5(root);
       var onDirectory = redirect ? createRedirectDirectoryListener() : createNotFoundDirectoryListener();
       return function serveStatic2(req, res, next) {
         if (req.method !== "GET" && req.method !== "HEAD") {
@@ -24183,9 +24183,9 @@ function errorCode(error62) {
 var import_express = __toESM(require_express2(), 1);
 import { createServer } from "node:http";
 import { watch } from "node:fs";
-import { mkdir as mkdir5, realpath as realpath2, unlink } from "node:fs/promises";
-import { basename as basename2, join as join8, resolve as resolve3, relative as relative2, isAbsolute as isAbsolute2, sep } from "node:path";
-import { randomBytes } from "node:crypto";
+import { mkdir as mkdir6, realpath as realpath2, unlink } from "node:fs/promises";
+import { basename as basename2, join as join9, resolve as resolve4, relative as relative2, isAbsolute as isAbsolute3, sep as sep2 } from "node:path";
+import { randomBytes as randomBytes2 } from "node:crypto";
 
 // node_modules/zod/v4/classic/external.js
 var external_exports = {};
@@ -29213,7 +29213,7 @@ var recursive = /* @__PURE__ */ new WeakMap();
 var NONE = 0;
 var ASSUMED = 1;
 var PROVEN = 2;
-function isRecursive(inst, stack, resolve4) {
+function isRecursive(inst, stack, resolve5) {
   const cached2 = recursive.get(inst);
   if (cached2 !== void 0)
     return cached2 ? PROVEN : NONE;
@@ -29223,7 +29223,7 @@ function isRecursive(inst, stack, resolve4) {
   let result = NONE;
   const check2 = (child) => {
     if (result !== PROVEN && child?._zod) {
-      const answer = isRecursive(child, stack, resolve4);
+      const answer = isRecursive(child, stack, resolve5);
       if (answer > result)
         result = answer;
     }
@@ -29234,7 +29234,7 @@ function isRecursive(inst, stack, resolve4) {
       const desc = Object.getOwnPropertyDescriptor(sh, key);
       if (spread && !desc.enumerable)
         continue;
-      const child = desc.get ? ASSUMED : desc.value?._zod ? isRecursive(desc.value, stack, resolve4) : NONE;
+      const child = desc.get ? ASSUMED : desc.value?._zod ? isRecursive(desc.value, stack, resolve5) : NONE;
       if (child > answer)
         answer = child;
     }
@@ -29298,7 +29298,7 @@ function isRecursive(inst, stack, resolve4) {
       break;
     // `$ZodLazy` caches its inner on the def, so a resolved edge is followed exactly
     case "lazy": {
-      const inner = def._cachedInner ?? (resolve4 ? inst._zod.innerType : void 0);
+      const inner = def._cachedInner ?? (resolve5 ? inst._zod.innerType : void 0);
       merge2(inner ? isRecursive(inner, stack, false) : ASSUMED);
       break;
     }
@@ -43906,6 +43906,7 @@ var PROJECTS_DIR = resolve(
   config2.defaultProjectDataDir.replace(/^~(?=$|[\\/])/, homedir())
 );
 var STATE_FILE = join(RUNTIME, "daemon.json");
+var AUTO_UPDATE = config2.autoUpdate !== false && process.env.CODEXDESIGN_AUTO_UPDATE !== "0";
 var VERSION = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8")).version;
 var BUILD_ID = (() => {
   try {
@@ -43981,14 +43982,14 @@ async function frontendReady() {
 async function listenOnAvailablePort(server2) {
   for (let port2 = PREFERRED_PORT; port2 <= 65535; port2++) {
     try {
-      await new Promise((resolve4, reject) => {
+      await new Promise((resolve5, reject) => {
         const failed = (error62) => {
           server2.off("listening", ready);
           reject(error62);
         };
         const ready = () => {
           server2.off("error", failed);
-          resolve4();
+          resolve5();
         };
         server2.once("error", failed);
         server2.once("listening", ready);
@@ -44006,6 +44007,16 @@ async function listenOnAvailablePort(server2) {
   }
   throw new Error(`No available loopback port between ${PREFERRED_PORT} and 65535.`);
 }
+
+// server/update.ts
+import { spawn } from "node:child_process";
+import { createHash, createPublicKey, randomBytes, verify } from "node:crypto";
+import { existsSync as existsSync2, readdirSync, readFileSync as readFileSync2 } from "node:fs";
+import { mkdir as mkdir2, readdir, readFile as readFile3, rename as rename2, rm, writeFile as writeFile2 } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { dirname as dirname2, isAbsolute, join as join4, normalize, resolve as resolve3, sep } from "node:path";
+import { setTimeout as sleep } from "node:timers/promises";
+import { gunzipSync } from "node:zlib";
 
 // server/telemetry.ts
 import { existsSync } from "node:fs";
@@ -44089,15 +44100,191 @@ async function reportStartup() {
   }
 }
 
+// server/update.ts
+var VERSIONS_DIR = join4(DATA, "versions");
+var MANIFEST_URL = ISOLATED ? process.env.CODEXDESIGN_UPDATE_URL || "" : "https://github.com/ummydev/codexdesign/releases/download/runtime/runtime.json";
+var PUBLIC_KEY = createPublicKey(
+  ISOLATED && process.env.CODEXDESIGN_UPDATE_PUBLIC_KEY || "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAou2S1RNzp8/iL2q1pteB9OA9GGZ4ZzUsAODmzmcFPZU=\n-----END PUBLIC KEY-----\n"
+);
+var FIRST_CHECK_MS = 60 * 1e3;
+var CHECK_MS = 6 * 60 * 60 * 1e3;
+var MAX_BUNDLE_BYTES = 80 * 1024 * 1024;
+var VERIFIED = ".verified";
+var VERSION_PATTERN = /^\d+\.\d+\.\d+$/;
+var signedText = (version2, sha256) => `codexdesign-runtime
+${version2}
+${sha256}
+`;
+function compareVersions(a, b) {
+  const x = a.split(".").map(Number);
+  const y = b.split(".").map(Number);
+  for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] - y[i];
+  return 0;
+}
+function newestRuntime(than = VERSION) {
+  if (!AUTO_UPDATE) return null;
+  let best = null;
+  let names = [];
+  try {
+    names = readdirSync(VERSIONS_DIR);
+  } catch {
+    return null;
+  }
+  for (const name of names) {
+    if (!VERSION_PATTERN.test(name)) continue;
+    const root = join4(VERSIONS_DIR, name);
+    try {
+      if (!existsSync2(join4(root, VERIFIED)) || !existsSync2(join4(root, "dist/daemon.mjs"))) continue;
+      const version2 = JSON.parse(readFileSync2(join4(root, "package.json"), "utf8")).version;
+      if (version2 !== name || compareVersions(version2, than) <= 0) continue;
+      if (!best || compareVersions(version2, best.version) > 0) best = { root, version: version2 };
+    } catch {
+    }
+  }
+  return best;
+}
+async function fetchManifest() {
+  if (!MANIFEST_URL) return null;
+  const response = await fetch(MANIFEST_URL, { signal: AbortSignal.timeout(15e3) });
+  if (!response.ok) throw new Error(`Update check failed: HTTP ${response.status}`);
+  const manifest = await response.json();
+  if (!VERSION_PATTERN.test(manifest.version) || !/^https:\/\//.test(manifest.url) || !/^[0-9a-f]{64}$/.test(manifest.sha256) || !Number.isSafeInteger(manifest.size) || manifest.size <= 0 || manifest.size > MAX_BUNDLE_BYTES || typeof manifest.signature !== "string")
+    throw new Error("Update manifest is malformed.");
+  return manifest;
+}
+async function download(manifest) {
+  const response = await fetch(manifest.url, { signal: AbortSignal.timeout(10 * 60 * 1e3) });
+  if (!response.ok) throw new Error(`Update download failed: HTTP ${response.status}`);
+  const bytes = Buffer.from(await response.arrayBuffer());
+  if (bytes.length !== manifest.size) throw new Error("Update download has the wrong size.");
+  const sha256 = createHash("sha256").update(bytes).digest("hex");
+  if (sha256 !== manifest.sha256) throw new Error("Update download has the wrong checksum.");
+  const signed = verify(
+    null,
+    Buffer.from(signedText(manifest.version, sha256)),
+    PUBLIC_KEY,
+    Buffer.from(manifest.signature, "base64")
+  );
+  if (!signed) throw new Error("Update signature is not valid; the download was discarded.");
+  return bytes;
+}
+async function unpack(bytes, version2, target) {
+  const bundle = JSON.parse(gunzipSync(bytes).toString("utf8"));
+  if (bundle.version !== version2) throw new Error("Update bundle version does not match.");
+  for (const [path2, data] of Object.entries(bundle.files)) {
+    const clean = normalize(path2);
+    if (isAbsolute(clean) || clean.startsWith("..") || clean.split(sep).includes(".."))
+      throw new Error(`Update bundle has an unsafe path: ${path2}`);
+    const file2 = join4(target, clean);
+    await mkdir2(dirname2(file2), { recursive: true });
+    await writeFile2(file2, Buffer.from(data, "base64"));
+  }
+  const pkg = JSON.parse(await readFile3(join4(target, "package.json"), "utf8"));
+  if (pkg.version !== version2) throw new Error("Update package.json version does not match.");
+}
+async function smokeTest(root, version2) {
+  const home = join4(tmpdir(), `codexdesign-update-${randomBytes(6).toString("hex")}`);
+  const port2 = String(2e4 + Math.floor(Math.random() * 1e4));
+  const child = spawn(process.execPath, [join4(root, "dist/daemon.mjs")], {
+    cwd: root,
+    env: {
+      ...process.env,
+      ...process.versions.electron ? { ELECTRON_RUN_AS_NODE: "1" } : {},
+      CODEXDESIGN_MODE: "test",
+      CODEXDESIGN_HOME: home,
+      CODEXDESIGN_CONFIG: join4(home, "config.json"),
+      CODEXDESIGN_PORT: port2,
+      CODEXDESIGN_UPDATE_URL: ""
+    },
+    stdio: "ignore",
+    windowsHide: true
+  });
+  try {
+    for (let i = 0; i < 300; i++) {
+      if (child.exitCode !== null) break;
+      try {
+        const state = JSON.parse(
+          await readFile3(join4(home, "runtime/daemon.json"), "utf8")
+        );
+        const health = await probe(state.origin);
+        if (health?.version === version2 && health.frontendReady) return;
+      } catch {
+      }
+      await sleep(100);
+    }
+    throw new Error(`Codex Design ${version2} did not start in a test run.`);
+  } finally {
+    child.kill();
+    await rm(home, { recursive: true, force: true }).catch(() => {
+    });
+  }
+}
+async function prune() {
+  let names = [];
+  try {
+    names = await readdir(VERSIONS_DIR);
+  } catch {
+    return;
+  }
+  const kept = names.filter((name) => VERSION_PATTERN.test(name)).sort((a, b) => compareVersions(b, a)).slice(0, 2);
+  for (const name of names) {
+    const path2 = join4(VERSIONS_DIR, name);
+    if (kept.includes(name) || resolve3(path2) === resolve3(ROOT)) continue;
+    await rm(path2, { recursive: true, force: true }).catch(() => {
+    });
+  }
+}
+var checking = false;
+async function checkForUpdate() {
+  if (!AUTO_UPDATE || !MANIFEST_URL || checking) return null;
+  checking = true;
+  try {
+    const manifest = await fetchManifest();
+    if (!manifest) return null;
+    const have = newestRuntime()?.version ?? VERSION;
+    if (compareVersions(manifest.version, have) <= 0) return null;
+    const bytes = await download(manifest);
+    await mkdir2(VERSIONS_DIR, { recursive: true });
+    const staging = join4(VERSIONS_DIR, `.staging-${randomBytes(6).toString("hex")}`);
+    try {
+      await unpack(bytes, manifest.version, staging);
+      await smokeTest(staging, manifest.version);
+      await writeFile2(join4(staging, VERIFIED), (/* @__PURE__ */ new Date()).toISOString() + "\n");
+      const target = join4(VERSIONS_DIR, manifest.version);
+      await rm(target, { recursive: true, force: true });
+      await rename2(staging, target);
+    } finally {
+      await rm(staging, { recursive: true, force: true }).catch(() => {
+      });
+    }
+    capture("update_downloaded", { from: VERSION, to: manifest.version });
+    console.log(
+      `Codex Design ${manifest.version} is ready; it loads the next time Codex Design starts.`
+    );
+    return manifest.version;
+  } finally {
+    checking = false;
+    await prune();
+  }
+}
+function scheduleUpdates() {
+  if (!AUTO_UPDATE || !MANIFEST_URL) return;
+  const run2 = () => checkForUpdate().catch(
+    (error62) => console.error("Codex Design update check failed:", errorMessage(error62))
+  );
+  setTimeout(run2, ISOLATED ? 1e3 : FIRST_CHECK_MS).unref();
+  setInterval(run2, CHECK_MS).unref();
+}
+
 // server/versions.ts
-import { mkdir as mkdir3, readFile as readFile4, readdir as readdir2, rm, writeFile as writeFile3, rename as rename3 } from "node:fs/promises";
-import { createHash as createHash2, randomUUID as randomUUID3 } from "node:crypto";
-import { dirname as dirname3, join as join5, posix as posix2 } from "node:path";
+import { mkdir as mkdir4, readFile as readFile5, readdir as readdir3, rm as rm2, writeFile as writeFile4, rename as rename4 } from "node:fs/promises";
+import { createHash as createHash3, randomUUID as randomUUID3 } from "node:crypto";
+import { dirname as dirname4, join as join6, posix as posix2 } from "node:path";
 
 // server/storage.ts
-import { mkdir as mkdir2, readFile as readFile3, writeFile as writeFile2, rename as rename2, readdir, realpath, stat } from "node:fs/promises";
-import { basename, dirname as dirname2, isAbsolute, join as join4, posix, relative } from "node:path";
-import { createHash, randomUUID as randomUUID2 } from "node:crypto";
+import { mkdir as mkdir3, readFile as readFile4, writeFile as writeFile3, rename as rename3, readdir as readdir2, realpath, stat } from "node:fs/promises";
+import { basename, dirname as dirname3, isAbsolute as isAbsolute2, join as join5, posix, relative } from "node:path";
+import { createHash as createHash2, randomUUID as randomUUID2 } from "node:crypto";
 
 // node_modules/image-size/dist/esm/types/utils.js
 var decoder = new TextDecoder();
@@ -45112,15 +45299,15 @@ var HttpError = class extends Error {
   }
   status;
 };
-var readJson = async (path2) => JSON.parse(await readFile3(path2, "utf8"));
+var readJson = async (path2) => JSON.parse(await readFile4(path2, "utf8"));
 async function atomicJson(path2, data) {
   const tmp = `${path2}.${randomUUID2()}.tmp`;
-  await writeFile2(tmp, JSON.stringify(data, null, 2) + "\n", { mode: 384 });
-  await rename2(tmp, path2);
+  await writeFile3(tmp, JSON.stringify(data, null, 2) + "\n", { mode: 384 });
+  await rename3(tmp, path2);
 }
 function projectPath(id) {
   if (!/^[a-z0-9][a-z0-9-]{0,95}$/.test(id)) throw new HttpError(400, "Invalid project ID");
-  return join4(PROJECTS_DIR, id);
+  return join5(PROJECTS_DIR, id);
 }
 var queues = /* @__PURE__ */ new Map();
 function serial(key, operation) {
@@ -45136,7 +45323,7 @@ function serial(key, operation) {
 async function createProject(name) {
   const id = randomUUID2();
   const dir = projectPath(id);
-  await mkdir2(join4(dir, "asset"), { recursive: true });
+  await mkdir3(join5(dir, "asset"), { recursive: true });
   const project = {
     schemaVersion: 1,
     id,
@@ -45144,18 +45331,18 @@ async function createProject(name) {
     createdAt: (/* @__PURE__ */ new Date()).toISOString()
   };
   const canvas = { schemaVersion: 1, revision: 0, nodes: [], edges: [], viewport: null };
-  await atomicJson(join4(dir, "canvas.json"), canvas);
-  await atomicJson(join4(dir, "manifest.json"), project);
+  await atomicJson(join5(dir, "canvas.json"), canvas);
+  await atomicJson(join5(dir, "manifest.json"), project);
   return project;
 }
 async function listProjects() {
-  await mkdir2(PROJECTS_DIR, { recursive: true });
-  const entries = await readdir(PROJECTS_DIR, { withFileTypes: true });
+  await mkdir3(PROJECTS_DIR, { recursive: true });
+  const entries = await readdir2(PROJECTS_DIR, { withFileTypes: true });
   const projects = [];
   for (const entry of entries)
     if (entry.isDirectory()) {
       try {
-        projects.push(await readJson(join4(projectPath(entry.name), "manifest.json")));
+        projects.push(await readJson(join5(projectPath(entry.name), "manifest.json")));
       } catch {
       }
     }
@@ -45165,8 +45352,8 @@ async function loadProject(id) {
   try {
     const dir = projectPath(id);
     const [project, canvas] = await Promise.all([
-      readJson(join4(dir, "manifest.json")),
-      readJson(join4(dir, "canvas.json"))
+      readJson(join5(dir, "manifest.json")),
+      readJson(join5(dir, "canvas.json"))
     ]);
     return { project, canvas };
   } catch (error62) {
@@ -45191,35 +45378,35 @@ function imageDimensions(buffer) {
 }
 async function storeImage(id, buffer) {
   const { type } = imageDimensions(buffer);
-  const hash2 = createHash("sha256").update(buffer).digest("hex");
+  const hash2 = createHash2("sha256").update(buffer).digest("hex");
   const path2 = `asset/${hash2}.${type === "jpg" ? "jpeg" : type}`;
-  await writeFile2(join4(projectPath(id), path2), buffer, { mode: 384 });
+  await writeFile3(join5(projectPath(id), path2), buffer, { mode: 384 });
   return path2;
 }
 async function resolveNodePath(id, type, given) {
   const root = await realpath(projectPath(id));
   let path2 = given.trim();
-  if (isAbsolute(path2)) {
+  if (isAbsolute2(path2)) {
     const inside2 = relative(root, await realpath(path2).catch(() => path2));
-    if (inside2.startsWith("..") || isAbsolute(inside2)) {
+    if (inside2.startsWith("..") || isAbsolute2(inside2)) {
       if (type === "html")
         throw new HttpError(
           400,
-          `HTML files must be written inside ${join4(root, "asset")}; pass a path relative to ${root}`
+          `HTML files must be written inside ${join5(root, "asset")}; pass a path relative to ${root}`
         );
       const file3 = await stat(path2).catch(() => null);
       if (!file3?.isFile()) throw new HttpError(400, `Image not found: ${path2}`);
       if (file3.size > MAX_IMAGE_BYTES) throw new HttpError(400, "Image must be at most 40 MB");
-      return storeImage(id, await readFile3(path2));
+      return storeImage(id, await readFile4(path2));
     }
     path2 = inside2;
   }
   path2 = posix.normalize(path2.replaceAll("\\", "/"));
   if (!path2.startsWith("asset/") || path2.split("/").some((part) => part.startsWith(".")))
     throw new HttpError(400, `data.path must be inside asset/, relative to ${root}: ${given}`);
-  const target = await realpath(join4(root, path2)).catch(() => null);
+  const target = await realpath(join5(root, path2)).catch(() => null);
   const inside = target && relative(root, target);
-  if (!inside || inside.startsWith("..") || isAbsolute(inside))
+  if (!inside || inside.startsWith("..") || isAbsolute2(inside))
     throw new HttpError(400, `File not found in the project: ${path2}`);
   const file2 = await stat(target);
   if (!file2.isFile()) throw new HttpError(400, `Not a file: ${path2}`);
@@ -45227,22 +45414,22 @@ async function resolveNodePath(id, type, given) {
     throw new HttpError(400, "An HTML node needs a .html file");
   if (type === "html" && file2.size > MAX_HTML_BYTES)
     throw new HttpError(400, "HTML must be at most 5 MB");
-  if (type === "image") imageDimensions(await readFile3(target));
+  if (type === "image") imageDimensions(await readFile4(target));
   return path2;
 }
 async function writeHtmlAsset(id, path2, html) {
   if (Buffer.byteLength(html) > MAX_HTML_BYTES)
     throw new HttpError(400, "HTML must be at most 5 MB");
   const relativePath = await resolveNodePath(id, "html", path2);
-  const target = join4(projectPath(id), relativePath);
-  const tmp = join4(dirname2(target), `.${basename(target)}.${randomUUID2()}.tmp`);
-  await writeFile2(tmp, html, { mode: 384 });
-  await rename2(tmp, target);
+  const target = join5(projectPath(id), relativePath);
+  const tmp = join5(dirname3(target), `.${basename(target)}.${randomUUID2()}.tmp`);
+  await writeFile3(tmp, html, { mode: 384 });
+  await rename3(tmp, target);
   return relativePath;
 }
 async function defaultSize(id, { type, data }) {
   if (type === "html") return { width: 800, height: 600 };
-  const image = imageDimensions(await readFile3(join4(projectPath(id), data.path)));
+  const image = imageDimensions(await readFile4(join5(projectPath(id), data.path)));
   const scale = Math.min(1, 480 / image.width, 440 / image.height);
   return { width: image.width * scale, height: image.height * scale };
 }
@@ -45294,7 +45481,7 @@ async function addNode(id, input2) {
     );
     canvas.nodes.push(node3);
     canvas.revision += 1;
-    await atomicJson(join4(projectPath(id), "canvas.json"), canvas);
+    await atomicJson(join5(projectPath(id), "canvas.json"), canvas);
     return { project, canvas, node: node3 };
   });
 }
@@ -45323,7 +45510,7 @@ async function editNode(id, nodeId, patch) {
     );
     canvas.nodes[index] = node3;
     canvas.revision += 1;
-    await atomicJson(join4(projectPath(id), "canvas.json"), canvas);
+    await atomicJson(join5(projectPath(id), "canvas.json"), canvas);
     return { project, canvas, node: node3 };
   });
 }
@@ -45338,7 +45525,7 @@ async function patchCanvas(id, patch) {
       if (item.height !== void 0) node3.data.height = Math.round(item.height);
     }
     canvas.revision += 1;
-    await atomicJson(join4(projectPath(id), "canvas.json"), canvas);
+    await atomicJson(join5(projectPath(id), "canvas.json"), canvas);
     return canvas;
   });
 }
@@ -45347,11 +45534,11 @@ async function patchCanvas(id, patch) {
 var HISTORY = ".versions";
 var AUTO_LIMIT = 100;
 var MERGE_WINDOW = 9e4;
-var historyRoot = (id) => join5(projectPath(id), HISTORY);
-var indexPath = (id, path2) => join5(historyRoot(id), `${path2}.json`);
-var objectPath = (id, hash2) => join5(historyRoot(id), "objects", hash2.slice(0, 2), `${hash2}.html`);
+var historyRoot = (id) => join6(projectPath(id), HISTORY);
+var indexPath = (id, path2) => join6(historyRoot(id), `${path2}.json`);
+var objectPath = (id, hash2) => join6(historyRoot(id), "objects", hash2.slice(0, 2), `${hash2}.html`);
 var isVersioned = (path2) => /\.html?$/i.test(path2);
-var hashOf = (content) => createHash2("sha256").update(content).digest("hex");
+var hashOf = (content) => createHash3("sha256").update(content).digest("hex");
 async function readIndex(id, path2) {
   return await readJson(indexPath(id, path2)).catch(() => ({
     path: path2,
@@ -45361,18 +45548,18 @@ async function readIndex(id, path2) {
 }
 async function writeIndex(id, state) {
   const file2 = indexPath(id, state.path);
-  await mkdir3(dirname3(file2), { recursive: true });
+  await mkdir4(dirname4(file2), { recursive: true });
   await atomicWrite(file2, JSON.stringify(state, null, 2) + "\n");
 }
 async function atomicWrite(file2, content) {
-  const tmp = join5(dirname3(file2), `.${randomUUID3()}.tmp`);
-  await writeFile3(tmp, content, { mode: 384 });
-  await rename3(tmp, file2);
+  const tmp = join6(dirname4(file2), `.${randomUUID3()}.tmp`);
+  await writeFile4(tmp, content, { mode: 384 });
+  await rename4(tmp, file2);
 }
 async function recordVersion(id, path2, options) {
   if (!isVersioned(path2)) throw new HttpError(400, "Only HTML pages have versions");
   return serial(`${id}:versions:${path2}`, async () => {
-    const content = options.content ?? await readFile4(join5(projectPath(id), path2), "utf8").catch(() => null);
+    const content = options.content ?? await readFile5(join6(projectPath(id), path2), "utf8").catch(() => null);
     if (content === null) return readIndex(id, path2);
     const state = await readIndex(id, path2);
     const hash2 = hashOf(content);
@@ -45385,8 +45572,8 @@ async function recordVersion(id, path2, options) {
       await writeIndex(id, state);
       return state;
     }
-    await mkdir3(dirname3(objectPath(id, hash2)), { recursive: true });
-    await writeFile3(objectPath(id, hash2), content, { mode: 384 });
+    await mkdir4(dirname4(objectPath(id, hash2)), { recursive: true });
+    await writeFile4(objectPath(id, hash2), content, { mode: 384 });
     const merges = head !== void 0 && head.id === state.currentId && head.source === options.source && !head.label && options.source !== "manual" && Date.now() - Date.parse(head.createdAt) < MERGE_WINDOW;
     const version2 = {
       id: `v${(state.versions.at(-1)?.number ?? 0) + (merges ? 0 : 1)}`,
@@ -45401,13 +45588,13 @@ async function recordVersion(id, path2, options) {
     if (merges) state.versions[state.versions.length - 1] = { ...head, ...version2 };
     else state.versions.push(version2);
     state.currentId = version2.id;
-    prune(state);
+    prune2(state);
     await writeIndex(id, state);
     await collectGarbage(id);
     return state;
   });
 }
-function prune(state) {
+function prune2(state) {
   const droppable = state.versions.filter(
     (version2) => !version2.label && version2.source !== "manual" && version2.id !== state.currentId
   );
@@ -45420,9 +45607,9 @@ async function collectGarbage(id) {
   const root = historyRoot(id);
   const kept = /* @__PURE__ */ new Set();
   const walk = async (dir) => {
-    for (const entry of await readdir2(dir, { withFileTypes: true }).catch(() => [])) {
+    for (const entry of await readdir3(dir, { withFileTypes: true }).catch(() => [])) {
       if (entry.name === "objects") continue;
-      const full = join5(dir, entry.name);
+      const full = join6(dir, entry.name);
       if (entry.isDirectory()) await walk(full);
       else if (entry.name.endsWith(".json")) {
         const state = await readJson(full).catch(() => null);
@@ -45431,11 +45618,11 @@ async function collectGarbage(id) {
     }
   };
   await walk(root);
-  const objects = join5(root, "objects");
-  for (const bucket of await readdir2(objects, { withFileTypes: true }).catch(() => [])) {
+  const objects = join6(root, "objects");
+  for (const bucket of await readdir3(objects, { withFileTypes: true }).catch(() => [])) {
     if (!bucket.isDirectory()) continue;
-    for (const file2 of await readdir2(join5(objects, bucket.name)).catch(() => [])) {
-      if (!kept.has(file2.replace(/\.html$/, ""))) await rm(join5(objects, bucket.name, file2));
+    for (const file2 of await readdir3(join6(objects, bucket.name)).catch(() => [])) {
+      if (!kept.has(file2.replace(/\.html$/, ""))) await rm2(join6(objects, bucket.name, file2));
     }
   }
 }
@@ -45452,19 +45639,19 @@ async function restoreVersion(id, path2, versionId) {
   const state = await readIndex(id, path2);
   const version2 = state.versions.find((entry) => entry.id === versionId);
   if (!version2) throw new HttpError(404, `No version ${versionId} for ${path2}`);
-  const content = await readFile4(objectPath(id, version2.hash), "utf8").catch(() => {
+  const content = await readFile5(objectPath(id, version2.hash), "utf8").catch(() => {
     throw new HttpError(410, "\u8FD9\u4E2A\u7248\u672C\u7684\u5185\u5BB9\u5DF2\u88AB\u6E05\u7406");
   });
-  const file2 = join5(projectPath(id), posix2.normalize(path2));
+  const file2 = join6(projectPath(id), posix2.normalize(path2));
   await atomicWrite(file2, content);
   return recordVersion(id, path2, { source: "restore", content });
 }
 
 // server/agents.ts
-import { execFile, spawn } from "node:child_process";
-import { existsSync as existsSync2, readFileSync as readFileSync2 } from "node:fs";
-import { mkdir as mkdir4, readFile as readFile5, writeFile as writeFile4 } from "node:fs/promises";
-import { delimiter, dirname as dirname4, join as join6 } from "node:path";
+import { execFile, spawn as spawn2 } from "node:child_process";
+import { existsSync as existsSync3, readFileSync as readFileSync3 } from "node:fs";
+import { mkdir as mkdir5, readFile as readFile6, writeFile as writeFile5 } from "node:fs/promises";
+import { delimiter, dirname as dirname5, join as join7 } from "node:path";
 import readline from "node:readline";
 var ACPX = "acpx@0.22.0";
 var AGENTS = [
@@ -45477,20 +45664,20 @@ var AGENTS = [
   { id: "kimi", name: "Kimi", command: "kimi" },
   { id: "goose", name: "Goose", command: "goose" }
 ];
-var AGENTS_DIR = join6(DATA, "agents");
-var CHATS_DIR = join6(DATA, "chats");
+var AGENTS_DIR = join7(DATA, "agents");
+var CHATS_DIR = join7(DATA, "chats");
 var node2 = { ...process.env, ELECTRON_RUN_AS_NODE: "1" };
 var shellPath;
 function userPath() {
-  shellPath ??= new Promise((resolve4) => {
-    if (process.platform === "win32") return resolve4(process.env.PATH || "");
+  shellPath ??= new Promise((resolve5) => {
+    if (process.platform === "win32") return resolve5(process.env.PATH || "");
     execFile(
       process.env.SHELL || "/bin/zsh",
       ["-ilc", 'printf "__PATH__%s" "$PATH"'],
       { timeout: 8e3 },
       (_error, stdout) => {
         const found = /__PATH__(.*)$/s.exec(stdout || "")?.[1]?.trim();
-        resolve4([found, process.env.PATH].filter(Boolean).join(delimiter));
+        resolve5([found, process.env.PATH].filter(Boolean).join(delimiter));
       }
     );
   });
@@ -45498,7 +45685,7 @@ function userPath() {
 }
 async function onPath(command) {
   const exts = process.platform === "win32" ? [".exe", ".cmd", ".bat", ""] : [""];
-  return (await userPath()).split(delimiter).some((dir) => dir && exts.some((ext) => existsSync2(join6(dir, command + ext))));
+  return (await userPath()).split(delimiter).some((dir) => dir && exts.some((ext) => existsSync3(join7(dir, command + ext))));
 }
 async function listAgents() {
   return Promise.all(
@@ -45510,31 +45697,31 @@ async function listAgents() {
   );
 }
 function run(args, cwd, env) {
-  return new Promise((resolve4) => {
-    const child = spawn(process.execPath, args, { cwd, env, windowsHide: true });
+  return new Promise((resolve5) => {
+    const child = spawn2(process.execPath, args, { cwd, env, windowsHide: true });
     let out = "";
     child.stdout.on("data", (d) => out = (out + d).slice(-4e3));
     child.stderr.on("data", (d) => out = (out + d).slice(-4e3));
-    child.on("error", (e) => resolve4({ code: 1, out: String(e) }));
-    child.on("close", (code) => resolve4({ code, out }));
+    child.on("error", (e) => resolve5({ code: 1, out: String(e) }));
+    child.on("close", (code) => resolve5({ code, out }));
   });
 }
 function npmCli() {
-  const node3 = dirname4(process.execPath);
+  const node3 = dirname5(process.execPath);
   const found = [
-    join6(ROOT, "desktop/runtime/node_modules/npm/bin/npm-cli.js"),
-    join6(node3, "../lib/node_modules/npm/bin/npm-cli.js"),
-    join6(node3, "node_modules/npm/bin/npm-cli.js")
-  ].find((path2) => existsSync2(path2));
+    join7(ROOT, "desktop/runtime/node_modules/npm/bin/npm-cli.js"),
+    join7(node3, "../lib/node_modules/npm/bin/npm-cli.js"),
+    join7(node3, "node_modules/npm/bin/npm-cli.js")
+  ].find((path2) => existsSync3(path2));
   if (!found) throw new Error("npm was not found next to Node.js. Reinstall Node.js with npm.");
   return found;
 }
-var acpxCli = () => join6(AGENTS_DIR, "node_modules/acpx/dist/cli.js");
+var acpxCli = () => join7(AGENTS_DIR, "node_modules/acpx/dist/cli.js");
 function installed(spec) {
   const [, name, range] = /^(.+)@[\^~]?([\d.]+)$/.exec(spec);
   try {
     const { version: version2 } = JSON.parse(
-      readFileSync2(join6(AGENTS_DIR, "node_modules", name, "package.json"), "utf8")
+      readFileSync3(join7(AGENTS_DIR, "node_modules", name, "package.json"), "utf8")
     );
     const [a, b] = version2.split(".").map(Number);
     const [x, y] = range.split(".").map(Number);
@@ -45547,9 +45734,9 @@ async function ensureInstalled(agent, emit) {
   const missing = [ACPX, ...agent.package ? [agent.package] : []].filter((s) => !installed(s));
   if (!missing.length) return;
   emit({ type: "status", text: `Installing ${agent.name} support (one time)\u2026` });
-  await mkdir4(AGENTS_DIR, { recursive: true });
-  if (!existsSync2(join6(AGENTS_DIR, "package.json")))
-    await writeFile4(join6(AGENTS_DIR, "package.json"), '{ "private": true }\n');
+  await mkdir5(AGENTS_DIR, { recursive: true });
+  if (!existsSync3(join7(AGENTS_DIR, "package.json")))
+    await writeFile5(join7(AGENTS_DIR, "package.json"), '{ "private": true }\n');
   const result = await run(
     [npmCli(), "install", "--no-audit", "--no-fund", "--ignore-scripts", ...missing],
     AGENTS_DIR,
@@ -45559,13 +45746,13 @@ async function ensureInstalled(agent, emit) {
 ${result.out}`);
 }
 async function mcpConfig(client) {
-  const path2 = join6(AGENTS_DIR, `mcp-${client}.json`);
+  const path2 = join7(AGENTS_DIR, `mcp-${client}.json`);
   const config3 = {
     mcpServers: [
       {
         name: "codexdesign",
         command: process.execPath,
-        args: [join6(ROOT, "dist/mcp.mjs")],
+        args: [join7(ROOT, "dist/mcp.mjs")],
         // Agents start MCP servers with a clean environment: pass on what picks the daemon.
         env: [
           { name: "ELECTRON_RUN_AS_NODE", value: "1" },
@@ -45575,14 +45762,14 @@ async function mcpConfig(client) {
       }
     ]
   };
-  await mkdir4(AGENTS_DIR, { recursive: true });
-  await writeFile4(path2, JSON.stringify(config3, null, 2));
+  await mkdir5(AGENTS_DIR, { recursive: true });
+  await writeFile5(path2, JSON.stringify(config3, null, 2));
   return path2;
 }
 function instructions(projectId, projectPath2) {
   return `You are working inside Codex Design. The user sees this canvas live next to this chat.
 Current canvas: projectId ${projectId}, projectPath ${projectPath2}.
-Use the codexdesign MCP tools (add_node, edit_node, open_canvas, \u2026) and follow ${join6(ROOT, "skills/ui-design-canvas/SKILL.md")}.
+Use the codexdesign MCP tools (add_node, edit_node, open_canvas, \u2026) and follow ${join7(ROOT, "skills/ui-design-canvas/SKILL.md")}.
 The canvas is already open next to this chat: skip the steps about opening it or giving the user a link.
 Reply briefly, in the user's language.`;
 }
@@ -45593,18 +45780,18 @@ var live = /* @__PURE__ */ new Map();
 var progress = (projectId) => live.get(projectId) ?? null;
 async function history(projectId) {
   try {
-    return JSON.parse(await readFile5(join6(CHATS_DIR, `${projectId}.json`), "utf8")).messages;
+    return JSON.parse(await readFile6(join7(CHATS_DIR, `${projectId}.json`), "utf8")).messages;
   } catch {
     return [];
   }
 }
 async function save(projectId, messages, primed) {
-  await mkdir4(CHATS_DIR, { recursive: true });
-  await writeFile4(join6(CHATS_DIR, `${projectId}.json`), JSON.stringify({ messages, primed }));
+  await mkdir5(CHATS_DIR, { recursive: true });
+  await writeFile5(join7(CHATS_DIR, `${projectId}.json`), JSON.stringify({ messages, primed }));
 }
 async function primedAgents(projectId) {
   try {
-    return JSON.parse(await readFile5(join6(CHATS_DIR, `${projectId}.json`), "utf8")).primed || [];
+    return JSON.parse(await readFile6(join7(CHATS_DIR, `${projectId}.json`), "utf8")).primed || [];
   } catch {
     return [];
   }
@@ -45670,8 +45857,8 @@ ${opts.text}`;
     if (agent.id === "claude")
       args.push("--append-system-prompt", instructions(opts.projectId, opts.projectPath));
     args.push(agent.id, "-s", sessionName(opts.projectId), "-f", "-");
-    const result = await new Promise((resolve4) => {
-      const child = spawn(process.execPath, args, {
+    const result = await new Promise((resolve5) => {
+      const child = spawn2(process.execPath, args, {
         cwd: opts.projectPath,
         env,
         windowsHide: true
@@ -45703,10 +45890,10 @@ ${opts.text}`;
       });
       child.on("error", (e) => failure2 = String(e));
       child.on("close", (code) => {
-        if (child.killed) return resolve4({ stopReason: "cancelled" });
+        if (child.killed) return resolve5({ stopReason: "cancelled" });
         if (!stopReason && !failure2 && code !== 0)
           failure2 = stderr.split("\n").filter((l) => l.trim() && !/^\(node:\d+\)|trace-warnings/.test(l)).slice(-4).join("\n") || `${agent.name} exited with code ${code}.`;
-        resolve4({ stopReason, error: failure2 });
+        resolve5({ stopReason, error: failure2 });
       });
     });
     error62 = result.error;
@@ -45730,18 +45917,18 @@ ${opts.text}`;
 }
 
 // server/license.ts
-import { readFile as readFile6 } from "node:fs/promises";
-import { join as join7 } from "node:path";
+import { readFile as readFile7 } from "node:fs/promises";
+import { join as join8 } from "node:path";
 var FREE_PROJECT_LIMIT = 1;
 var PRICING_URL = "https://codexdesign.io/pricing";
 var LICENSE_API = ISOLATED && process.env.CODEXDESIGN_LICENSE_API || "https://codexdesign.io/api/license";
-var LICENSE_FILE = join7(DATA, "license.json");
+var LICENSE_FILE = join8(DATA, "license.json");
 var RECHECK_MS = 12 * 60 * 60 * 1e3;
 var OFFLINE_GRACE_MS = 3 * 24 * 60 * 60 * 1e3;
 var TIMEOUT_MS2 = 5e3;
 var KEY_PATTERN = /^cdp_[A-Za-z0-9]{32}$/;
 var LIFETIME_STATUS = "lifetime";
-async function verify(key) {
+async function verify2(key) {
   try {
     const response = await fetch(LICENSE_API, {
       method: "POST",
@@ -45764,7 +45951,7 @@ async function verify(key) {
 }
 async function readLicense() {
   try {
-    const stored = JSON.parse(await readFile6(LICENSE_FILE, "utf8"));
+    const stored = JSON.parse(await readFile7(LICENSE_FILE, "utf8"));
     if (typeof stored.key !== "string" || typeof stored.checkedAt !== "string") return null;
     return {
       key: stored.key,
@@ -45812,7 +45999,7 @@ function currentPlan() {
   return serial("license", async () => {
     let license = await readLicense();
     if (license && Date.now() - Date.parse(license.checkedAt) > RECHECK_MS) {
-      const verdict = await verify(license.key);
+      const verdict = await verify2(license.key);
       if (verdict) {
         license = toStored(license.key, verdict);
         await atomicJson(LICENSE_FILE, license);
@@ -45829,7 +46016,7 @@ async function activateLicense(given) {
       `That is not a Codex Design license key. A key is cdp_ followed by 32 letters and digits, shown after buying Pro at ${PRICING_URL}.`
     );
   return serial("license", async () => {
-    const verdict = await verify(key);
+    const verdict = await verify2(key);
     if (!verdict)
       throw new HttpError(
         503,
@@ -45848,9 +46035,9 @@ async function activateLicense(given) {
 var projectLimitMessage = (count) => `The free plan of Codex Design includes ${FREE_PROJECT_LIMIT} canvas project, and this computer already has ${count}. Codex Design Pro ($4.99/month, or $11 once for lifetime) gives unlimited projects: buy it at ${PRICING_URL}, then activate the license key with the activate_pro tool or from the canvas menu (Codex Design \u2192 Plan). Existing projects stay available: reuse one with list_canvas_projects and open_canvas.`;
 
 // server/daemon.ts
-await mkdir5(RUNTIME, { recursive: true, mode: 448 });
-await mkdir5(PROJECTS_DIR, { recursive: true });
-var token = randomBytes(32).toString("hex");
+await mkdir6(RUNTIME, { recursive: true, mode: 448 });
+await mkdir6(PROJECTS_DIR, { recursive: true });
+var token = randomBytes2(32).toString("hex");
 var app = (0, import_express.default)();
 app.disable("x-powered-by");
 var origin;
@@ -46106,7 +46293,7 @@ app.get("/api/events", (req, res) => {
     Connection: "keep-alive"
   });
   res.flushHeaders();
-  const clientId = randomBytes(16).toString("hex");
+  const clientId = randomBytes2(16).toString("hex");
   res.write(`event: ready
 data: ${JSON.stringify({ clientId })}
 
@@ -46134,15 +46321,15 @@ app.use(
     }
     if (requested.split("/").some((part) => part.startsWith(".") || part.includes("\\")))
       throw new HttpError(403, "Invalid asset path");
-    const target = await realpath2(resolve3(root, `.${requested}`));
+    const target = await realpath2(resolve4(root, `.${requested}`));
     const rel = relative2(await realpath2(root), target);
-    if (rel.startsWith("..") || isAbsolute2(rel)) throw new HttpError(403, "Invalid asset path");
+    if (rel.startsWith("..") || isAbsolute3(rel)) throw new HttpError(403, "Invalid asset path");
     res.setHeader("Cache-Control", "no-cache");
     next();
   },
   import_express.default.static(PROJECTS_DIR, { index: false, dotfiles: "deny", etag: true })
 );
-app.use(import_express.default.static(join8(ROOT, "web"), { index: "index.html", etag: true }));
+app.use(import_express.default.static(join9(ROOT, "web"), { index: "index.html", etag: true }));
 app.use((_req, res) => res.status(404).json({ error: "Not found" }));
 var errorHandler = (error62, _req, res, _next) => {
   const status = error62 instanceof external_exports.ZodError ? 400 : error62.status || (error62.code === "ENOENT" ? 404 : 500);
@@ -46171,13 +46358,14 @@ await atomicJson(STATE_FILE, {
 console.log(`Codex Design listening on ${origin}`);
 await reportStartup();
 capture("daemon_started", { launched_by: process.env.CODEXDESIGN_CLIENT || "unknown" });
+scheduleUpdates();
 watchAssets();
 function watchAssets() {
   const root = PROJECTS_DIR;
   const pending = /* @__PURE__ */ new Map();
   try {
     watch(root, { recursive: true }, (_event, filename) => {
-      const parts = filename?.toString().split(sep) ?? [];
+      const parts = filename?.toString().split(sep2) ?? [];
       if (parts.length < 3 || parts[1] !== "asset" || parts.some((p) => p.startsWith("."))) return;
       const key = parts.join("/");
       clearTimeout(pending.get(key));

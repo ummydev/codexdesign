@@ -16,7 +16,52 @@ if (!["mcp", "start", "stop", "status", "create", "import"].includes(mode)) {
   process.exit(1);
 }
 if (mode === "mcp") process.argv.splice(2, 1);
-var target = resolveEntry(__dirname, "../dist", mode === "mcp" ? "mcp.mjs" : "cli.mjs");
+function runtimeRoot() {
+  const fs = require("node:fs");
+  const os = require("node:os");
+  const own = resolveEntry(__dirname, "..");
+  try {
+    if (process.env.CODEXDESIGN_AUTO_UPDATE === "0") return own;
+    const isolated = ["test", "development"].includes(process.env.CODEXDESIGN_MODE || "");
+    if (isolated && !process.env.CODEXDESIGN_HOME) return own;
+    const data = resolveEntry(
+      isolated ? process.env.CODEXDESIGN_HOME : resolveEntry(os.homedir(), ".codex-design-plugin")
+    );
+    const configFile = resolveEntry(
+      process.env.CODEXDESIGN_CONFIG || resolveEntry(data, "config.json")
+    );
+    try {
+      if (JSON.parse(fs.readFileSync(configFile, "utf8")).autoUpdate === false) return own;
+    } catch {
+    }
+    const parse = (v) => v.split(".").map(Number);
+    const newer = (a, b) => {
+      const x = parse(a);
+      const y = parse(b);
+      for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] > y[i];
+      return false;
+    };
+    let best = own;
+    let bestVersion = JSON.parse(
+      fs.readFileSync(resolveEntry(own, "package.json"), "utf8")
+    ).version;
+    const versions = resolveEntry(data, "versions");
+    for (const name of fs.readdirSync(versions)) {
+      if (!/^\d+\.\d+\.\d+$/.test(name) || !newer(name, bestVersion)) continue;
+      const root = resolveEntry(versions, name);
+      if (!fs.existsSync(resolveEntry(root, ".verified"))) continue;
+      if (!fs.existsSync(resolveEntry(root, "dist/mcp.mjs"))) continue;
+      if (JSON.parse(fs.readFileSync(resolveEntry(root, "package.json"), "utf8")).version !== name)
+        continue;
+      best = root;
+      bestVersion = name;
+    }
+    return best;
+  } catch {
+    return own;
+  }
+}
+var target = resolveEntry(runtimeRoot(), "dist", mode === "mcp" ? "mcp.mjs" : "cli.mjs");
 import(entryUrl(target).href).catch((error) => {
   console.error(error instanceof Error ? error.message : String(error));
   process.exitCode = 1;

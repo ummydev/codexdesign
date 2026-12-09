@@ -69,6 +69,7 @@ var PROJECTS_DIR = resolve(
   config.defaultProjectDataDir.replace(/^~(?=$|[\\/])/, homedir())
 );
 var STATE_FILE = join(RUNTIME, "daemon.json");
+var AUTO_UPDATE = config.autoUpdate !== false && process.env.CODEXDESIGN_AUTO_UPDATE !== "0";
 var VERSION = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8")).version;
 var BUILD_ID = (() => {
   try {
@@ -231,10 +232,13 @@ async function ensureDaemon() {
         throw new Error(
           `Codex Design at ${state.origin} serves ${state.projectsDir}, but settings now say ${PROJECTS_DIR}. Stop that installation before changing project directories.`
         );
-      if (newerVersion(state.version))
+      if (newerVersion(state.version)) {
+        const health = await probe(state.origin);
+        if (state.dataDir === DATA && health?.frontendReady) return state;
         throw new Error(
           `Codex Design ${state.version} is already running. This older ${VERSION} client will not replace it. Restart Codex to load the updated plugin.`
         );
+      }
     }
     const reusable = existing.find((state) => state.dataDir === DATA);
     for (const state of existing) if (state !== reusable) await stopForUpgrade(state);
