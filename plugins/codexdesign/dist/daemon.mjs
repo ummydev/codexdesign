@@ -35,9 +35,9 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
   mod
 ));
 
-// ../codexcanvas/node_modules/ms/index.js
+// node_modules/ms/index.js
 var require_ms = __commonJS({
-  "../codexcanvas/node_modules/ms/index.js"(exports, module) {
+  "node_modules/ms/index.js"(exports, module) {
     var s = 1e3;
     var m = s * 60;
     var h = m * 60;
@@ -151,9 +151,9 @@ var require_ms = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/debug/src/common.js
+// node_modules/debug/src/common.js
 var require_common = __commonJS({
-  "../codexcanvas/node_modules/debug/src/common.js"(exports, module) {
+  "node_modules/debug/src/common.js"(exports, module) {
     function setup(env) {
       createDebug.debug = createDebug;
       createDebug.default = createDebug;
@@ -328,9 +328,9 @@ var require_common = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/debug/src/browser.js
+// node_modules/debug/src/browser.js
 var require_browser = __commonJS({
-  "../codexcanvas/node_modules/debug/src/browser.js"(exports, module) {
+  "node_modules/debug/src/browser.js"(exports, module) {
     exports.formatArgs = formatArgs;
     exports.save = save2;
     exports.load = load;
@@ -498,9 +498,9 @@ var require_browser = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/has-flag/index.js
+// node_modules/has-flag/index.js
 var require_has_flag = __commonJS({
-  "../codexcanvas/node_modules/has-flag/index.js"(exports, module) {
+  "node_modules/has-flag/index.js"(exports, module) {
     "use strict";
     module.exports = (flag, argv = process.argv) => {
       const prefix = flag.startsWith("-") ? "" : flag.length === 1 ? "-" : "--";
@@ -511,9 +511,9 @@ var require_has_flag = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/supports-color/index.js
+// node_modules/supports-color/index.js
 var require_supports_color = __commonJS({
-  "../codexcanvas/node_modules/supports-color/index.js"(exports, module) {
+  "node_modules/supports-color/index.js"(exports, module) {
     "use strict";
     var os = __require("os");
     var tty = __require("tty");
@@ -613,9 +613,9 @@ var require_supports_color = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/debug/src/node.js
+// node_modules/debug/src/node.js
 var require_node = __commonJS({
-  "../codexcanvas/node_modules/debug/src/node.js"(exports, module) {
+  "node_modules/debug/src/node.js"(exports, module) {
     var tty = __require("tty");
     var util = __require("util");
     exports.init = init;
@@ -787,9 +787,9 @@ var require_node = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/debug/src/index.js
+// node_modules/debug/src/index.js
 var require_src = __commonJS({
-  "../codexcanvas/node_modules/debug/src/index.js"(exports, module) {
+  "node_modules/debug/src/index.js"(exports, module) {
     if (typeof process === "undefined" || process.type === "renderer" || process.browser === true || process.__nwjs) {
       module.exports = require_browser();
     } else {
@@ -798,9 +798,9 @@ var require_src = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/depd/index.js
+// node_modules/depd/index.js
 var require_depd = __commonJS({
-  "../codexcanvas/node_modules/depd/index.js"(exports, module) {
+  "node_modules/depd/index.js"(exports, module) {
     var relative3 = __require("path").relative;
     module.exports = depd;
     var basePath = process.cwd();
@@ -1104,9 +1104,9 @@ var require_depd = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/setprototypeof/index.js
+// node_modules/setprototypeof/index.js
 var require_setprototypeof = __commonJS({
-  "../codexcanvas/node_modules/setprototypeof/index.js"(exports, module) {
+  "node_modules/setprototypeof/index.js"(exports, module) {
     "use strict";
     module.exports = Object.setPrototypeOf || ({ __proto__: [] } instanceof Array ? setProtoOf : mixinProperties);
     function setProtoOf(obj, proto) {
@@ -1124,9 +1124,9 @@ var require_setprototypeof = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/statuses/codes.json
+// node_modules/statuses/codes.json
 var require_codes = __commonJS({
-  "../codexcanvas/node_modules/statuses/codes.json"(exports, module) {
+  "node_modules/statuses/codes.json"(exports, module) {
     module.exports = {
       "100": "Continue",
       "101": "Switching Protocols",
@@ -1195,9 +1195,9 @@ var require_codes = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/statuses/index.js
+// node_modules/statuses/index.js
 var require_statuses = __commonJS({
-  "../codexcanvas/node_modules/statuses/index.js"(exports, module) {
+  "node_modules/statuses/index.js"(exports, module) {
     "use strict";
     var codes = require_codes();
     module.exports = status;
@@ -1266,9 +1266,9 @@ var require_statuses = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/inherits/inherits_browser.js
+// node_modules/inherits/inherits_browser.js
 var require_inherits_browser = __commonJS({
-  "../codexcanvas/node_modules/inherits/inherits_browser.js"(exports, module) {
+  "node_modules/inherits/inherits_browser.js"(exports, module) {
     if (typeof Object.create === "function") {
       module.exports = function inherits(ctor, superCtor) {
         if (superCtor) {
@@ -1298,9 +1298,9 @@ var require_inherits_browser = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/inherits/inherits.js
+// node_modules/inherits/inherits.js
 var require_inherits = __commonJS({
-  "../codexcanvas/node_modules/inherits/inherits.js"(exports, module) {
+  "node_modules/inherits/inherits.js"(exports, module) {
     try {
       util = __require("util");
       if (typeof util.inherits !== "function") throw "";
@@ -1312,9 +1312,9 @@ var require_inherits = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/toidentifier/index.js
+// node_modules/toidentifier/index.js
 var require_toidentifier = __commonJS({
-  "../codexcanvas/node_modules/toidentifier/index.js"(exports, module) {
+  "node_modules/toidentifier/index.js"(exports, module) {
     "use strict";
     module.exports = toIdentifier;
     function toIdentifier(str) {
@@ -1325,9 +1325,9 @@ var require_toidentifier = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/http-errors/index.js
+// node_modules/http-errors/index.js
 var require_http_errors = __commonJS({
-  "../codexcanvas/node_modules/http-errors/index.js"(exports, module) {
+  "node_modules/http-errors/index.js"(exports, module) {
     "use strict";
     var deprecate = require_depd()("http-errors");
     var setPrototypeOf = require_setprototypeof();
@@ -1489,9 +1489,9 @@ var require_http_errors = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/bytes/index.js
+// node_modules/bytes/index.js
 var require_bytes = __commonJS({
-  "../codexcanvas/node_modules/bytes/index.js"(exports, module) {
+  "node_modules/bytes/index.js"(exports, module) {
     "use strict";
     module.exports = bytes;
     module.exports.format = format;
@@ -1578,9 +1578,9 @@ var require_bytes = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/safer-buffer/safer.js
+// node_modules/safer-buffer/safer.js
 var require_safer = __commonJS({
-  "../codexcanvas/node_modules/safer-buffer/safer.js"(exports, module) {
+  "node_modules/safer-buffer/safer.js"(exports, module) {
     "use strict";
     var buffer = __require("buffer");
     var Buffer2 = buffer.Buffer;
@@ -1646,9 +1646,9 @@ var require_safer = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/iconv-lite/lib/bom-handling.js
+// node_modules/iconv-lite/lib/bom-handling.js
 var require_bom_handling = __commonJS({
-  "../codexcanvas/node_modules/iconv-lite/lib/bom-handling.js"(exports) {
+  "node_modules/iconv-lite/lib/bom-handling.js"(exports) {
     "use strict";
     var BOMChar = "\uFEFF";
     exports.PrependBOM = PrependBOMWrapper;
@@ -1692,9 +1692,9 @@ var require_bom_handling = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/iconv-lite/lib/helpers/merge-exports.js
+// node_modules/iconv-lite/lib/helpers/merge-exports.js
 var require_merge_exports = __commonJS({
-  "../codexcanvas/node_modules/iconv-lite/lib/helpers/merge-exports.js"(exports, module) {
+  "node_modules/iconv-lite/lib/helpers/merge-exports.js"(exports, module) {
     "use strict";
     var hasOwn = typeof Object.hasOwn === "undefined" ? Function.call.bind(Object.prototype.hasOwnProperty) : Object.hasOwn;
     function mergeModules(target, module2) {
@@ -1708,9 +1708,9 @@ var require_merge_exports = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/iconv-lite/encodings/internal.js
+// node_modules/iconv-lite/encodings/internal.js
 var require_internal = __commonJS({
-  "../codexcanvas/node_modules/iconv-lite/encodings/internal.js"(exports, module) {
+  "node_modules/iconv-lite/encodings/internal.js"(exports, module) {
     "use strict";
     var Buffer2 = require_safer().Buffer;
     module.exports = {
@@ -1889,9 +1889,9 @@ var require_internal = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/iconv-lite/encodings/utf32.js
+// node_modules/iconv-lite/encodings/utf32.js
 var require_utf32 = __commonJS({
-  "../codexcanvas/node_modules/iconv-lite/encodings/utf32.js"(exports) {
+  "node_modules/iconv-lite/encodings/utf32.js"(exports) {
     "use strict";
     var Buffer2 = require_safer().Buffer;
     exports._utf32 = Utf32Codec;
@@ -2124,9 +2124,9 @@ var require_utf32 = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/iconv-lite/encodings/utf16.js
+// node_modules/iconv-lite/encodings/utf16.js
 var require_utf16 = __commonJS({
-  "../codexcanvas/node_modules/iconv-lite/encodings/utf16.js"(exports) {
+  "node_modules/iconv-lite/encodings/utf16.js"(exports) {
     "use strict";
     var Buffer2 = require_safer().Buffer;
     exports.utf16be = Utf16BECodec;
@@ -2267,9 +2267,9 @@ var require_utf16 = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/iconv-lite/encodings/utf7.js
+// node_modules/iconv-lite/encodings/utf7.js
 var require_utf7 = __commonJS({
-  "../codexcanvas/node_modules/iconv-lite/encodings/utf7.js"(exports) {
+  "node_modules/iconv-lite/encodings/utf7.js"(exports) {
     "use strict";
     var Buffer2 = require_safer().Buffer;
     exports.utf7 = Utf7Codec;
@@ -2485,9 +2485,9 @@ var require_utf7 = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/iconv-lite/encodings/sbcs-codec.js
+// node_modules/iconv-lite/encodings/sbcs-codec.js
 var require_sbcs_codec = __commonJS({
-  "../codexcanvas/node_modules/iconv-lite/encodings/sbcs-codec.js"(exports) {
+  "node_modules/iconv-lite/encodings/sbcs-codec.js"(exports) {
     "use strict";
     var Buffer2 = require_safer().Buffer;
     exports._sbcs = SBCSCodec;
@@ -2547,9 +2547,9 @@ var require_sbcs_codec = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/iconv-lite/encodings/sbcs-data.js
+// node_modules/iconv-lite/encodings/sbcs-data.js
 var require_sbcs_data = __commonJS({
-  "../codexcanvas/node_modules/iconv-lite/encodings/sbcs-data.js"(exports, module) {
+  "node_modules/iconv-lite/encodings/sbcs-data.js"(exports, module) {
     "use strict";
     module.exports = {
       // Not supported by iconv, not sure why.
@@ -2702,9 +2702,9 @@ var require_sbcs_data = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/iconv-lite/encodings/sbcs-data-generated.js
+// node_modules/iconv-lite/encodings/sbcs-data-generated.js
 var require_sbcs_data_generated = __commonJS({
-  "../codexcanvas/node_modules/iconv-lite/encodings/sbcs-data-generated.js"(exports, module) {
+  "node_modules/iconv-lite/encodings/sbcs-data-generated.js"(exports, module) {
     "use strict";
     module.exports = {
       "437": "cp437",
@@ -3157,9 +3157,9 @@ var require_sbcs_data_generated = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/iconv-lite/encodings/dbcs-codec.js
+// node_modules/iconv-lite/encodings/dbcs-codec.js
 var require_dbcs_codec = __commonJS({
-  "../codexcanvas/node_modules/iconv-lite/encodings/dbcs-codec.js"(exports) {
+  "node_modules/iconv-lite/encodings/dbcs-codec.js"(exports) {
     "use strict";
     var Buffer2 = require_safer().Buffer;
     exports._dbcs = DBCSCodec;
@@ -3617,9 +3617,9 @@ var require_dbcs_codec = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/iconv-lite/encodings/tables/shiftjis.json
+// node_modules/iconv-lite/encodings/tables/shiftjis.json
 var require_shiftjis = __commonJS({
-  "../codexcanvas/node_modules/iconv-lite/encodings/tables/shiftjis.json"(exports, module) {
+  "node_modules/iconv-lite/encodings/tables/shiftjis.json"(exports, module) {
     module.exports = [
       ["0", "\0", 128],
       ["a1", "\uFF61", 62],
@@ -3748,9 +3748,9 @@ var require_shiftjis = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/iconv-lite/encodings/tables/eucjp.json
+// node_modules/iconv-lite/encodings/tables/eucjp.json
 var require_eucjp = __commonJS({
-  "../codexcanvas/node_modules/iconv-lite/encodings/tables/eucjp.json"(exports, module) {
+  "node_modules/iconv-lite/encodings/tables/eucjp.json"(exports, module) {
     module.exports = [
       ["0", "\0", 127],
       ["8ea1", "\uFF61", 62],
@@ -3936,9 +3936,9 @@ var require_eucjp = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/iconv-lite/encodings/tables/cp936.json
+// node_modules/iconv-lite/encodings/tables/cp936.json
 var require_cp936 = __commonJS({
-  "../codexcanvas/node_modules/iconv-lite/encodings/tables/cp936.json"(exports, module) {
+  "node_modules/iconv-lite/encodings/tables/cp936.json"(exports, module) {
     module.exports = [
       ["0", "\0", 127, "\u20AC"],
       ["8140", "\u4E02\u4E04\u4E05\u4E06\u4E0F\u4E12\u4E17\u4E1F\u4E20\u4E21\u4E23\u4E26\u4E29\u4E2E\u4E2F\u4E31\u4E33\u4E35\u4E37\u4E3C\u4E40\u4E41\u4E42\u4E44\u4E46\u4E4A\u4E51\u4E55\u4E57\u4E5A\u4E5B\u4E62\u4E63\u4E64\u4E65\u4E67\u4E68\u4E6A", 5, "\u4E72\u4E74", 9, "\u4E7F", 6, "\u4E87\u4E8A"],
@@ -4206,9 +4206,9 @@ var require_cp936 = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/iconv-lite/encodings/tables/gbk-added.json
+// node_modules/iconv-lite/encodings/tables/gbk-added.json
 var require_gbk_added = __commonJS({
-  "../codexcanvas/node_modules/iconv-lite/encodings/tables/gbk-added.json"(exports, module) {
+  "node_modules/iconv-lite/encodings/tables/gbk-added.json"(exports, module) {
     module.exports = [
       ["a140", "\uE4C6", 62],
       ["a180", "\uE505", 32],
@@ -4268,16 +4268,16 @@ var require_gbk_added = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/iconv-lite/encodings/tables/gb18030-ranges.json
+// node_modules/iconv-lite/encodings/tables/gb18030-ranges.json
 var require_gb18030_ranges = __commonJS({
-  "../codexcanvas/node_modules/iconv-lite/encodings/tables/gb18030-ranges.json"(exports, module) {
+  "node_modules/iconv-lite/encodings/tables/gb18030-ranges.json"(exports, module) {
     module.exports = { uChars: [128, 165, 169, 178, 184, 216, 226, 235, 238, 244, 248, 251, 253, 258, 276, 284, 300, 325, 329, 334, 364, 463, 465, 467, 469, 471, 473, 475, 477, 506, 594, 610, 712, 716, 730, 930, 938, 962, 970, 1026, 1104, 1106, 8209, 8215, 8218, 8222, 8231, 8241, 8244, 8246, 8252, 8365, 8452, 8454, 8458, 8471, 8482, 8556, 8570, 8596, 8602, 8713, 8720, 8722, 8726, 8731, 8737, 8740, 8742, 8748, 8751, 8760, 8766, 8777, 8781, 8787, 8802, 8808, 8816, 8854, 8858, 8870, 8896, 8979, 9322, 9372, 9548, 9588, 9616, 9622, 9634, 9652, 9662, 9672, 9676, 9680, 9702, 9735, 9738, 9793, 9795, 11906, 11909, 11913, 11917, 11928, 11944, 11947, 11951, 11956, 11960, 11964, 11979, 12284, 12292, 12312, 12319, 12330, 12351, 12436, 12447, 12535, 12543, 12586, 12842, 12850, 12964, 13200, 13215, 13218, 13253, 13263, 13267, 13270, 13384, 13428, 13727, 13839, 13851, 14617, 14703, 14801, 14816, 14964, 15183, 15471, 15585, 16471, 16736, 17208, 17325, 17330, 17374, 17623, 17997, 18018, 18212, 18218, 18301, 18318, 18760, 18811, 18814, 18820, 18823, 18844, 18848, 18872, 19576, 19620, 19738, 19887, 40870, 59244, 59336, 59367, 59413, 59417, 59423, 59431, 59437, 59443, 59452, 59460, 59478, 59493, 63789, 63866, 63894, 63976, 63986, 64016, 64018, 64021, 64025, 64034, 64037, 64042, 65074, 65093, 65107, 65112, 65127, 65132, 65375, 65510, 65536], gbChars: [0, 36, 38, 45, 50, 81, 89, 95, 96, 100, 103, 104, 105, 109, 126, 133, 148, 172, 175, 179, 208, 306, 307, 308, 309, 310, 311, 312, 313, 341, 428, 443, 544, 545, 558, 741, 742, 749, 750, 805, 819, 820, 7922, 7924, 7925, 7927, 7934, 7943, 7944, 7945, 7950, 8062, 8148, 8149, 8152, 8164, 8174, 8236, 8240, 8262, 8264, 8374, 8380, 8381, 8384, 8388, 8390, 8392, 8393, 8394, 8396, 8401, 8406, 8416, 8419, 8424, 8437, 8439, 8445, 8482, 8485, 8496, 8521, 8603, 8936, 8946, 9046, 9050, 9063, 9066, 9076, 9092, 9100, 9108, 9111, 9113, 9131, 9162, 9164, 9218, 9219, 11329, 11331, 11334, 11336, 11346, 11361, 11363, 11366, 11370, 11372, 11375, 11389, 11682, 11686, 11687, 11692, 11694, 11714, 11716, 11723, 11725, 11730, 11736, 11982, 11989, 12102, 12336, 12348, 12350, 12384, 12393, 12395, 12397, 12510, 12553, 12851, 12962, 12973, 13738, 13823, 13919, 13933, 14080, 14298, 14585, 14698, 15583, 15847, 16318, 16434, 16438, 16481, 16729, 17102, 17122, 17315, 17320, 17402, 17418, 17859, 17909, 17911, 17915, 17916, 17936, 17939, 17961, 18664, 18703, 18814, 18962, 19043, 33469, 33470, 33471, 33484, 33485, 33490, 33497, 33501, 33505, 33513, 33520, 33536, 33550, 37845, 37921, 37948, 38029, 38038, 38064, 38065, 38066, 38069, 38075, 38076, 38078, 39108, 39109, 39113, 39114, 39115, 39116, 39265, 39394, 189e3] };
   }
 });
 
-// ../codexcanvas/node_modules/iconv-lite/encodings/tables/cp949.json
+// node_modules/iconv-lite/encodings/tables/cp949.json
 var require_cp949 = __commonJS({
-  "../codexcanvas/node_modules/iconv-lite/encodings/tables/cp949.json"(exports, module) {
+  "node_modules/iconv-lite/encodings/tables/cp949.json"(exports, module) {
     module.exports = [
       ["0", "\0", 127],
       ["8141", "\uAC02\uAC03\uAC05\uAC06\uAC0B", 4, "\uAC18\uAC1E\uAC1F\uAC21\uAC22\uAC23\uAC25", 6, "\uAC2E\uAC32\uAC33\uAC34"],
@@ -4554,9 +4554,9 @@ var require_cp949 = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/iconv-lite/encodings/tables/cp950.json
+// node_modules/iconv-lite/encodings/tables/cp950.json
 var require_cp950 = __commonJS({
-  "../codexcanvas/node_modules/iconv-lite/encodings/tables/cp950.json"(exports, module) {
+  "node_modules/iconv-lite/encodings/tables/cp950.json"(exports, module) {
     module.exports = [
       ["0", "\0", 127],
       ["a140", "\u3000\uFF0C\u3001\u3002\uFF0E\u2027\uFF1B\uFF1A\uFF1F\uFF01\uFE30\u2026\u2025\uFE50\uFE51\uFE52\xB7\uFE54\uFE55\uFE56\uFE57\uFF5C\u2013\uFE31\u2014\uFE33\u2574\uFE34\uFE4F\uFF08\uFF09\uFE35\uFE36\uFF5B\uFF5D\uFE37\uFE38\u3014\u3015\uFE39\uFE3A\u3010\u3011\uFE3B\uFE3C\u300A\u300B\uFE3D\uFE3E\u3008\u3009\uFE3F\uFE40\u300C\u300D\uFE41\uFE42\u300E\u300F\uFE43\uFE44\uFE59\uFE5A"],
@@ -4737,9 +4737,9 @@ var require_cp950 = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/iconv-lite/encodings/tables/big5-added.json
+// node_modules/iconv-lite/encodings/tables/big5-added.json
 var require_big5_added = __commonJS({
-  "../codexcanvas/node_modules/iconv-lite/encodings/tables/big5-added.json"(exports, module) {
+  "node_modules/iconv-lite/encodings/tables/big5-added.json"(exports, module) {
     module.exports = [
       ["8740", "\u43F0\u4C32\u4603\u45A6\u4578\u{27267}\u4D77\u45B3\u{27CB1}\u4CE2\u{27CC5}\u3B95\u4736\u4744\u4C47\u4C40\u{242BF}\u{23617}\u{27352}\u{26E8B}\u{270D2}\u4C57\u{2A351}\u474F\u45DA\u4C85\u{27C6C}\u4D07\u4AA4\u46A1\u{26B23}\u7225\u{25A54}\u{21A63}\u{23E06}\u{23F61}\u664D\u56FB"],
       ["8767", "\u7D95\u591D\u{28BB9}\u3DF4\u9734\u{27BEF}\u5BDB\u{21D5E}\u5AA4\u3625\u{29EB0}\u5AD1\u5BB7\u5CFC\u676E\u8593\u{29945}\u7461\u749D\u3875\u{21D53}\u{2369E}\u{26021}\u3EEC"],
@@ -4865,9 +4865,9 @@ var require_big5_added = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/iconv-lite/encodings/dbcs-data.js
+// node_modules/iconv-lite/encodings/dbcs-data.js
 var require_dbcs_data = __commonJS({
-  "../codexcanvas/node_modules/iconv-lite/encodings/dbcs-data.js"(exports, module) {
+  "node_modules/iconv-lite/encodings/dbcs-data.js"(exports, module) {
     "use strict";
     module.exports = {
       // == Japanese/ShiftJIS ====================================================
@@ -5112,9 +5112,9 @@ var require_dbcs_data = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/iconv-lite/encodings/index.js
+// node_modules/iconv-lite/encodings/index.js
 var require_encodings = __commonJS({
-  "../codexcanvas/node_modules/iconv-lite/encodings/index.js"(exports, module) {
+  "node_modules/iconv-lite/encodings/index.js"(exports, module) {
     "use strict";
     var mergeModules = require_merge_exports();
     var modules = [
@@ -5137,9 +5137,9 @@ var require_encodings = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/iconv-lite/lib/streams.js
+// node_modules/iconv-lite/lib/streams.js
 var require_streams = __commonJS({
-  "../codexcanvas/node_modules/iconv-lite/lib/streams.js"(exports, module) {
+  "node_modules/iconv-lite/lib/streams.js"(exports, module) {
     "use strict";
     var Buffer2 = require_safer().Buffer;
     module.exports = function(streamModule) {
@@ -5234,9 +5234,9 @@ var require_streams = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/iconv-lite/lib/index.js
+// node_modules/iconv-lite/lib/index.js
 var require_lib = __commonJS({
-  "../codexcanvas/node_modules/iconv-lite/lib/index.js"(exports, module) {
+  "node_modules/iconv-lite/lib/index.js"(exports, module) {
     "use strict";
     var Buffer2 = require_safer().Buffer;
     var bomHandling = require_bom_handling();
@@ -5366,9 +5366,9 @@ var require_lib = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/unpipe/index.js
+// node_modules/unpipe/index.js
 var require_unpipe = __commonJS({
-  "../codexcanvas/node_modules/unpipe/index.js"(exports, module) {
+  "node_modules/unpipe/index.js"(exports, module) {
     "use strict";
     module.exports = unpipe;
     function hasPipeDataListeners(stream) {
@@ -5404,9 +5404,9 @@ var require_unpipe = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/raw-body/index.js
+// node_modules/raw-body/index.js
 var require_raw_body = __commonJS({
-  "../codexcanvas/node_modules/raw-body/index.js"(exports, module) {
+  "node_modules/raw-body/index.js"(exports, module) {
     "use strict";
     var asyncHooks = tryRequireAsyncHooks();
     var bytes = require_bytes();
@@ -5593,9 +5593,9 @@ var require_raw_body = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/ee-first/index.js
+// node_modules/ee-first/index.js
 var require_ee_first = __commonJS({
-  "../codexcanvas/node_modules/ee-first/index.js"(exports, module) {
+  "node_modules/ee-first/index.js"(exports, module) {
     "use strict";
     module.exports = first;
     function first(stuff, done) {
@@ -5649,9 +5649,9 @@ var require_ee_first = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/on-finished/index.js
+// node_modules/on-finished/index.js
 var require_on_finished = __commonJS({
-  "../codexcanvas/node_modules/on-finished/index.js"(exports, module) {
+  "node_modules/on-finished/index.js"(exports, module) {
     "use strict";
     module.exports = onFinished;
     module.exports.isFinished = isFinished;
@@ -5753,9 +5753,9 @@ var require_on_finished = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/type-is/node_modules/content-type/dist/index.js
+// node_modules/type-is/node_modules/content-type/dist/index.js
 var require_dist = __commonJS({
-  "../codexcanvas/node_modules/type-is/node_modules/content-type/dist/index.js"(exports) {
+  "node_modules/type-is/node_modules/content-type/dist/index.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.format = format;
@@ -5892,9 +5892,9 @@ var require_dist = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/mime-db/db.json
+// node_modules/mime-db/db.json
 var require_db = __commonJS({
-  "../codexcanvas/node_modules/mime-db/db.json"(exports, module) {
+  "node_modules/mime-db/db.json"(exports, module) {
     module.exports = {
       "application/1d-interleaved-parityfec": {
         source: "iana"
@@ -15240,16 +15240,16 @@ var require_db = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/mime-db/index.js
+// node_modules/mime-db/index.js
 var require_mime_db = __commonJS({
-  "../codexcanvas/node_modules/mime-db/index.js"(exports, module) {
+  "node_modules/mime-db/index.js"(exports, module) {
     module.exports = require_db();
   }
 });
 
-// ../codexcanvas/node_modules/mime-types/mimeScore.js
+// node_modules/mime-types/mimeScore.js
 var require_mimeScore = __commonJS({
-  "../codexcanvas/node_modules/mime-types/mimeScore.js"(exports, module) {
+  "node_modules/mime-types/mimeScore.js"(exports, module) {
     var FACET_SCORES = {
       "prs.": 100,
       "x-": 200,
@@ -15291,9 +15291,9 @@ var require_mimeScore = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/mime-types/index.js
+// node_modules/mime-types/index.js
 var require_mime_types = __commonJS({
-  "../codexcanvas/node_modules/mime-types/index.js"(exports) {
+  "node_modules/mime-types/index.js"(exports) {
     "use strict";
     var db = require_mime_db();
     var extname = __require("path").extname;
@@ -15397,9 +15397,9 @@ var require_mime_types = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/media-typer/index.js
+// node_modules/media-typer/index.js
 var require_media_typer = __commonJS({
-  "../codexcanvas/node_modules/media-typer/index.js"(exports) {
+  "node_modules/media-typer/index.js"(exports) {
     "use strict";
     var SUBTYPE_NAME_REGEXP = /^[A-Za-z0-9][A-Za-z0-9!#$&^_.-]{0,126}$/;
     var TYPE_NAME_REGEXP = /^[A-Za-z0-9][A-Za-z0-9!#$&^_-]{0,126}$/;
@@ -15461,9 +15461,9 @@ var require_media_typer = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/type-is/index.js
+// node_modules/type-is/index.js
 var require_type_is = __commonJS({
-  "../codexcanvas/node_modules/type-is/index.js"(exports, module) {
+  "node_modules/type-is/index.js"(exports, module) {
     "use strict";
     var contentType = require_dist();
     var mime = require_mime_types();
@@ -15552,9 +15552,9 @@ var require_type_is = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/body-parser/node_modules/content-type/dist/index.js
+// node_modules/body-parser/node_modules/content-type/dist/index.js
 var require_dist2 = __commonJS({
-  "../codexcanvas/node_modules/body-parser/node_modules/content-type/dist/index.js"(exports) {
+  "node_modules/body-parser/node_modules/content-type/dist/index.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.format = format;
@@ -15691,9 +15691,9 @@ var require_dist2 = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/body-parser/lib/utils.js
+// node_modules/body-parser/lib/utils.js
 var require_utils = __commonJS({
-  "../codexcanvas/node_modules/body-parser/lib/utils.js"(exports, module) {
+  "node_modules/body-parser/lib/utils.js"(exports, module) {
     "use strict";
     var bytes = require_bytes();
     var contentType = require_dist2();
@@ -15743,9 +15743,9 @@ var require_utils = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/body-parser/lib/read.js
+// node_modules/body-parser/lib/read.js
 var require_read = __commonJS({
-  "../codexcanvas/node_modules/body-parser/lib/read.js"(exports, module) {
+  "node_modules/body-parser/lib/read.js"(exports, module) {
     "use strict";
     var createError = require_http_errors();
     var getBody = require_raw_body();
@@ -15901,9 +15901,9 @@ var require_read = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/body-parser/lib/types/json.js
+// node_modules/body-parser/lib/types/json.js
 var require_json = __commonJS({
-  "../codexcanvas/node_modules/body-parser/lib/types/json.js"(exports, module) {
+  "node_modules/body-parser/lib/types/json.js"(exports, module) {
     "use strict";
     var debug = require_src()("body-parser:json");
     var read = require_read();
@@ -16000,9 +16000,9 @@ var require_json = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/body-parser/lib/types/raw.js
+// node_modules/body-parser/lib/types/raw.js
 var require_raw = __commonJS({
-  "../codexcanvas/node_modules/body-parser/lib/types/raw.js"(exports, module) {
+  "node_modules/body-parser/lib/types/raw.js"(exports, module) {
     "use strict";
     var debug = require_src()("body-parser:raw");
     var read = require_read();
@@ -16022,9 +16022,9 @@ var require_raw = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/body-parser/lib/types/text.js
+// node_modules/body-parser/lib/types/text.js
 var require_text = __commonJS({
-  "../codexcanvas/node_modules/body-parser/lib/types/text.js"(exports, module) {
+  "node_modules/body-parser/lib/types/text.js"(exports, module) {
     "use strict";
     var debug = require_src()("body-parser:text");
     var read = require_read();
@@ -16039,24 +16039,24 @@ var require_text = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/es-errors/type.js
+// node_modules/es-errors/type.js
 var require_type = __commonJS({
-  "../codexcanvas/node_modules/es-errors/type.js"(exports, module) {
+  "node_modules/es-errors/type.js"(exports, module) {
     "use strict";
     module.exports = TypeError;
   }
 });
 
-// ../codexcanvas/node_modules/object-inspect/util.inspect.js
+// node_modules/object-inspect/util.inspect.js
 var require_util_inspect = __commonJS({
-  "../codexcanvas/node_modules/object-inspect/util.inspect.js"(exports, module) {
+  "node_modules/object-inspect/util.inspect.js"(exports, module) {
     module.exports = __require("util").inspect;
   }
 });
 
-// ../codexcanvas/node_modules/object-inspect/index.js
+// node_modules/object-inspect/index.js
 var require_object_inspect = __commonJS({
-  "../codexcanvas/node_modules/object-inspect/index.js"(exports, module) {
+  "node_modules/object-inspect/index.js"(exports, module) {
     var hasMap = typeof Map === "function" && Map.prototype;
     var mapSizeDescriptor = Object.getOwnPropertyDescriptor && hasMap ? Object.getOwnPropertyDescriptor(Map.prototype, "size") : null;
     var mapSize = hasMap && mapSizeDescriptor && typeof mapSizeDescriptor.get === "function" ? mapSizeDescriptor.get : null;
@@ -16585,9 +16585,9 @@ var require_object_inspect = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/side-channel-list/index.js
+// node_modules/side-channel-list/index.js
 var require_side_channel_list = __commonJS({
-  "../codexcanvas/node_modules/side-channel-list/index.js"(exports, module) {
+  "node_modules/side-channel-list/index.js"(exports, module) {
     "use strict";
     var inspect = require_object_inspect();
     var $TypeError = require_type();
@@ -16678,113 +16678,113 @@ var require_side_channel_list = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/es-object-atoms/index.js
+// node_modules/es-object-atoms/index.js
 var require_es_object_atoms = __commonJS({
-  "../codexcanvas/node_modules/es-object-atoms/index.js"(exports, module) {
+  "node_modules/es-object-atoms/index.js"(exports, module) {
     "use strict";
     module.exports = Object;
   }
 });
 
-// ../codexcanvas/node_modules/es-errors/index.js
+// node_modules/es-errors/index.js
 var require_es_errors = __commonJS({
-  "../codexcanvas/node_modules/es-errors/index.js"(exports, module) {
+  "node_modules/es-errors/index.js"(exports, module) {
     "use strict";
     module.exports = Error;
   }
 });
 
-// ../codexcanvas/node_modules/es-errors/eval.js
+// node_modules/es-errors/eval.js
 var require_eval = __commonJS({
-  "../codexcanvas/node_modules/es-errors/eval.js"(exports, module) {
+  "node_modules/es-errors/eval.js"(exports, module) {
     "use strict";
     module.exports = EvalError;
   }
 });
 
-// ../codexcanvas/node_modules/es-errors/range.js
+// node_modules/es-errors/range.js
 var require_range = __commonJS({
-  "../codexcanvas/node_modules/es-errors/range.js"(exports, module) {
+  "node_modules/es-errors/range.js"(exports, module) {
     "use strict";
     module.exports = RangeError;
   }
 });
 
-// ../codexcanvas/node_modules/es-errors/ref.js
+// node_modules/es-errors/ref.js
 var require_ref = __commonJS({
-  "../codexcanvas/node_modules/es-errors/ref.js"(exports, module) {
+  "node_modules/es-errors/ref.js"(exports, module) {
     "use strict";
     module.exports = ReferenceError;
   }
 });
 
-// ../codexcanvas/node_modules/es-errors/syntax.js
+// node_modules/es-errors/syntax.js
 var require_syntax = __commonJS({
-  "../codexcanvas/node_modules/es-errors/syntax.js"(exports, module) {
+  "node_modules/es-errors/syntax.js"(exports, module) {
     "use strict";
     module.exports = SyntaxError;
   }
 });
 
-// ../codexcanvas/node_modules/es-errors/uri.js
+// node_modules/es-errors/uri.js
 var require_uri = __commonJS({
-  "../codexcanvas/node_modules/es-errors/uri.js"(exports, module) {
+  "node_modules/es-errors/uri.js"(exports, module) {
     "use strict";
     module.exports = URIError;
   }
 });
 
-// ../codexcanvas/node_modules/math-intrinsics/abs.js
+// node_modules/math-intrinsics/abs.js
 var require_abs = __commonJS({
-  "../codexcanvas/node_modules/math-intrinsics/abs.js"(exports, module) {
+  "node_modules/math-intrinsics/abs.js"(exports, module) {
     "use strict";
     module.exports = Math.abs;
   }
 });
 
-// ../codexcanvas/node_modules/math-intrinsics/floor.js
+// node_modules/math-intrinsics/floor.js
 var require_floor = __commonJS({
-  "../codexcanvas/node_modules/math-intrinsics/floor.js"(exports, module) {
+  "node_modules/math-intrinsics/floor.js"(exports, module) {
     "use strict";
     module.exports = Math.floor;
   }
 });
 
-// ../codexcanvas/node_modules/math-intrinsics/max.js
+// node_modules/math-intrinsics/max.js
 var require_max = __commonJS({
-  "../codexcanvas/node_modules/math-intrinsics/max.js"(exports, module) {
+  "node_modules/math-intrinsics/max.js"(exports, module) {
     "use strict";
     module.exports = Math.max;
   }
 });
 
-// ../codexcanvas/node_modules/math-intrinsics/min.js
+// node_modules/math-intrinsics/min.js
 var require_min = __commonJS({
-  "../codexcanvas/node_modules/math-intrinsics/min.js"(exports, module) {
+  "node_modules/math-intrinsics/min.js"(exports, module) {
     "use strict";
     module.exports = Math.min;
   }
 });
 
-// ../codexcanvas/node_modules/math-intrinsics/pow.js
+// node_modules/math-intrinsics/pow.js
 var require_pow = __commonJS({
-  "../codexcanvas/node_modules/math-intrinsics/pow.js"(exports, module) {
+  "node_modules/math-intrinsics/pow.js"(exports, module) {
     "use strict";
     module.exports = Math.pow;
   }
 });
 
-// ../codexcanvas/node_modules/math-intrinsics/round.js
+// node_modules/math-intrinsics/round.js
 var require_round = __commonJS({
-  "../codexcanvas/node_modules/math-intrinsics/round.js"(exports, module) {
+  "node_modules/math-intrinsics/round.js"(exports, module) {
     "use strict";
     module.exports = Math.round;
   }
 });
 
-// ../codexcanvas/node_modules/math-intrinsics/isNaN.js
+// node_modules/math-intrinsics/isNaN.js
 var require_isNaN = __commonJS({
-  "../codexcanvas/node_modules/math-intrinsics/isNaN.js"(exports, module) {
+  "node_modules/math-intrinsics/isNaN.js"(exports, module) {
     "use strict";
     module.exports = Number.isNaN || function isNaN2(a) {
       return a !== a;
@@ -16792,9 +16792,9 @@ var require_isNaN = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/math-intrinsics/sign.js
+// node_modules/math-intrinsics/sign.js
 var require_sign = __commonJS({
-  "../codexcanvas/node_modules/math-intrinsics/sign.js"(exports, module) {
+  "node_modules/math-intrinsics/sign.js"(exports, module) {
     "use strict";
     var $isNaN = require_isNaN();
     module.exports = function sign(number4) {
@@ -16806,17 +16806,17 @@ var require_sign = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/gopd/gOPD.js
+// node_modules/gopd/gOPD.js
 var require_gOPD = __commonJS({
-  "../codexcanvas/node_modules/gopd/gOPD.js"(exports, module) {
+  "node_modules/gopd/gOPD.js"(exports, module) {
     "use strict";
     module.exports = Object.getOwnPropertyDescriptor;
   }
 });
 
-// ../codexcanvas/node_modules/gopd/index.js
+// node_modules/gopd/index.js
 var require_gopd = __commonJS({
-  "../codexcanvas/node_modules/gopd/index.js"(exports, module) {
+  "node_modules/gopd/index.js"(exports, module) {
     "use strict";
     var $gOPD = require_gOPD();
     if ($gOPD) {
@@ -16830,9 +16830,9 @@ var require_gopd = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/es-define-property/index.js
+// node_modules/es-define-property/index.js
 var require_es_define_property = __commonJS({
-  "../codexcanvas/node_modules/es-define-property/index.js"(exports, module) {
+  "node_modules/es-define-property/index.js"(exports, module) {
     "use strict";
     var $defineProperty = Object.defineProperty || false;
     if ($defineProperty) {
@@ -16846,9 +16846,9 @@ var require_es_define_property = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/has-symbols/shams.js
+// node_modules/has-symbols/shams.js
 var require_shams = __commonJS({
-  "../codexcanvas/node_modules/has-symbols/shams.js"(exports, module) {
+  "node_modules/has-symbols/shams.js"(exports, module) {
     "use strict";
     module.exports = function hasSymbols() {
       if (typeof Symbol !== "function" || typeof Object.getOwnPropertySymbols !== "function") {
@@ -16901,9 +16901,9 @@ var require_shams = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/has-symbols/index.js
+// node_modules/has-symbols/index.js
 var require_has_symbols = __commonJS({
-  "../codexcanvas/node_modules/has-symbols/index.js"(exports, module) {
+  "node_modules/has-symbols/index.js"(exports, module) {
     "use strict";
     var origSymbol = typeof Symbol !== "undefined" && Symbol;
     var hasSymbolSham = require_shams();
@@ -16925,26 +16925,26 @@ var require_has_symbols = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/get-proto/Reflect.getPrototypeOf.js
+// node_modules/get-proto/Reflect.getPrototypeOf.js
 var require_Reflect_getPrototypeOf = __commonJS({
-  "../codexcanvas/node_modules/get-proto/Reflect.getPrototypeOf.js"(exports, module) {
+  "node_modules/get-proto/Reflect.getPrototypeOf.js"(exports, module) {
     "use strict";
     module.exports = typeof Reflect !== "undefined" && Reflect.getPrototypeOf || null;
   }
 });
 
-// ../codexcanvas/node_modules/get-proto/Object.getPrototypeOf.js
+// node_modules/get-proto/Object.getPrototypeOf.js
 var require_Object_getPrototypeOf = __commonJS({
-  "../codexcanvas/node_modules/get-proto/Object.getPrototypeOf.js"(exports, module) {
+  "node_modules/get-proto/Object.getPrototypeOf.js"(exports, module) {
     "use strict";
     var $Object = require_es_object_atoms();
     module.exports = $Object.getPrototypeOf || null;
   }
 });
 
-// ../codexcanvas/node_modules/function-bind/implementation.js
+// node_modules/function-bind/implementation.js
 var require_implementation = __commonJS({
-  "../codexcanvas/node_modules/function-bind/implementation.js"(exports, module) {
+  "node_modules/function-bind/implementation.js"(exports, module) {
     "use strict";
     var ERROR_MESSAGE = "Function.prototype.bind called on incompatible ";
     var toStr = Object.prototype.toString;
@@ -17018,42 +17018,42 @@ var require_implementation = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/function-bind/index.js
+// node_modules/function-bind/index.js
 var require_function_bind = __commonJS({
-  "../codexcanvas/node_modules/function-bind/index.js"(exports, module) {
+  "node_modules/function-bind/index.js"(exports, module) {
     "use strict";
     var implementation = require_implementation();
     module.exports = Function.prototype.bind || implementation;
   }
 });
 
-// ../codexcanvas/node_modules/call-bind-apply-helpers/functionCall.js
+// node_modules/call-bind-apply-helpers/functionCall.js
 var require_functionCall = __commonJS({
-  "../codexcanvas/node_modules/call-bind-apply-helpers/functionCall.js"(exports, module) {
+  "node_modules/call-bind-apply-helpers/functionCall.js"(exports, module) {
     "use strict";
     module.exports = Function.prototype.call;
   }
 });
 
-// ../codexcanvas/node_modules/call-bind-apply-helpers/functionApply.js
+// node_modules/call-bind-apply-helpers/functionApply.js
 var require_functionApply = __commonJS({
-  "../codexcanvas/node_modules/call-bind-apply-helpers/functionApply.js"(exports, module) {
+  "node_modules/call-bind-apply-helpers/functionApply.js"(exports, module) {
     "use strict";
     module.exports = Function.prototype.apply;
   }
 });
 
-// ../codexcanvas/node_modules/call-bind-apply-helpers/reflectApply.js
+// node_modules/call-bind-apply-helpers/reflectApply.js
 var require_reflectApply = __commonJS({
-  "../codexcanvas/node_modules/call-bind-apply-helpers/reflectApply.js"(exports, module) {
+  "node_modules/call-bind-apply-helpers/reflectApply.js"(exports, module) {
     "use strict";
     module.exports = typeof Reflect !== "undefined" && Reflect && Reflect.apply;
   }
 });
 
-// ../codexcanvas/node_modules/call-bind-apply-helpers/actualApply.js
+// node_modules/call-bind-apply-helpers/actualApply.js
 var require_actualApply = __commonJS({
-  "../codexcanvas/node_modules/call-bind-apply-helpers/actualApply.js"(exports, module) {
+  "node_modules/call-bind-apply-helpers/actualApply.js"(exports, module) {
     "use strict";
     var bind = require_function_bind();
     var $apply = require_functionApply();
@@ -17063,9 +17063,9 @@ var require_actualApply = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/call-bind-apply-helpers/index.js
+// node_modules/call-bind-apply-helpers/index.js
 var require_call_bind_apply_helpers = __commonJS({
-  "../codexcanvas/node_modules/call-bind-apply-helpers/index.js"(exports, module) {
+  "node_modules/call-bind-apply-helpers/index.js"(exports, module) {
     "use strict";
     var bind = require_function_bind();
     var $TypeError = require_type();
@@ -17080,9 +17080,9 @@ var require_call_bind_apply_helpers = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/dunder-proto/get.js
+// node_modules/dunder-proto/get.js
 var require_get = __commonJS({
-  "../codexcanvas/node_modules/dunder-proto/get.js"(exports, module) {
+  "node_modules/dunder-proto/get.js"(exports, module) {
     "use strict";
     var callBind = require_call_bind_apply_helpers();
     var gOPD = require_gopd();
@@ -17111,9 +17111,9 @@ var require_get = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/get-proto/index.js
+// node_modules/get-proto/index.js
 var require_get_proto = __commonJS({
-  "../codexcanvas/node_modules/get-proto/index.js"(exports, module) {
+  "node_modules/get-proto/index.js"(exports, module) {
     "use strict";
     var reflectGetProto = require_Reflect_getPrototypeOf();
     var originalGetProto = require_Object_getPrototypeOf();
@@ -17131,9 +17131,9 @@ var require_get_proto = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/hasown/index.js
+// node_modules/hasown/index.js
 var require_hasown = __commonJS({
-  "../codexcanvas/node_modules/hasown/index.js"(exports, module) {
+  "node_modules/hasown/index.js"(exports, module) {
     "use strict";
     var call = Function.prototype.call;
     var $hasOwn = Object.prototype.hasOwnProperty;
@@ -17142,9 +17142,9 @@ var require_hasown = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/get-intrinsic/index.js
+// node_modules/get-intrinsic/index.js
 var require_get_intrinsic = __commonJS({
-  "../codexcanvas/node_modules/get-intrinsic/index.js"(exports, module) {
+  "node_modules/get-intrinsic/index.js"(exports, module) {
     "use strict";
     var undefined2;
     var $Object = require_es_object_atoms();
@@ -17473,9 +17473,9 @@ var require_get_intrinsic = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/call-bound/index.js
+// node_modules/call-bound/index.js
 var require_call_bound = __commonJS({
-  "../codexcanvas/node_modules/call-bound/index.js"(exports, module) {
+  "node_modules/call-bound/index.js"(exports, module) {
     "use strict";
     var GetIntrinsic = require_get_intrinsic();
     var callBindBasic = require_call_bind_apply_helpers();
@@ -17496,9 +17496,9 @@ var require_call_bound = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/side-channel-map/index.js
+// node_modules/side-channel-map/index.js
 var require_side_channel_map = __commonJS({
-  "../codexcanvas/node_modules/side-channel-map/index.js"(exports, module) {
+  "node_modules/side-channel-map/index.js"(exports, module) {
     "use strict";
     var GetIntrinsic = require_get_intrinsic();
     var callBound = require_call_bound();
@@ -17552,9 +17552,9 @@ var require_side_channel_map = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/side-channel-weakmap/index.js
+// node_modules/side-channel-weakmap/index.js
 var require_side_channel_weakmap = __commonJS({
-  "../codexcanvas/node_modules/side-channel-weakmap/index.js"(exports, module) {
+  "node_modules/side-channel-weakmap/index.js"(exports, module) {
     "use strict";
     var GetIntrinsic = require_get_intrinsic();
     var callBound = require_call_bound();
@@ -17625,9 +17625,9 @@ var require_side_channel_weakmap = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/side-channel/index.js
+// node_modules/side-channel/index.js
 var require_side_channel = __commonJS({
-  "../codexcanvas/node_modules/side-channel/index.js"(exports, module) {
+  "node_modules/side-channel/index.js"(exports, module) {
     "use strict";
     var $TypeError = require_type();
     var inspect = require_object_inspect();
@@ -17665,9 +17665,9 @@ var require_side_channel = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/qs/lib/formats.js
+// node_modules/qs/lib/formats.js
 var require_formats = __commonJS({
-  "../codexcanvas/node_modules/qs/lib/formats.js"(exports, module) {
+  "node_modules/qs/lib/formats.js"(exports, module) {
     "use strict";
     var replace = String.prototype.replace;
     var percentTwenties = /%20/g;
@@ -17691,9 +17691,9 @@ var require_formats = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/qs/lib/utils.js
+// node_modules/qs/lib/utils.js
 var require_utils2 = __commonJS({
-  "../codexcanvas/node_modules/qs/lib/utils.js"(exports, module) {
+  "node_modules/qs/lib/utils.js"(exports, module) {
     "use strict";
     var formats = require_formats();
     var getSideChannel = require_side_channel();
@@ -17997,9 +17997,9 @@ var require_utils2 = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/qs/lib/stringify.js
+// node_modules/qs/lib/stringify.js
 var require_stringify = __commonJS({
-  "../codexcanvas/node_modules/qs/lib/stringify.js"(exports, module) {
+  "node_modules/qs/lib/stringify.js"(exports, module) {
     "use strict";
     var getSideChannel = require_side_channel();
     var utils = require_utils2();
@@ -18294,9 +18294,9 @@ var require_stringify = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/qs/lib/parse.js
+// node_modules/qs/lib/parse.js
 var require_parse = __commonJS({
-  "../codexcanvas/node_modules/qs/lib/parse.js"(exports, module) {
+  "node_modules/qs/lib/parse.js"(exports, module) {
     "use strict";
     var utils = require_utils2();
     var has = Object.prototype.hasOwnProperty;
@@ -18622,9 +18622,9 @@ var require_parse = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/qs/lib/index.js
+// node_modules/qs/lib/index.js
 var require_lib2 = __commonJS({
-  "../codexcanvas/node_modules/qs/lib/index.js"(exports, module) {
+  "node_modules/qs/lib/index.js"(exports, module) {
     "use strict";
     var stringify = require_stringify();
     var parse3 = require_parse();
@@ -18637,9 +18637,9 @@ var require_lib2 = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/body-parser/lib/types/urlencoded.js
+// node_modules/body-parser/lib/types/urlencoded.js
 var require_urlencoded = __commonJS({
-  "../codexcanvas/node_modules/body-parser/lib/types/urlencoded.js"(exports, module) {
+  "node_modules/body-parser/lib/types/urlencoded.js"(exports, module) {
     "use strict";
     var createError = require_http_errors();
     var debug = require_src()("body-parser:urlencoded");
@@ -18723,9 +18723,9 @@ var require_urlencoded = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/body-parser/index.js
+// node_modules/body-parser/index.js
 var require_body_parser = __commonJS({
-  "../codexcanvas/node_modules/body-parser/index.js"(exports, module) {
+  "node_modules/body-parser/index.js"(exports, module) {
     "use strict";
     exports = module.exports = bodyParser;
     exports.json = require_json();
@@ -18738,9 +18738,9 @@ var require_body_parser = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/merge-descriptors/index.js
+// node_modules/merge-descriptors/index.js
 var require_merge_descriptors = __commonJS({
-  "../codexcanvas/node_modules/merge-descriptors/index.js"(exports, module) {
+  "node_modules/merge-descriptors/index.js"(exports, module) {
     "use strict";
     function mergeDescriptors(destination, source, overwrite = true) {
       if (!destination) {
@@ -18762,9 +18762,9 @@ var require_merge_descriptors = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/encodeurl/index.js
+// node_modules/encodeurl/index.js
 var require_encodeurl = __commonJS({
-  "../codexcanvas/node_modules/encodeurl/index.js"(exports, module) {
+  "node_modules/encodeurl/index.js"(exports, module) {
     "use strict";
     module.exports = encodeUrl;
     var ENCODE_CHARS_REGEXP = /(?:[^\x21\x23-\x3B\x3D\x3F-\x5F\x61-\x7A\x7C\x7E]|%(?:[^0-9A-Fa-f]|[0-9A-Fa-f][^0-9A-Fa-f]|$))+/g;
@@ -18776,9 +18776,9 @@ var require_encodeurl = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/escape-html/index.js
+// node_modules/escape-html/index.js
 var require_escape_html = __commonJS({
-  "../codexcanvas/node_modules/escape-html/index.js"(exports, module) {
+  "node_modules/escape-html/index.js"(exports, module) {
     "use strict";
     var matchHtmlRegExp = /["'&<>]/;
     module.exports = escapeHtml;
@@ -18823,9 +18823,9 @@ var require_escape_html = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/parseurl/index.js
+// node_modules/parseurl/index.js
 var require_parseurl = __commonJS({
-  "../codexcanvas/node_modules/parseurl/index.js"(exports, module) {
+  "node_modules/parseurl/index.js"(exports, module) {
     "use strict";
     var url2 = __require("url");
     var parse3 = url2.parse;
@@ -18907,9 +18907,9 @@ var require_parseurl = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/finalhandler/index.js
+// node_modules/finalhandler/index.js
 var require_finalhandler = __commonJS({
-  "../codexcanvas/node_modules/finalhandler/index.js"(exports, module) {
+  "node_modules/finalhandler/index.js"(exports, module) {
     "use strict";
     var debug = require_src()("finalhandler");
     var encodeUrl = require_encodeurl();
@@ -19034,9 +19034,9 @@ var require_finalhandler = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/express/lib/view.js
+// node_modules/express/lib/view.js
 var require_view = __commonJS({
-  "../codexcanvas/node_modules/express/lib/view.js"(exports, module) {
+  "node_modules/express/lib/view.js"(exports, module) {
     "use strict";
     var debug = require_src()("express:view");
     var path2 = __require("node:path");
@@ -19128,9 +19128,9 @@ var require_view = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/content-type/index.js
+// node_modules/content-type/index.js
 var require_content_type = __commonJS({
-  "../codexcanvas/node_modules/content-type/index.js"(exports) {
+  "node_modules/content-type/index.js"(exports) {
     "use strict";
     var PARAM_REGEXP = /; *([!#$%&'*+.^_`|~0-9A-Za-z-]+) *= *("(?:[\u000b\u0020\u0021\u0023-\u005b\u005d-\u007e\u0080-\u00ff]|\\[\u000b\u0020-\u00ff])*"|[!#$%&'*+.^_`|~0-9A-Za-z-]+) */g;
     var TEXT_REGEXP = /^[\u000b\u0020-\u007e\u0080-\u00ff]+$/;
@@ -19232,9 +19232,9 @@ var require_content_type = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/etag/index.js
+// node_modules/etag/index.js
 var require_etag = __commonJS({
-  "../codexcanvas/node_modules/etag/index.js"(exports, module) {
+  "node_modules/etag/index.js"(exports, module) {
     "use strict";
     module.exports = etag;
     var crypto = __require("crypto");
@@ -19274,9 +19274,9 @@ var require_etag = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/forwarded/index.js
+// node_modules/forwarded/index.js
 var require_forwarded = __commonJS({
-  "../codexcanvas/node_modules/forwarded/index.js"(exports, module) {
+  "node_modules/forwarded/index.js"(exports, module) {
     "use strict";
     module.exports = forwarded;
     function forwarded(req) {
@@ -19321,9 +19321,9 @@ var require_forwarded = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/ipaddr.js/lib/ipaddr.js
+// node_modules/ipaddr.js/lib/ipaddr.js
 var require_ipaddr = __commonJS({
-  "../codexcanvas/node_modules/ipaddr.js/lib/ipaddr.js"(exports, module) {
+  "node_modules/ipaddr.js/lib/ipaddr.js"(exports, module) {
     (function() {
       var expandIPv6, ipaddr, ipv4Part, ipv4Regexes, ipv6Part, ipv6Regexes, matchCIDR, root, zoneIndex;
       ipaddr = {};
@@ -19943,9 +19943,9 @@ var require_ipaddr = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/proxy-addr/index.js
+// node_modules/proxy-addr/index.js
 var require_proxy_addr = __commonJS({
-  "../codexcanvas/node_modules/proxy-addr/index.js"(exports, module) {
+  "node_modules/proxy-addr/index.js"(exports, module) {
     "use strict";
     module.exports = proxyaddr;
     module.exports.all = alladdrs;
@@ -20118,9 +20118,9 @@ var require_proxy_addr = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/express/lib/utils.js
+// node_modules/express/lib/utils.js
 var require_utils3 = __commonJS({
-  "../codexcanvas/node_modules/express/lib/utils.js"(exports) {
+  "node_modules/express/lib/utils.js"(exports) {
     "use strict";
     var { METHODS } = __require("node:http");
     var contentType = require_content_type();
@@ -20245,9 +20245,9 @@ var require_utils3 = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/wrappy/wrappy.js
+// node_modules/wrappy/wrappy.js
 var require_wrappy = __commonJS({
-  "../codexcanvas/node_modules/wrappy/wrappy.js"(exports, module) {
+  "node_modules/wrappy/wrappy.js"(exports, module) {
     module.exports = wrappy;
     function wrappy(fn, cb) {
       if (fn && cb) return wrappy(fn)(cb);
@@ -20275,9 +20275,9 @@ var require_wrappy = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/once/once.js
+// node_modules/once/once.js
 var require_once = __commonJS({
-  "../codexcanvas/node_modules/once/once.js"(exports, module) {
+  "node_modules/once/once.js"(exports, module) {
     var wrappy = require_wrappy();
     module.exports = wrappy(once);
     module.exports.strict = wrappy(onceStrict);
@@ -20319,9 +20319,9 @@ var require_once = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/is-promise/index.js
+// node_modules/is-promise/index.js
 var require_is_promise = __commonJS({
-  "../codexcanvas/node_modules/is-promise/index.js"(exports, module) {
+  "node_modules/is-promise/index.js"(exports, module) {
     module.exports = isPromise;
     module.exports.default = isPromise;
     function isPromise(obj) {
@@ -20330,9 +20330,9 @@ var require_is_promise = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/path-to-regexp/dist/index.js
+// node_modules/path-to-regexp/dist/index.js
 var require_dist3 = __commonJS({
-  "../codexcanvas/node_modules/path-to-regexp/dist/index.js"(exports) {
+  "node_modules/path-to-regexp/dist/index.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.PathError = exports.TokenData = void 0;
@@ -20699,9 +20699,9 @@ var require_dist3 = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/router/lib/layer.js
+// node_modules/router/lib/layer.js
 var require_layer = __commonJS({
-  "../codexcanvas/node_modules/router/lib/layer.js"(exports, module) {
+  "node_modules/router/lib/layer.js"(exports, module) {
     "use strict";
     var isPromise = require_is_promise();
     var pathRegexp = require_dist3();
@@ -20849,9 +20849,9 @@ var require_layer = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/router/lib/route.js
+// node_modules/router/lib/route.js
 var require_route = __commonJS({
-  "../codexcanvas/node_modules/router/lib/route.js"(exports, module) {
+  "node_modules/router/lib/route.js"(exports, module) {
     "use strict";
     var debug = require_src()("router:route");
     var Layer = require_layer();
@@ -20969,9 +20969,9 @@ var require_route = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/router/index.js
+// node_modules/router/index.js
 var require_router = __commonJS({
-  "../codexcanvas/node_modules/router/index.js"(exports, module) {
+  "node_modules/router/index.js"(exports, module) {
     "use strict";
     var isPromise = require_is_promise();
     var Layer = require_layer();
@@ -21367,9 +21367,9 @@ var require_router = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/express/lib/application.js
+// node_modules/express/lib/application.js
 var require_application = __commonJS({
-  "../codexcanvas/node_modules/express/lib/application.js"(exports, module) {
+  "node_modules/express/lib/application.js"(exports, module) {
     "use strict";
     var finalhandler = require_finalhandler();
     var debug = require_src()("express:application");
@@ -21628,9 +21628,9 @@ var require_application = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/negotiator/node_modules/content-type/dist/index.js
+// node_modules/negotiator/node_modules/content-type/dist/index.js
 var require_dist4 = __commonJS({
-  "../codexcanvas/node_modules/negotiator/node_modules/content-type/dist/index.js"(exports) {
+  "node_modules/negotiator/node_modules/content-type/dist/index.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.format = format;
@@ -21767,9 +21767,9 @@ var require_dist4 = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/negotiator/lib/accept.js
+// node_modules/negotiator/lib/accept.js
 var require_accept = __commonJS({
-  "../codexcanvas/node_modules/negotiator/lib/accept.js"(exports, module) {
+  "node_modules/negotiator/lib/accept.js"(exports, module) {
     "use strict";
     var contentType = require_dist4();
     module.exports = parseAccept;
@@ -21795,9 +21795,9 @@ var require_accept = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/negotiator/lib/charset.js
+// node_modules/negotiator/lib/charset.js
 var require_charset = __commonJS({
-  "../codexcanvas/node_modules/negotiator/lib/charset.js"(exports, module) {
+  "node_modules/negotiator/lib/charset.js"(exports, module) {
     "use strict";
     var parseAccept = require_accept();
     module.exports = preferredCharsets;
@@ -21867,9 +21867,9 @@ var require_charset = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/negotiator/lib/encoding.js
+// node_modules/negotiator/lib/encoding.js
 var require_encoding = __commonJS({
-  "../codexcanvas/node_modules/negotiator/lib/encoding.js"(exports, module) {
+  "node_modules/negotiator/lib/encoding.js"(exports, module) {
     "use strict";
     var parseAccept = require_accept();
     module.exports = preferredEncodings;
@@ -21967,9 +21967,9 @@ var require_encoding = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/negotiator/lib/language.js
+// node_modules/negotiator/lib/language.js
 var require_language = __commonJS({
-  "../codexcanvas/node_modules/negotiator/lib/language.js"(exports, module) {
+  "node_modules/negotiator/lib/language.js"(exports, module) {
     "use strict";
     var contentType = require_dist4();
     var parseAccept = require_accept();
@@ -22051,9 +22051,9 @@ var require_language = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/negotiator/lib/mediaType.js
+// node_modules/negotiator/lib/mediaType.js
 var require_mediaType = __commonJS({
-  "../codexcanvas/node_modules/negotiator/lib/mediaType.js"(exports, module) {
+  "node_modules/negotiator/lib/mediaType.js"(exports, module) {
     "use strict";
     var contentType = require_dist4();
     var parseAcceptHeader = require_accept();
@@ -22148,9 +22148,9 @@ var require_mediaType = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/negotiator/index.js
+// node_modules/negotiator/index.js
 var require_negotiator = __commonJS({
-  "../codexcanvas/node_modules/negotiator/index.js"(exports, module) {
+  "node_modules/negotiator/index.js"(exports, module) {
     "use strict";
     var preferredCharsets = require_charset();
     var preferredEncodings = require_encoding();
@@ -22204,9 +22204,9 @@ var require_negotiator = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/accepts/index.js
+// node_modules/accepts/index.js
 var require_accepts = __commonJS({
-  "../codexcanvas/node_modules/accepts/index.js"(exports, module) {
+  "node_modules/accepts/index.js"(exports, module) {
     "use strict";
     var Negotiator = require_negotiator();
     var mime = require_mime_types();
@@ -22285,9 +22285,9 @@ var require_accepts = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/fresh/index.js
+// node_modules/fresh/index.js
 var require_fresh = __commonJS({
-  "../codexcanvas/node_modules/fresh/index.js"(exports, module) {
+  "node_modules/fresh/index.js"(exports, module) {
     "use strict";
     var CACHE_CONTROL_NO_CACHE_REGEXP = /(?:^|,)\s*?no-cache\s*?(?:,|$)/;
     module.exports = fresh;
@@ -22357,9 +22357,9 @@ var require_fresh = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/range-parser/index.js
+// node_modules/range-parser/index.js
 var require_range_parser = __commonJS({
-  "../codexcanvas/node_modules/range-parser/index.js"(exports, module) {
+  "node_modules/range-parser/index.js"(exports, module) {
     "use strict";
     module.exports = rangeParser;
     function rangeParser(size, str, options) {
@@ -22450,9 +22450,9 @@ var require_range_parser = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/express/lib/request.js
+// node_modules/express/lib/request.js
 var require_request = __commonJS({
-  "../codexcanvas/node_modules/express/lib/request.js"(exports, module) {
+  "node_modules/express/lib/request.js"(exports, module) {
     "use strict";
     var accepts = require_accepts();
     var isIP = __require("node:net").isIP;
@@ -22598,9 +22598,9 @@ var require_request = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/content-disposition/index.js
+// node_modules/content-disposition/index.js
 var require_content_disposition = __commonJS({
-  "../codexcanvas/node_modules/content-disposition/index.js"(exports, module) {
+  "node_modules/content-disposition/index.js"(exports, module) {
     "use strict";
     module.exports = contentDisposition;
     module.exports.parse = parse3;
@@ -22807,9 +22807,9 @@ var require_content_disposition = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/cookie-signature/index.js
+// node_modules/cookie-signature/index.js
 var require_cookie_signature = __commonJS({
-  "../codexcanvas/node_modules/cookie-signature/index.js"(exports) {
+  "node_modules/cookie-signature/index.js"(exports) {
     var crypto = __require("crypto");
     exports.sign = function(val, secret) {
       if ("string" != typeof val) throw new TypeError("Cookie value must be provided as a string.");
@@ -22825,9 +22825,9 @@ var require_cookie_signature = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/cookie/index.js
+// node_modules/cookie/index.js
 var require_cookie = __commonJS({
-  "../codexcanvas/node_modules/cookie/index.js"(exports) {
+  "node_modules/cookie/index.js"(exports) {
     "use strict";
     exports.parse = parse3;
     exports.serialize = serialize;
@@ -22991,9 +22991,9 @@ var require_cookie = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/send/index.js
+// node_modules/send/index.js
 var require_send = __commonJS({
-  "../codexcanvas/node_modules/send/index.js"(exports, module) {
+  "node_modules/send/index.js"(exports, module) {
     "use strict";
     var createError = require_http_errors();
     var debug = require_src()("send");
@@ -23474,9 +23474,9 @@ var require_send = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/vary/index.js
+// node_modules/vary/index.js
 var require_vary = __commonJS({
-  "../codexcanvas/node_modules/vary/index.js"(exports, module) {
+  "node_modules/vary/index.js"(exports, module) {
     "use strict";
     module.exports = vary;
     module.exports.append = append;
@@ -23547,9 +23547,9 @@ var require_vary = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/express/lib/response.js
+// node_modules/express/lib/response.js
 var require_response = __commonJS({
-  "../codexcanvas/node_modules/express/lib/response.js"(exports, module) {
+  "node_modules/express/lib/response.js"(exports, module) {
     "use strict";
     var contentDisposition = require_content_disposition();
     var createError = require_http_errors();
@@ -24017,9 +24017,9 @@ var require_response = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/serve-static/index.js
+// node_modules/serve-static/index.js
 var require_serve_static = __commonJS({
-  "../codexcanvas/node_modules/serve-static/index.js"(exports, module) {
+  "node_modules/serve-static/index.js"(exports, module) {
     "use strict";
     var encodeUrl = require_encodeurl();
     var escapeHtml = require_escape_html();
@@ -24121,9 +24121,9 @@ var require_serve_static = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/express/lib/express.js
+// node_modules/express/lib/express.js
 var require_express = __commonJS({
-  "../codexcanvas/node_modules/express/lib/express.js"(exports, module) {
+  "node_modules/express/lib/express.js"(exports, module) {
     "use strict";
     var bodyParser = require_body_parser();
     var EventEmitter = __require("node:events").EventEmitter;
@@ -24161,9 +24161,9 @@ var require_express = __commonJS({
   }
 });
 
-// ../codexcanvas/node_modules/express/index.js
+// node_modules/express/index.js
 var require_express2 = __commonJS({
-  "../codexcanvas/node_modules/express/index.js"(exports, module) {
+  "node_modules/express/index.js"(exports, module) {
     "use strict";
     module.exports = require_express();
   }
@@ -24187,7 +24187,7 @@ import { mkdir as mkdir6, realpath as realpath2, unlink } from "node:fs/promises
 import { basename as basename2, join as join9, resolve as resolve4, relative as relative2, isAbsolute as isAbsolute3, sep as sep2 } from "node:path";
 import { randomBytes as randomBytes2 } from "node:crypto";
 
-// ../codexcanvas/node_modules/zod/v4/classic/external.js
+// node_modules/zod/v4/classic/external.js
 var external_exports = {};
 __export(external_exports, {
   $brand: () => $brand,
@@ -24450,7 +24450,7 @@ __export(external_exports, {
   xor: () => xor
 });
 
-// ../codexcanvas/node_modules/zod/v4/core/index.js
+// node_modules/zod/v4/core/index.js
 var core_exports2 = {};
 __export(core_exports2, {
   $ZodAny: () => $ZodAny,
@@ -24767,7 +24767,7 @@ __export(core_exports2, {
   withParser: () => withParser
 });
 
-// ../codexcanvas/node_modules/zod/v4/core/util.js
+// node_modules/zod/v4/core/util.js
 var util_exports = {};
 __export(util_exports, {
   BIGINT_FORMAT_RANGES: () => BIGINT_FORMAT_RANGES,
@@ -25610,7 +25610,7 @@ function constantCatch(value) {
   return fn;
 }
 
-// ../codexcanvas/node_modules/zod/v4/core/core.js
+// node_modules/zod/v4/core/core.js
 var _a;
 var NEVER = /* @__PURE__ */ Object.freeze({
   status: "aborted"
@@ -25732,7 +25732,7 @@ function config(newConfig) {
   return globalConfig;
 }
 
-// ../codexcanvas/node_modules/zod/v4/core/errors.js
+// node_modules/zod/v4/core/errors.js
 function _getMessage() {
   const internals = this._zod;
   internals.message ?? (internals.message = JSON.stringify(internals.def, jsonStringifyReplacer, 2));
@@ -25924,7 +25924,7 @@ function prettifyError(error62) {
   return lines.join("\n");
 }
 
-// ../codexcanvas/node_modules/zod/v4/core/parse.js
+// node_modules/zod/v4/core/parse.js
 function finalizeParams(callee, params) {
   return { callee: params?.callee ?? callee, Err: params?.Err };
 }
@@ -26084,7 +26084,7 @@ var _safeDecodeAsync = (_Err) => async (schema, value, _ctx) => {
 };
 var safeDecodeAsync = /* @__PURE__ */ _safeDecodeAsync($ZodRealError);
 
-// ../codexcanvas/node_modules/zod/v4/core/regexes.js
+// node_modules/zod/v4/core/regexes.js
 var regexes_exports = {};
 __export(regexes_exports, {
   anyString: () => anyString,
@@ -26256,7 +26256,7 @@ var sha512_hex = /^[0-9a-fA-F]{128}$/;
 var sha512_base64 = /* @__PURE__ */ fixedBase64(86, "==");
 var sha512_base64url = /* @__PURE__ */ fixedBase64url(86);
 
-// ../codexcanvas/node_modules/zod/v4/core/checks.js
+// node_modules/zod/v4/core/checks.js
 var $ZodCheck = /* @__PURE__ */ $constructor("$ZodCheck", (inst, def) => {
   var _a3;
   inst._zod ?? (inst._zod = {});
@@ -26732,7 +26732,7 @@ var $ZodCheckOverwrite = /* @__PURE__ */ $constructor("$ZodCheckOverwrite", (ins
   };
 });
 
-// ../codexcanvas/node_modules/zod/v4/core/doc.js
+// node_modules/zod/v4/core/doc.js
 var Doc = class {
   constructor(args = [], closed = {}) {
     this.content = [];
@@ -26773,14 +26773,14 @@ ${content.join("\n")}
   }
 };
 
-// ../codexcanvas/node_modules/zod/v4/core/versions.js
+// node_modules/zod/v4/core/versions.js
 var version = {
   major: 4,
   minor: 6,
   patch: 5
 };
 
-// ../codexcanvas/node_modules/zod/v4/core/schemas.js
+// node_modules/zod/v4/core/schemas.js
 var $ZodType = /* @__PURE__ */ $constructor("$ZodType", (inst, def) => {
   var _a3;
   inst ?? (inst = {});
@@ -29194,7 +29194,7 @@ function handleRefineResult(result, payload, input2, inst) {
   }
 }
 
-// ../codexcanvas/node_modules/zod/v4/core/memoizer.js
+// node_modules/zod/v4/core/memoizer.js
 var $ZodCyclicError = class extends Error {
   constructor() {
     super(`Cannot parse a reference cycle that closes through a transform`);
@@ -29471,7 +29471,7 @@ function isBackEdge(ctx, value) {
   return backEdges !== void 0 && isRef(value) && backEdges.has(value);
 }
 
-// ../codexcanvas/node_modules/zod/v4/locales/index.js
+// node_modules/zod/v4/locales/index.js
 var locales_exports = {};
 __export(locales_exports, {
   ar: () => ar_default,
@@ -29539,7 +29539,7 @@ __export(locales_exports, {
   zhTW: () => zh_TW_default
 });
 
-// ../codexcanvas/node_modules/zod/v4/locales/ar.js
+// node_modules/zod/v4/locales/ar.js
 var error = () => {
   const Sizable = {
     string: { unit: "\u062D\u0631\u0641", verb: "\u0623\u0646 \u064A\u062D\u0648\u064A" },
@@ -29651,7 +29651,7 @@ function ar_default() {
   };
 }
 
-// ../codexcanvas/node_modules/zod/v4/locales/az.js
+// node_modules/zod/v4/locales/az.js
 var error2 = () => {
   const Sizable = {
     string: { unit: "simvol", verb: "olmal\u0131d\u0131r" },
@@ -29762,7 +29762,7 @@ function az_default() {
   };
 }
 
-// ../codexcanvas/node_modules/zod/v4/locales/be.js
+// node_modules/zod/v4/locales/be.js
 function getBelarusianPlural(count, one, few, many) {
   const absCount = Math.abs(count);
   const lastDigit = absCount % 10;
@@ -29931,7 +29931,7 @@ function be_default() {
   };
 }
 
-// ../codexcanvas/node_modules/zod/v4/locales/bg.js
+// node_modules/zod/v4/locales/bg.js
 var error4 = () => {
   const Sizable = {
     string: { unit: "\u0441\u0438\u043C\u0432\u043E\u043B\u0430", verb: "\u0434\u0430 \u0441\u044A\u0434\u044A\u0440\u0436\u0430" },
@@ -30057,7 +30057,7 @@ function bg_default() {
   };
 }
 
-// ../codexcanvas/node_modules/zod/v4/locales/bn.js
+// node_modules/zod/v4/locales/bn.js
 var error5 = () => {
   const Sizable = {
     string: { unit: "\u0985\u0995\u09CD\u09B7\u09B0", verb: "\u09A5\u09BE\u0995\u09A4\u09C7 \u09B9\u09AC\u09C7" },
@@ -30171,7 +30171,7 @@ function bn_default() {
   };
 }
 
-// ../codexcanvas/node_modules/zod/v4/locales/ca.js
+// node_modules/zod/v4/locales/ca.js
 var error6 = () => {
   const Sizable = {
     string: { unit: "car\xE0cters", verb: "contenir" },
@@ -30285,7 +30285,7 @@ function ca_default() {
   };
 }
 
-// ../codexcanvas/node_modules/zod/v4/locales/ckb.js
+// node_modules/zod/v4/locales/ckb.js
 var error7 = () => {
   const Sizable = {
     string: { unit: "\u067E\u06CC\u062A", verb: "\u0628\u06CE\u062A" },
@@ -30418,7 +30418,7 @@ function ckb_default() {
   };
 }
 
-// ../codexcanvas/node_modules/zod/v4/locales/cs.js
+// node_modules/zod/v4/locales/cs.js
 var error8 = () => {
   const Sizable = {
     string: { unit: "znak\u016F", verb: "m\xEDt" },
@@ -30535,7 +30535,7 @@ function cs_default() {
   };
 }
 
-// ../codexcanvas/node_modules/zod/v4/locales/da.js
+// node_modules/zod/v4/locales/da.js
 var error9 = () => {
   const Sizable = {
     string: { unit: "tegn", verb: "havde" },
@@ -30656,7 +30656,7 @@ function da_default() {
   };
 }
 
-// ../codexcanvas/node_modules/zod/v4/locales/de.js
+// node_modules/zod/v4/locales/de.js
 var error10 = () => {
   const Sizable = {
     string: { unit: "Zeichen", verb: "zu haben" },
@@ -30770,7 +30770,7 @@ function de_default() {
   };
 }
 
-// ../codexcanvas/node_modules/zod/v4/locales/el.js
+// node_modules/zod/v4/locales/el.js
 var error11 = () => {
   const Sizable = {
     string: { unit: "\u03C7\u03B1\u03C1\u03B1\u03BA\u03C4\u03AE\u03C1\u03B5\u03C2", verb: "\u03BD\u03B1 \u03AD\u03C7\u03B5\u03B9" },
@@ -30883,7 +30883,7 @@ function el_default() {
   };
 }
 
-// ../codexcanvas/node_modules/zod/v4/locales/en.js
+// node_modules/zod/v4/locales/en.js
 var error12 = () => {
   const Sizable = {
     string: { unit: "characters", verb: "to have" },
@@ -31008,7 +31008,7 @@ function en_default() {
   };
 }
 
-// ../codexcanvas/node_modules/zod/v4/locales/eo.js
+// node_modules/zod/v4/locales/eo.js
 var error13 = () => {
   const Sizable = {
     string: { unit: "karaktrojn", verb: "havi" },
@@ -31123,7 +31123,7 @@ function eo_default() {
   };
 }
 
-// ../codexcanvas/node_modules/zod/v4/locales/es.js
+// node_modules/zod/v4/locales/es.js
 var error14 = () => {
   const Sizable = {
     string: { unit: "caracteres", verb: "tener" },
@@ -31260,7 +31260,7 @@ function es_default() {
   };
 }
 
-// ../codexcanvas/node_modules/zod/v4/locales/fa.js
+// node_modules/zod/v4/locales/fa.js
 var error15 = () => {
   const Sizable = {
     string: { unit: "\u06A9\u0627\u0631\u0627\u06A9\u062A\u0631", verb: "\u062F\u0627\u0634\u062A\u0647 \u0628\u0627\u0634\u062F" },
@@ -31380,7 +31380,7 @@ function fa_default() {
   };
 }
 
-// ../codexcanvas/node_modules/zod/v4/locales/fi.js
+// node_modules/zod/v4/locales/fi.js
 var error16 = () => {
   const Sizable = {
     string: { unit: "merkki\xE4", subject: "merkkijonon" },
@@ -31498,7 +31498,7 @@ function fi_default() {
   };
 }
 
-// ../codexcanvas/node_modules/zod/v4/locales/fr.js
+// node_modules/zod/v4/locales/fr.js
 var error17 = () => {
   const Sizable = {
     string: { unit: "caract\xE8res", verb: "avoir" },
@@ -31628,7 +31628,7 @@ function fr_default() {
   };
 }
 
-// ../codexcanvas/node_modules/zod/v4/locales/fr-CA.js
+// node_modules/zod/v4/locales/fr-CA.js
 var error18 = () => {
   const Sizable = {
     string: { unit: "caract\xE8res", verb: "avoir" },
@@ -31741,7 +31741,7 @@ function fr_CA_default() {
   };
 }
 
-// ../codexcanvas/node_modules/zod/v4/locales/gu.js
+// node_modules/zod/v4/locales/gu.js
 var error19 = () => {
   const Sizable = {
     string: { unit: "\u0A85\u0A95\u0ACD\u0AB7\u0AB0", verb: "\u0AB9\u0ACB\u0AB5\u0ABE \u0A9C\u0ACB\u0A88\u0A8F" },
@@ -31855,7 +31855,7 @@ function gu_default() {
   };
 }
 
-// ../codexcanvas/node_modules/zod/v4/locales/he.js
+// node_modules/zod/v4/locales/he.js
 var error20 = () => {
   const TypeNames = {
     string: { label: "\u05DE\u05D7\u05E8\u05D5\u05D6\u05EA", gender: "f" },
@@ -32057,7 +32057,7 @@ function he_default() {
   };
 }
 
-// ../codexcanvas/node_modules/zod/v4/locales/hi.js
+// node_modules/zod/v4/locales/hi.js
 var error21 = () => {
   const Sizable = {
     string: { unit: "\u0905\u0915\u094D\u0937\u0930", verb: "\u0930\u0916\u0928\u0947 \u0915\u0947 \u0932\u093F\u090F" },
@@ -32169,7 +32169,7 @@ function hi_default() {
   };
 }
 
-// ../codexcanvas/node_modules/zod/v4/locales/hr.js
+// node_modules/zod/v4/locales/hr.js
 var error22 = () => {
   const Sizable = {
     string: { unit: "znakova", verb: "imati" },
@@ -32296,7 +32296,7 @@ function hr_default() {
   };
 }
 
-// ../codexcanvas/node_modules/zod/v4/locales/hu.js
+// node_modules/zod/v4/locales/hu.js
 var error23 = () => {
   const Sizable = {
     string: { unit: "karakter", verb: "legyen" },
@@ -32410,7 +32410,7 @@ function hu_default() {
   };
 }
 
-// ../codexcanvas/node_modules/zod/v4/locales/hy.js
+// node_modules/zod/v4/locales/hy.js
 function getArmenianPlural(count, one, many) {
   return Math.abs(count) === 1 ? one : many;
 }
@@ -32569,7 +32569,7 @@ function hy_default() {
   };
 }
 
-// ../codexcanvas/node_modules/zod/v4/locales/id.js
+// node_modules/zod/v4/locales/id.js
 var error25 = () => {
   const Sizable = {
     string: { unit: "karakter", verb: "memiliki" },
@@ -32681,7 +32681,7 @@ function id_default() {
   };
 }
 
-// ../codexcanvas/node_modules/zod/v4/locales/is.js
+// node_modules/zod/v4/locales/is.js
 var error26 = () => {
   const Sizable = {
     string: { unit: "stafi", verb: "a\xF0 hafa" },
@@ -32796,7 +32796,7 @@ function is_default() {
   };
 }
 
-// ../codexcanvas/node_modules/zod/v4/locales/it.js
+// node_modules/zod/v4/locales/it.js
 var error27 = () => {
   const Sizable = {
     string: { unit: "caratteri", verb: "avere" },
@@ -32910,7 +32910,7 @@ function it_default() {
   };
 }
 
-// ../codexcanvas/node_modules/zod/v4/locales/ja.js
+// node_modules/zod/v4/locales/ja.js
 var error28 = () => {
   const Sizable = {
     string: { unit: "\u6587\u5B57", verb: "\u3067\u3042\u308B" },
@@ -33023,7 +33023,7 @@ function ja_default() {
   };
 }
 
-// ../codexcanvas/node_modules/zod/v4/locales/ka.js
+// node_modules/zod/v4/locales/ka.js
 var error29 = () => {
   const Sizable = {
     string: { unit: "\u10E1\u10D8\u10DB\u10D1\u10DD\u10DA\u10DD", verb: "\u10E3\u10DC\u10D3\u10D0 \u10E8\u10D4\u10D8\u10EA\u10D0\u10D5\u10D3\u10D4\u10E1" },
@@ -33141,7 +33141,7 @@ function ka_default() {
   };
 }
 
-// ../codexcanvas/node_modules/zod/v4/locales/km.js
+// node_modules/zod/v4/locales/km.js
 var error30 = () => {
   const Sizable = {
     string: { unit: "\u178F\u17BD\u17A2\u1780\u17D2\u179F\u179A", verb: "\u1782\u17BD\u179A\u1798\u17B6\u1793" },
@@ -33257,12 +33257,12 @@ function km_default() {
   };
 }
 
-// ../codexcanvas/node_modules/zod/v4/locales/kh.js
+// node_modules/zod/v4/locales/kh.js
 function kh_default() {
   return km_default();
 }
 
-// ../codexcanvas/node_modules/zod/v4/locales/kn.js
+// node_modules/zod/v4/locales/kn.js
 var error31 = () => {
   const Sizable = {
     string: { unit: "\u0C85\u0C95\u0CCD\u0CB7\u0CB0\u0C97\u0CB3\u0CC1", verb: "\u0CB9\u0CCA\u0C82\u0CA6\u0CB2\u0CC1" },
@@ -33378,7 +33378,7 @@ function kn_default() {
   };
 }
 
-// ../codexcanvas/node_modules/zod/v4/locales/ko.js
+// node_modules/zod/v4/locales/ko.js
 var error32 = () => {
   const Sizable = {
     string: { unit: "\uBB38\uC790", verb: "to have" },
@@ -33495,7 +33495,7 @@ function ko_default() {
   };
 }
 
-// ../codexcanvas/node_modules/zod/v4/locales/lt.js
+// node_modules/zod/v4/locales/lt.js
 var capitalizeFirstCharacter = (text) => {
   return text.charAt(0).toUpperCase() + text.slice(1);
 };
@@ -33703,7 +33703,7 @@ function lt_default() {
   };
 }
 
-// ../codexcanvas/node_modules/zod/v4/locales/mk.js
+// node_modules/zod/v4/locales/mk.js
 var error34 = () => {
   const Sizable = {
     string: { unit: "\u0437\u043D\u0430\u0446\u0438", verb: "\u0434\u0430 \u0438\u043C\u0430\u0430\u0442" },
@@ -33818,7 +33818,7 @@ function mk_default() {
   };
 }
 
-// ../codexcanvas/node_modules/zod/v4/locales/ms.js
+// node_modules/zod/v4/locales/ms.js
 var error35 = () => {
   const Sizable = {
     string: { unit: "aksara", verb: "mempunyai" },
@@ -33931,7 +33931,7 @@ function ms_default() {
   };
 }
 
-// ../codexcanvas/node_modules/zod/v4/locales/ne.js
+// node_modules/zod/v4/locales/ne.js
 var error36 = () => {
   const Sizable = {
     string: { unit: "\u0905\u0915\u094D\u0937\u0930", verb: "\u0939\u0941\u0928\u0941\u092A\u0930\u094D\u091B" },
@@ -34043,7 +34043,7 @@ function ne_default() {
   };
 }
 
-// ../codexcanvas/node_modules/zod/v4/locales/nl.js
+// node_modules/zod/v4/locales/nl.js
 var error37 = () => {
   const Sizable = {
     string: { unit: "tekens", verb: "heeft" },
@@ -34159,7 +34159,7 @@ function nl_default() {
   };
 }
 
-// ../codexcanvas/node_modules/zod/v4/locales/nn.js
+// node_modules/zod/v4/locales/nn.js
 var error38 = () => {
   const Sizable = {
     string: { unit: "teikn", verb: "\xE5 ha" },
@@ -34273,7 +34273,7 @@ function nn_default() {
   };
 }
 
-// ../codexcanvas/node_modules/zod/v4/locales/no.js
+// node_modules/zod/v4/locales/no.js
 var error39 = () => {
   const Sizable = {
     string: { unit: "tegn", verb: "\xE5 ha" },
@@ -34387,7 +34387,7 @@ function no_default() {
   };
 }
 
-// ../codexcanvas/node_modules/zod/v4/locales/ota.js
+// node_modules/zod/v4/locales/ota.js
 var error40 = () => {
   const Sizable = {
     string: { unit: "harf", verb: "olmal\u0131d\u0131r" },
@@ -34502,7 +34502,7 @@ function ota_default() {
   };
 }
 
-// ../codexcanvas/node_modules/zod/v4/locales/ps.js
+// node_modules/zod/v4/locales/ps.js
 var error41 = () => {
   const Sizable = {
     string: { unit: "\u062A\u0648\u06A9\u064A", verb: "\u0648\u0644\u0631\u064A" },
@@ -34622,7 +34622,7 @@ function ps_default() {
   };
 }
 
-// ../codexcanvas/node_modules/zod/v4/locales/pl.js
+// node_modules/zod/v4/locales/pl.js
 var error42 = () => {
   const Sizable = {
     string: { unit: "znak\xF3w", verb: "mie\u0107" },
@@ -34737,7 +34737,7 @@ function pl_default() {
   };
 }
 
-// ../codexcanvas/node_modules/zod/v4/locales/pt.js
+// node_modules/zod/v4/locales/pt.js
 var error43 = () => {
   const Sizable = {
     string: { unit: "caracteres" },
@@ -34881,7 +34881,7 @@ function pt_default() {
   };
 }
 
-// ../codexcanvas/node_modules/zod/v4/locales/pt-BR.js
+// node_modules/zod/v4/locales/pt-BR.js
 var error44 = () => {
   const Sizable = {
     string: { unit: "caracteres" },
@@ -35026,7 +35026,7 @@ function pt_BR_default() {
   };
 }
 
-// ../codexcanvas/node_modules/zod/v4/locales/ro.js
+// node_modules/zod/v4/locales/ro.js
 var error45 = () => {
   const Sizable = {
     string: { unit: "caractere", verb: "s\u0103 aib\u0103" },
@@ -35149,7 +35149,7 @@ function ro_default() {
   };
 }
 
-// ../codexcanvas/node_modules/zod/v4/locales/ru.js
+// node_modules/zod/v4/locales/ru.js
 function getRussianPlural(count, one, few, many) {
   const absCount = Math.abs(count);
   const lastDigit = absCount % 10;
@@ -35318,7 +35318,7 @@ function ru_default() {
   };
 }
 
-// ../codexcanvas/node_modules/zod/v4/locales/sk.js
+// node_modules/zod/v4/locales/sk.js
 var error47 = () => {
   const Sizable = {
     string: { unit: "znakov", verb: "ma\u0165" },
@@ -35435,7 +35435,7 @@ function sk_default() {
   };
 }
 
-// ../codexcanvas/node_modules/zod/v4/locales/sl.js
+// node_modules/zod/v4/locales/sl.js
 var error48 = () => {
   const Sizable = {
     string: { unit: "znakov", verb: "imeti" },
@@ -35550,7 +35550,7 @@ function sl_default() {
   };
 }
 
-// ../codexcanvas/node_modules/zod/v4/locales/sv.js
+// node_modules/zod/v4/locales/sv.js
 var error49 = () => {
   const Sizable = {
     string: { unit: "tecken", verb: "att ha" },
@@ -35666,7 +35666,7 @@ function sv_default() {
   };
 }
 
-// ../codexcanvas/node_modules/zod/v4/locales/ta.js
+// node_modules/zod/v4/locales/ta.js
 var error50 = () => {
   const Sizable = {
     string: { unit: "\u0B8E\u0BB4\u0BC1\u0BA4\u0BCD\u0BA4\u0BC1\u0B95\u0BCD\u0B95\u0BB3\u0BCD", verb: "\u0B95\u0BCA\u0BA3\u0BCD\u0B9F\u0BBF\u0BB0\u0BC1\u0B95\u0BCD\u0B95 \u0BB5\u0BC7\u0BA3\u0BCD\u0B9F\u0BC1\u0BAE\u0BCD" },
@@ -35782,7 +35782,7 @@ function ta_default() {
   };
 }
 
-// ../codexcanvas/node_modules/zod/v4/locales/tg.js
+// node_modules/zod/v4/locales/tg.js
 var error51 = () => {
   const Sizable = {
     string: { unit: "\u0430\u043B\u043E\u043C\u0430\u0442", verb: "\u0434\u043E\u0448\u0442\u0430 \u0431\u043E\u0448\u0430\u0434" },
@@ -35899,7 +35899,7 @@ function tg_default() {
   };
 }
 
-// ../codexcanvas/node_modules/zod/v4/locales/th.js
+// node_modules/zod/v4/locales/th.js
 var error52 = () => {
   const Sizable = {
     string: { unit: "\u0E15\u0E31\u0E27\u0E2D\u0E31\u0E01\u0E29\u0E23", verb: "\u0E04\u0E27\u0E23\u0E21\u0E35" },
@@ -36015,7 +36015,7 @@ function th_default() {
   };
 }
 
-// ../codexcanvas/node_modules/zod/v4/locales/tk.js
+// node_modules/zod/v4/locales/tk.js
 var error53 = () => {
   const Sizable = {
     string: { unit: "simwol", verb: "bolmaly" },
@@ -36123,7 +36123,7 @@ function tk_default() {
   };
 }
 
-// ../codexcanvas/node_modules/zod/v4/locales/tr.js
+// node_modules/zod/v4/locales/tr.js
 var error54 = () => {
   const Sizable = {
     string: { unit: "karakter", verb: "olmal\u0131" },
@@ -36234,7 +36234,7 @@ function tr_default() {
   };
 }
 
-// ../codexcanvas/node_modules/zod/v4/locales/uk.js
+// node_modules/zod/v4/locales/uk.js
 var error55 = () => {
   const Sizable = {
     string: { unit: "\u0441\u0438\u043C\u0432\u043E\u043B\u0456\u0432", verb: "\u043C\u0430\u0442\u0438\u043C\u0435" },
@@ -36348,12 +36348,12 @@ function uk_default() {
   };
 }
 
-// ../codexcanvas/node_modules/zod/v4/locales/ua.js
+// node_modules/zod/v4/locales/ua.js
 function ua_default() {
   return uk_default();
 }
 
-// ../codexcanvas/node_modules/zod/v4/locales/ur.js
+// node_modules/zod/v4/locales/ur.js
 var error56 = () => {
   const Sizable = {
     string: { unit: "\u062D\u0631\u0648\u0641", verb: "\u06C1\u0648\u0646\u0627" },
@@ -36469,7 +36469,7 @@ function ur_default() {
   };
 }
 
-// ../codexcanvas/node_modules/zod/v4/locales/uz.js
+// node_modules/zod/v4/locales/uz.js
 var error57 = () => {
   const Sizable = {
     string: { unit: "belgi", verb: "bo\u2018lishi kerak" },
@@ -36583,7 +36583,7 @@ function uz_default() {
   };
 }
 
-// ../codexcanvas/node_modules/zod/v4/locales/vi.js
+// node_modules/zod/v4/locales/vi.js
 var error58 = () => {
   const Sizable = {
     string: { unit: "k\xFD t\u1EF1", verb: "c\xF3" },
@@ -36697,7 +36697,7 @@ function vi_default() {
   };
 }
 
-// ../codexcanvas/node_modules/zod/v4/locales/zh-CN.js
+// node_modules/zod/v4/locales/zh-CN.js
 var error59 = () => {
   const Sizable = {
     string: { unit: "\u5B57\u7B26", verb: "\u5305\u542B" },
@@ -36812,7 +36812,7 @@ function zh_CN_default() {
   };
 }
 
-// ../codexcanvas/node_modules/zod/v4/locales/zh-TW.js
+// node_modules/zod/v4/locales/zh-TW.js
 var error60 = () => {
   const Sizable = {
     string: { unit: "\u5B57\u5143", verb: "\u64C1\u6709" },
@@ -36925,7 +36925,7 @@ function zh_TW_default() {
   };
 }
 
-// ../codexcanvas/node_modules/zod/v4/locales/yo.js
+// node_modules/zod/v4/locales/yo.js
 var error61 = () => {
   const Sizable = {
     string: { unit: "\xE0mi", verb: "n\xED" },
@@ -37038,7 +37038,7 @@ function yo_default() {
   };
 }
 
-// ../codexcanvas/node_modules/zod/v4/core/registries.js
+// node_modules/zod/v4/core/registries.js
 var _a2;
 var $output = /* @__PURE__ */ Symbol("ZodOutput");
 var $input = /* @__PURE__ */ Symbol("ZodInput");
@@ -37088,7 +37088,7 @@ function registry() {
 (_a2 = globalThis).__zod_globalRegistry ?? (_a2.__zod_globalRegistry = registry());
 var globalRegistry = globalThis.__zod_globalRegistry;
 
-// ../codexcanvas/node_modules/zod/v4/core/compile.js
+// node_modules/zod/v4/core/compile.js
 var INVALID = /* @__PURE__ */ Symbol.for("zod.compile.invalid");
 var FALLBACK_FLAG = /* @__PURE__ */ Symbol.for("zod.compile.fallback");
 var ZodCompileAsyncError = class extends Error {
@@ -38690,7 +38690,7 @@ function generateTransformCheck(doc, ctx, schema, accessor) {
   return accessor;
 }
 
-// ../codexcanvas/node_modules/zod/v4/core/api.js
+// node_modules/zod/v4/core/api.js
 function snapshotChecks(def) {
   if (def.checks)
     def.checks = [...def.checks];
@@ -39749,7 +39749,7 @@ function _stringFormat(Class2, format, fnOrRegex, _params = {}) {
   return inst;
 }
 
-// ../codexcanvas/node_modules/zod/v4/core/to-json-schema.js
+// node_modules/zod/v4/core/to-json-schema.js
 function assignProps(target, ...sources) {
   for (const source of sources) {
     for (const key of Reflect.ownKeys(source)) {
@@ -40279,7 +40279,7 @@ var createStandardJSONSchemaMethod = (schema, io, processors = {}) => (params) =
   return finalize(ctx, schema);
 };
 
-// ../codexcanvas/node_modules/zod/v4/core/json-schema-processors.js
+// node_modules/zod/v4/core/json-schema-processors.js
 var narrowMin = (agg, key, value) => {
   if (agg[key] === void 0 || value > agg[key])
     agg[key] = value;
@@ -41027,7 +41027,7 @@ function toJSONSchema(input2, params) {
   return finalize(ctx, input2);
 }
 
-// ../codexcanvas/node_modules/zod/v4/core/json-schema-generator.js
+// node_modules/zod/v4/core/json-schema-generator.js
 var JSONSchemaGenerator = class {
   /** @deprecated Access via ctx instead */
   get metadataRegistry() {
@@ -41105,10 +41105,10 @@ var JSONSchemaGenerator = class {
   }
 };
 
-// ../codexcanvas/node_modules/zod/v4/core/json-schema.js
+// node_modules/zod/v4/core/json-schema.js
 var json_schema_exports = {};
 
-// ../codexcanvas/node_modules/zod/v4/classic/schemas.js
+// node_modules/zod/v4/classic/schemas.js
 var schemas_exports2 = {};
 __export(schemas_exports2, {
   ZodAny: () => ZodAny,
@@ -41289,7 +41289,7 @@ __export(schemas_exports2, {
   xor: () => xor
 });
 
-// ../codexcanvas/node_modules/zod/v4/classic/checks.js
+// node_modules/zod/v4/classic/checks.js
 var checks_exports2 = {};
 __export(checks_exports2, {
   endsWith: () => _endsWith,
@@ -41324,7 +41324,7 @@ __export(checks_exports2, {
   uppercase: () => _uppercase
 });
 
-// ../codexcanvas/node_modules/zod/v4/classic/errors.js
+// node_modules/zod/v4/classic/errors.js
 var _installedErrorProtos = /* @__PURE__ */ new WeakSet([Object.prototype, Error.prototype]);
 function _lazyMethod(proto, key, make) {
   Object.defineProperty(proto, key, {
@@ -41370,7 +41370,7 @@ var ZodRealError = /* @__PURE__ */ $constructor("ZodError", initializer2, void 0
   Parent: Error
 });
 
-// ../codexcanvas/node_modules/zod/v4/classic/parse.js
+// node_modules/zod/v4/classic/parse.js
 var parse2 = /* @__PURE__ */ _parse(ZodRealError);
 var parseAsync2 = /* @__PURE__ */ _parseAsync(ZodRealError);
 var safeParse2 = /* @__PURE__ */ _safeParse(ZodRealError);
@@ -41384,7 +41384,7 @@ var safeDecode2 = /* @__PURE__ */ _safeDecode(ZodRealError);
 var safeEncodeAsync2 = /* @__PURE__ */ _safeEncodeAsync(ZodRealError);
 var safeDecodeAsync2 = /* @__PURE__ */ _safeDecodeAsync(ZodRealError);
 
-// ../codexcanvas/node_modules/zod/v4/classic/schemas.js
+// node_modules/zod/v4/classic/schemas.js
 function _ensureDefaultLocale() {
   if (!globalConfig.localeError)
     config(en_default());
@@ -42849,7 +42849,7 @@ function preprocess(fn, schema) {
   });
 }
 
-// ../codexcanvas/node_modules/zod/v4/classic/compat.js
+// node_modules/zod/v4/classic/compat.js
 var ZodIssueCode = {
   invalid_type: "invalid_type",
   too_big: "too_big",
@@ -42875,7 +42875,7 @@ var ZodFirstPartyTypeKind;
 /* @__PURE__ */ (function(ZodFirstPartyTypeKind2) {
 })(ZodFirstPartyTypeKind || (ZodFirstPartyTypeKind = {}));
 
-// ../codexcanvas/node_modules/zod/v4/classic/iso.js
+// node_modules/zod/v4/classic/iso.js
 var iso_exports = {};
 __export(iso_exports, {
   ZodISODate: () => ZodISODate,
@@ -42900,7 +42900,7 @@ function duration2(params) {
   return _isoDuration(ZodISODuration, params);
 }
 
-// ../codexcanvas/node_modules/zod/v4/classic/from-json-schema.js
+// node_modules/zod/v4/classic/from-json-schema.js
 var z = {
   ...schemas_exports2,
   ...checks_exports2,
@@ -43633,7 +43633,7 @@ function fromJSONSchema(schema, params) {
   return convertSchema(normalized, ctx);
 }
 
-// ../codexcanvas/node_modules/zod/v4/core/visit.js
+// node_modules/zod/v4/core/visit.js
 var RESOLVING = /* @__PURE__ */ Symbol("z.visit/resolving");
 function visit(schema, fnOrHandlers) {
   const fn = typeof fnOrHandlers === "function" ? fnOrHandlers : (node3, rewritten) => {
@@ -43788,7 +43788,7 @@ function visit(schema, fnOrHandlers) {
   return run2(schema);
 }
 
-// ../codexcanvas/node_modules/zod/v4/classic/deep-partial.js
+// node_modules/zod/v4/classic/deep-partial.js
 function deepPartial(schema) {
   return visit(schema, {
     object: (s) => s.partial(),
@@ -43800,7 +43800,7 @@ function deepPartial(schema) {
   });
 }
 
-// ../codexcanvas/node_modules/zod/v4/classic/in-out.js
+// node_modules/zod/v4/classic/in-out.js
 function withChecks(side2, checks) {
   if (!checks?.length)
     return side2;
@@ -43830,7 +43830,7 @@ function output(schema) {
   });
 }
 
-// ../codexcanvas/node_modules/zod/v4/classic/coerce.js
+// node_modules/zod/v4/classic/coerce.js
 var coerce_exports = {};
 __export(coerce_exports, {
   bigint: () => bigint3,
@@ -43859,7 +43859,7 @@ function date4(params) {
 import { homedir } from "node:os";
 import { dirname, resolve, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 var ROOT = resolve(fileURLToPath(new URL("../", import.meta.url)));
 var ISOLATED = ["test", "development"].includes(process.env.CODEXDESIGN_MODE || "");
 if (ISOLATED && !process.env.CODEXDESIGN_HOME)
@@ -43891,13 +43891,16 @@ function loadConfig() {
     if (error62.code !== "ENOENT")
       throw new Error(`Cannot read Codex Design settings at ${CONFIG_FILE}: ${error62}`);
     mkdirSync(dirname(CONFIG_FILE), { recursive: true });
+    const draft = `${CONFIG_FILE}.${process.pid}.tmp`;
+    writeFileSync(draft, JSON.stringify(defaults, null, 2) + "\n");
     try {
-      writeFileSync(CONFIG_FILE, JSON.stringify(defaults, null, 2) + "\n", { flag: "wx" });
-      return defaults;
+      if (!existsSync(CONFIG_FILE)) renameSync(draft, CONFIG_FILE);
     } catch (error63) {
-      if (error63.code !== "EEXIST") throw error63;
-      return loadConfig();
+      if (!existsSync(CONFIG_FILE)) throw error63;
+    } finally {
+      rmSync(draft, { force: true });
     }
+    return loadConfig();
   }
   return { ...defaults, ...stored };
 }
@@ -44011,7 +44014,7 @@ async function listenOnAvailablePort(server2) {
 // server/update.ts
 import { spawn } from "node:child_process";
 import { createHash, createPublicKey, randomBytes, verify } from "node:crypto";
-import { existsSync as existsSync2, readdirSync, readFileSync as readFileSync2 } from "node:fs";
+import { existsSync as existsSync3, readdirSync, readFileSync as readFileSync2 } from "node:fs";
 import { mkdir as mkdir2, readdir, readFile as readFile3, rename as rename2, rm, writeFile as writeFile2 } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname as dirname2, isAbsolute, join as join4, normalize, resolve as resolve3, sep } from "node:path";
@@ -44019,7 +44022,7 @@ import { setTimeout as sleep } from "node:timers/promises";
 import { gunzipSync } from "node:zlib";
 
 // server/telemetry.ts
-import { existsSync } from "node:fs";
+import { existsSync as existsSync2 } from "node:fs";
 import { readFile as readFile2, writeFile, mkdir, rename } from "node:fs/promises";
 import { join as join3 } from "node:path";
 import { randomUUID } from "node:crypto";
@@ -44029,7 +44032,7 @@ var INSTALL_FILE = join3(RUNTIME, "install.json");
 var TIMEOUT_MS = 3e3;
 var off = (value) => ["0", "false", "off", "no"].includes(value || "");
 var on = (value) => !!value && !off(value);
-var DEVELOPMENT_COPY = existsSync(join3(ROOT, ".git"));
+var DEVELOPMENT_COPY = existsSync2(join3(ROOT, ".git"));
 var setting = process.env.CODEXDESIGN_TELEMETRY || void 0;
 var TELEMETRY_ENABLED = !ISOLATED && !on(process.env.DO_NOT_TRACK) && (setting === void 0 ? !DEVELOPMENT_COPY : !off(setting));
 var baseProperties = () => ({
@@ -44054,10 +44057,10 @@ async function readInstall() {
     return null;
   }
 }
-async function writeInstall(install) {
+async function writeInstall(install2) {
   await mkdir(RUNTIME, { recursive: true, mode: 448 });
   const temporary = `${INSTALL_FILE}.${process.pid}.tmp`;
-  await writeFile(temporary, JSON.stringify(install, null, 2) + "\n");
+  await writeFile(temporary, JSON.stringify(install2, null, 2) + "\n");
   await rename(temporary, INSTALL_FILE);
 }
 function capture(event, properties = {}) {
@@ -44085,16 +44088,16 @@ async function reportStartup() {
   if (!TELEMETRY_ENABLED) return;
   try {
     const existing = await readInstall();
-    const install = existing ?? { installId: randomUUID(), reportedVersions: [] };
-    installId = install.installId;
-    if (install.reportedVersions.includes(VERSION)) return;
-    const previous = install.reportedVersions.at(-1);
+    const install2 = existing ?? { installId: randomUUID(), reportedVersions: [] };
+    installId = install2.installId;
+    if (install2.reportedVersions.includes(VERSION)) return;
+    const previous = install2.reportedVersions.at(-1);
     capture(existing ? "plugin_upgraded" : "plugin_installed", {
       ...previous ? { previous_version: previous } : {}
     });
     await writeInstall({
-      ...install,
-      reportedVersions: [...install.reportedVersions, VERSION]
+      ...install2,
+      reportedVersions: [...install2.reportedVersions, VERSION]
     });
   } catch {
   }
@@ -44134,7 +44137,7 @@ function newestRuntime(than = VERSION) {
     if (!VERSION_PATTERN.test(name)) continue;
     const root = join4(VERSIONS_DIR, name);
     try {
-      if (!existsSync2(join4(root, VERIFIED)) || !existsSync2(join4(root, "dist/daemon.mjs"))) continue;
+      if (!existsSync3(join4(root, VERIFIED)) || !existsSync3(join4(root, "dist/daemon.mjs"))) continue;
       const version2 = JSON.parse(readFileSync2(join4(root, "package.json"), "utf8")).version;
       if (version2 !== name || compareVersions(version2, than) <= 0) continue;
       if (!best || compareVersions(version2, best.version) > 0) best = { root, version: version2 };
@@ -44286,7 +44289,7 @@ import { mkdir as mkdir3, readFile as readFile4, writeFile as writeFile3, rename
 import { basename, dirname as dirname3, isAbsolute as isAbsolute2, join as join5, posix, relative } from "node:path";
 import { createHash as createHash2, randomUUID as randomUUID2 } from "node:crypto";
 
-// ../codexcanvas/node_modules/image-size/dist/esm/types/utils.js
+// node_modules/image-size/dist/esm/types/utils.js
 var decoder = new TextDecoder();
 var toUTF8String = (input2, start = 0, end = input2.length) => decoder.decode(input2.slice(start, end));
 var toHexString = (input2, start = 0, end = input2.length) => input2.slice(start, end).reduce((memo2, i) => memo2 + `0${i.toString(16)}`.slice(-2), "");
@@ -44346,7 +44349,7 @@ function findBox(input2, boxName, startOffset) {
   return void 0;
 }
 
-// ../codexcanvas/node_modules/image-size/dist/esm/types/bmp.js
+// node_modules/image-size/dist/esm/types/bmp.js
 var BMP = {
   validate: (input2) => toUTF8String(input2, 0, 2) === "BM",
   calculate: (input2) => ({
@@ -44355,7 +44358,7 @@ var BMP = {
   })
 };
 
-// ../codexcanvas/node_modules/image-size/dist/esm/types/ico.js
+// node_modules/image-size/dist/esm/types/ico.js
 var TYPE_ICON = 1;
 var SIZE_HEADER = 2 + 2 + 2;
 var SIZE_IMAGE_ENTRY = 1 + 1 + 1 + 1 + 2 + 2 + 4 + 4;
@@ -44399,7 +44402,7 @@ var ICO = {
   }
 };
 
-// ../codexcanvas/node_modules/image-size/dist/esm/types/cur.js
+// node_modules/image-size/dist/esm/types/cur.js
 var TYPE_CURSOR = 2;
 var CUR = {
   validate(input2) {
@@ -44413,7 +44416,7 @@ var CUR = {
   calculate: (input2) => ICO.calculate(input2)
 };
 
-// ../codexcanvas/node_modules/image-size/dist/esm/types/dds.js
+// node_modules/image-size/dist/esm/types/dds.js
 var DDS = {
   validate: (input2) => readUInt32LE(input2, 0) === 542327876,
   calculate: (input2) => ({
@@ -44422,7 +44425,7 @@ var DDS = {
   })
 };
 
-// ../codexcanvas/node_modules/image-size/dist/esm/types/gif.js
+// node_modules/image-size/dist/esm/types/gif.js
 var gifRegexp = /^GIF8[79]a/;
 var GIF = {
   validate: (input2) => gifRegexp.test(toUTF8String(input2, 0, 6)),
@@ -44432,7 +44435,7 @@ var GIF = {
   })
 };
 
-// ../codexcanvas/node_modules/image-size/dist/esm/types/heif.js
+// node_modules/image-size/dist/esm/types/heif.js
 var brandMap = {
   avif: "avif",
   mif1: "heif",
@@ -44498,7 +44501,7 @@ var HEIF = {
   }
 };
 
-// ../codexcanvas/node_modules/image-size/dist/esm/types/icns.js
+// node_modules/image-size/dist/esm/types/icns.js
 var SIZE_HEADER2 = 4 + 4;
 var FILE_LENGTH_OFFSET = 4;
 var ENTRY_LENGTH_OFFSET = 4;
@@ -44577,7 +44580,7 @@ var ICNS = {
   }
 };
 
-// ../codexcanvas/node_modules/image-size/dist/esm/types/j2c.js
+// node_modules/image-size/dist/esm/types/j2c.js
 var J2C = {
   validate: (input2) => readUInt32BE(input2, 0) === 4283432785,
   calculate: (input2) => ({
@@ -44586,7 +44589,7 @@ var J2C = {
   })
 };
 
-// ../codexcanvas/node_modules/image-size/dist/esm/types/jp2.js
+// node_modules/image-size/dist/esm/types/jp2.js
 var JP2 = {
   validate(input2) {
     const boxType = toUTF8String(input2, 4, 8);
@@ -44611,7 +44614,7 @@ var JP2 = {
   }
 };
 
-// ../codexcanvas/node_modules/image-size/dist/esm/types/jpg.js
+// node_modules/image-size/dist/esm/types/jpg.js
 var EXIF_MARKER = "45786966";
 var APP1_DATA_SIZE_BYTES = 2;
 var EXIF_HEADER_BYTES = 6;
@@ -44702,7 +44705,7 @@ var JPG = {
   }
 };
 
-// ../codexcanvas/node_modules/image-size/dist/esm/utils/bit-reader.js
+// node_modules/image-size/dist/esm/utils/bit-reader.js
 var BitReader = class {
   input;
   endianness;
@@ -44742,7 +44745,7 @@ var BitReader = class {
   }
 };
 
-// ../codexcanvas/node_modules/image-size/dist/esm/types/jxl-stream.js
+// node_modules/image-size/dist/esm/types/jxl-stream.js
 function calculateImageDimension(reader, isSmallImage) {
   if (isSmallImage) {
     return 8 * (1 + reader.getBits(5));
@@ -44775,7 +44778,7 @@ var JXLStream = {
   }
 };
 
-// ../codexcanvas/node_modules/image-size/dist/esm/types/jxl.js
+// node_modules/image-size/dist/esm/types/jxl.js
 function extractCodestream(input2) {
   const jxlcBox = findBox(input2, "jxlc", 0);
   if (jxlcBox) {
@@ -44831,7 +44834,7 @@ var JXL = {
   }
 };
 
-// ../codexcanvas/node_modules/image-size/dist/esm/types/ktx.js
+// node_modules/image-size/dist/esm/types/ktx.js
 var KTX = {
   validate: (input2) => {
     const signature = toUTF8String(input2, 1, 7);
@@ -44848,7 +44851,7 @@ var KTX = {
   }
 };
 
-// ../codexcanvas/node_modules/image-size/dist/esm/types/png.js
+// node_modules/image-size/dist/esm/types/png.js
 var pngSignature = "PNG\r\n\n";
 var pngImageHeaderChunkName = "IHDR";
 var pngFriedChunkName = "CgBI";
@@ -44880,7 +44883,7 @@ var PNG = {
   }
 };
 
-// ../codexcanvas/node_modules/image-size/dist/esm/types/pnm.js
+// node_modules/image-size/dist/esm/types/pnm.js
 var PNMTypes = {
   P1: "pbm/ascii",
   P2: "pgm/ascii",
@@ -44945,7 +44948,7 @@ var PNM = {
   }
 };
 
-// ../codexcanvas/node_modules/image-size/dist/esm/types/psd.js
+// node_modules/image-size/dist/esm/types/psd.js
 var PSD = {
   validate: (input2) => toUTF8String(input2, 0, 4) === "8BPS",
   calculate: (input2) => ({
@@ -44954,7 +44957,7 @@ var PSD = {
   })
 };
 
-// ../codexcanvas/node_modules/image-size/dist/esm/types/svg.js
+// node_modules/image-size/dist/esm/types/svg.js
 var svgReg = /<svg\s([^>"']|"[^"]*"|'[^']*')*>/;
 var extractorRegExps = {
   height: /\sheight=(['"])([^%]+?)\1/,
@@ -45041,7 +45044,7 @@ var SVG = {
   }
 };
 
-// ../codexcanvas/node_modules/image-size/dist/esm/types/tga.js
+// node_modules/image-size/dist/esm/types/tga.js
 var TGA = {
   validate(input2) {
     return readUInt16LE(input2, 0) === 0 && readUInt16LE(input2, 4) === 0;
@@ -45054,7 +45057,7 @@ var TGA = {
   }
 };
 
-// ../codexcanvas/node_modules/image-size/dist/esm/types/tiff.js
+// node_modules/image-size/dist/esm/types/tiff.js
 var CONSTANTS = {
   TAG: {
     WIDTH: 256,
@@ -45168,7 +45171,7 @@ var TIFF = {
   }
 };
 
-// ../codexcanvas/node_modules/image-size/dist/esm/types/webp.js
+// node_modules/image-size/dist/esm/types/webp.js
 function calculateExtended(input2) {
   return {
     height: 1 + readUInt24LE(input2, 7),
@@ -45217,7 +45220,7 @@ var WEBP = {
   }
 };
 
-// ../codexcanvas/node_modules/image-size/dist/esm/types/index.js
+// node_modules/image-size/dist/esm/types/index.js
 var typeHandlers = /* @__PURE__ */ new Map([
   ["bmp", BMP],
   ["cur", CUR],
@@ -45242,7 +45245,7 @@ var typeHandlers = /* @__PURE__ */ new Map([
 ]);
 var types = Array.from(typeHandlers.keys());
 
-// ../codexcanvas/node_modules/image-size/dist/esm/detector.js
+// node_modules/image-size/dist/esm/detector.js
 var firstBytes = /* @__PURE__ */ new Map([
   [0, "heif"],
   [56, "psd"],
@@ -45265,7 +45268,7 @@ function detector(input2) {
   return types.find((type2) => typeHandlers.get(type2)?.validate(input2));
 }
 
-// ../codexcanvas/node_modules/image-size/dist/esm/lookup.js
+// node_modules/image-size/dist/esm/lookup.js
 var globalOptions = {
   disabledTypes: []
 };
@@ -45649,7 +45652,7 @@ async function restoreVersion(id, path2, versionId) {
 
 // server/agents.ts
 import { execFile, spawn as spawn2 } from "node:child_process";
-import { existsSync as existsSync3, readFileSync as readFileSync3 } from "node:fs";
+import { existsSync as existsSync4, readFileSync as readFileSync3 } from "node:fs";
 import { mkdir as mkdir5, readFile as readFile6, writeFile as writeFile5 } from "node:fs/promises";
 import { delimiter, dirname as dirname5, join as join7 } from "node:path";
 import readline from "node:readline";
@@ -45685,7 +45688,7 @@ function userPath() {
 }
 async function onPath(command) {
   const exts = process.platform === "win32" ? [".exe", ".cmd", ".bat", ""] : [""];
-  return (await userPath()).split(delimiter).some((dir) => dir && exts.some((ext) => existsSync3(join7(dir, command + ext))));
+  return (await userPath()).split(delimiter).some((dir) => dir && exts.some((ext) => existsSync4(join7(dir, command + ext))));
 }
 async function listAgents() {
   return Promise.all(
@@ -45712,7 +45715,7 @@ function npmCli() {
     join7(ROOT, "desktop/runtime/node_modules/npm/bin/npm-cli.js"),
     join7(node3, "../lib/node_modules/npm/bin/npm-cli.js"),
     join7(node3, "node_modules/npm/bin/npm-cli.js")
-  ].find((path2) => existsSync3(path2));
+  ].find((path2) => existsSync4(path2));
   if (!found) throw new Error("npm was not found next to Node.js. Reinstall Node.js with npm.");
   return found;
 }
@@ -45730,20 +45733,38 @@ function installed(spec) {
     return false;
   }
 }
-async function ensureInstalled(agent, emit) {
+var installs = /* @__PURE__ */ new Map();
+function install(agent) {
   const missing = [ACPX, ...agent.package ? [agent.package] : []].filter((s) => !installed(s));
-  if (!missing.length) return;
-  emit({ type: "status", text: `Installing ${agent.name} support (one time)\u2026` });
-  await mkdir5(AGENTS_DIR, { recursive: true });
-  if (!existsSync3(join7(AGENTS_DIR, "package.json")))
-    await writeFile5(join7(AGENTS_DIR, "package.json"), '{ "private": true }\n');
-  const result = await run(
-    [npmCli(), "install", "--no-audit", "--no-fund", "--ignore-scripts", ...missing],
-    AGENTS_DIR,
-    { ...node2, PATH: await userPath() }
-  );
-  if (result.code !== 0) throw new Error(`Could not install ${agent.name} support.
+  if (!missing.length) return null;
+  let pending = installs.get(agent.id);
+  if (!pending) {
+    pending = (async () => {
+      await mkdir5(AGENTS_DIR, { recursive: true });
+      if (!existsSync4(join7(AGENTS_DIR, "package.json")))
+        await writeFile5(join7(AGENTS_DIR, "package.json"), '{ "private": true }\n');
+      const result = await run(
+        [npmCli(), "install", "--no-audit", "--no-fund", "--ignore-scripts", ...missing],
+        AGENTS_DIR,
+        { ...node2, PATH: await userPath() }
+      );
+      if (result.code !== 0)
+        throw new Error(`Could not install ${agent.name} support.
 ${result.out}`);
+    })().finally(() => installs.delete(agent.id));
+    installs.set(agent.id, pending);
+  }
+  return pending;
+}
+async function ensureInstalled(agent, emit) {
+  const pending = install(agent);
+  if (!pending) return;
+  emit({ type: "status", text: `Setting up ${agent.name} (one time, a few minutes)\u2026` });
+  await pending;
+}
+function prepare(agentId) {
+  const agent = AGENTS.find((a) => a.id === agentId && a.package);
+  if (agent) install(agent)?.catch(() => void 0);
 }
 async function mcpConfig(client) {
   const path2 = join7(AGENTS_DIR, `mcp-${client}.json`);
@@ -46273,7 +46294,10 @@ app.post("/api/projects/:id/versions/:versionId/restore", async (req, res) => {
   broadcast({ projectId: id, kind: "versions-changed", path: path2, currentId: state.currentId });
   res.json(state);
 });
-app.get("/api/agents", async (_req, res) => res.json({ agents: await listAgents() }));
+app.get("/api/agents", async (req, res) => {
+  prepare(typeof req.query.prepare === "string" ? req.query.prepare : "codex");
+  res.json({ agents: await listAgents() });
+});
 app.get("/api/projects/:id/chat", async (req, res) => {
   const id = external_exports.string().parse(req.params.id);
   await loadProject(id);

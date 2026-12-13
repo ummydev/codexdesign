@@ -22,7 +22,7 @@ import { setTimeout as sleep } from "node:timers/promises";
 import { homedir } from "node:os";
 import { dirname, resolve, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 var ROOT = resolve(fileURLToPath(new URL("../", import.meta.url)));
 var ISOLATED = ["test", "development"].includes(process.env.CODEXDESIGN_MODE || "");
 if (ISOLATED && !process.env.CODEXDESIGN_HOME)
@@ -54,13 +54,16 @@ function loadConfig() {
     if (error.code !== "ENOENT")
       throw new Error(`Cannot read Codex Design settings at ${CONFIG_FILE}: ${error}`);
     mkdirSync(dirname(CONFIG_FILE), { recursive: true });
+    const draft = `${CONFIG_FILE}.${process.pid}.tmp`;
+    writeFileSync(draft, JSON.stringify(defaults, null, 2) + "\n");
     try {
-      writeFileSync(CONFIG_FILE, JSON.stringify(defaults, null, 2) + "\n", { flag: "wx" });
-      return defaults;
+      if (!existsSync(CONFIG_FILE)) renameSync(draft, CONFIG_FILE);
     } catch (error2) {
-      if (error2.code !== "EEXIST") throw error2;
-      return loadConfig();
+      if (!existsSync(CONFIG_FILE)) throw error2;
+    } finally {
+      rmSync(draft, { force: true });
     }
+    return loadConfig();
   }
   return { ...defaults, ...stored };
 }
